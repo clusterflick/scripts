@@ -58,6 +58,13 @@ describe(`${attributes.name}`, () => {
       expectedMatches: 4,
     },
     {
+      name: "The Refinery New Street Square",
+      alternativeNames: ["The Refinery at New Street Square"],
+      address: "12 New Street Square, London, EC4A 3BF, UK",
+      geo: { lat: 51.5157472, lon: -0.1081123 },
+      expectedMatches: 3,
+    },
+    {
       name: "Rio Cinema",
       alternativeNames: ["The Rio", "Rio Cinema Dalston"],
       address: "107 Kingsland High Street, London, E8 2PB, UK",
