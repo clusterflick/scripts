@@ -827,7 +827,18 @@ function normalizeTitle(title, options) {
     ["Homosexual –", "Homosexual ("],
     ["Stendalì: Still They Toll + ", ""],
     ["Mockingjay Pt ", "Mockingjay Part "], // Un-abbreviate for the rule below
+    // Dune's instalments are titled in words ("Dune: Part Three"), which the
+    // rule below leaves alone, so a venue billing one with a digit would get
+    // a key of its own ("dune 3") unless the digit is spelled out first.
+    [/(Dune\s*:?\s*Part\s+)1\b/i, "$1One"],
+    [/(Dune\s*:?\s*Part\s+)2\b/i, "$1Two"],
+    [/(Dune\s*:?\s*Part\s+)3\b/i, "$1Three"],
     [/\s+Part\s+(\d+)(\s|:|$)/i, " $1$2"],
+    // One venue repeats part of the title
+    [/Brand New Brand New Day/i, "Brand New Day"],
+    // Without the colon only "Screening" is stripped, leaving "members" at the
+    // front of the title
+    [/^Members['’]? Screening (?=[^:\s])/i, "Members' Screening: "],
     ["Nanny Rosa film", "Nanny Rosa"],
     ["Bāhubali", "Baahubali"],
     ["Khatarnaak", "Khatarnak"],
