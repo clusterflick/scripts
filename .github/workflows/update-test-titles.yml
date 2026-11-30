@@ -27,13 +27,33 @@ jobs:
           latest: true
           fileName: "*"
           out-file-path: "transformed-data"
-      - run: node common/tests/utils/update-test-titles.js
+      # The script only sees the latest release, and the PR branch is rebuilt
+      # from main on every run, so carry forward the titles an open PR has
+      # already collected - otherwise a title seen in an earlier release and
+      # gone from this one is lost when the branch is overwritten.
+      - name: Update test titles
+        env:
+          PR_BRANCH: automated/update-title-normalization-test
+        run: |
+          set -euo pipefail
+          carried=()
+          status=0
+          git ls-remote --exit-code --heads origin "$PR_BRANCH" > /dev/null || status=$?
+          if [ "$status" -eq 0 ]; then
+            git fetch --depth=1 origin "$PR_BRANCH"
+            git show FETCH_HEAD:common/tests/test-titles.json > "$RUNNER_TEMP/open-pr-test-titles.json"
+            carried=("$RUNNER_TEMP/open-pr-test-titles.json")
+          elif [ "$status" -ne 2 ]; then
+            # 2 means the branch doesn't exist; anything else is a failure
+            exit "$status"
+          fi
+          node common/tests/utils/update-test-titles.js "${carried[@]}"
       - name: Create Pull Request
         uses: peter-evans/create-pull-request@v8
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-          commit-message: 'Update title normalization test'
-          title: 'Update title normalization test'
+          commit-message: "Update title normalization test"
+          title: "Update title normalization test"
           body: |
             This PR automatically updates the `test-titles.json` file with the latest titles from transformed data.
 
@@ -51,4 +71,3 @@ jobs:
             test-data
           # If there are no changes, the action will not create a PR
           # This is the default behavior when no files have changed
-
