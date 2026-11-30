@@ -258,6 +258,15 @@ describe("isNonFilmEvent", () => {
     ["Stow-Ho House Presents A 4th Birthday Celebration"],
     ["Jean-Michel Jarre: Machines"],
     ["Fried Chicken, Fizz & Film"],
+    ["Teddington Choral Society Christmas Concert"],
+    ["End of Term Showcase & Year Celebration"],
+    ["Clapham and Croydon Choir’s Grand Christmas"],
+    [
+      "Mutual Aid PIP Advocacy Training @ The Feminist Library, London and Online",
+    ],
+    ["Freud's Afternoon Session- Origins of the Couch"],
+    ["Ecstatic Dance UK - SUN•DAY"],
+    ["Go East Vintage  Festive Weekender at Wapping Power Station"],
   ])("flags '%s' as a non-film event", (title) => {
     expect(isNonFilmEvent({ title })).toBe(true);
   });
@@ -297,6 +306,7 @@ describe("isNonFilmEvent", () => {
     ["Prince Charles Cinema Film Quiz"],
     ["Film Club Animation Workshop"],
     ["Masculinity Across Genres (Film Screening + Conversation)"],
+    ["Freud's Afternoon Session: 'Leonora Carrington: The Lost Surrealist'"],
   ])("does not flag '%s' as a non-film event", (title) => {
     expect(isNonFilmEvent({ title })).toBe(false);
   });

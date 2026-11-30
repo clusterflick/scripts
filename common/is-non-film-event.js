@@ -490,6 +490,19 @@ const nonFilmEvents = [
   /^Merse: Chapter & Verse$/i,
   /^✨?\s*2027 NEW YEAR DEBUT CONCERT by Cadenza LDN Music$/i,
   /^LUNGSchoir presents 'A Starry Night'/i,
+  /^Teddington Choral Society Christmas Concert$/i,
+  /^End of Term Showcase & Year Celebration$/i,
+  /^Clapham and Croydon Choir['’]s Grand Christmas$/i,
+  // Billed with where it is held ("@ The Feminist Library, London and Online")
+  /^Mutual Aid PIP Advocacy Training\b/i,
+  // Only this session: the series also screens films ("Leonora Carrington: The
+  // Lost Surrealist")
+  /^Freud['’]s Afternoon Session\s*-\s*Origins of the Couch$/i,
+  // A dance night, billed with the day it is on ("- SUN•DAY")
+  /^Ecstatic Dance UK\b/i,
+  // A vintage market, billed with the event it is part of ("Festive
+  // Weekender at Wapping Power Station")
+  /^Go East Vintage\b/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>
