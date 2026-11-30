@@ -146,20 +146,6 @@ const expectedClosures = [
     // through Luma still arrive from that source.
     reason: "website suspended by its host, listings unreachable",
   },
-  {
-    venue: "odeon.co.uk-beckenham",
-    from: "2026-11-29",
-    until: "2026-11-30",
-    // A permanent closure, not a temporary one - the building was sold to a
-    // church in July 2026, and "plans are to close the Odeon on November 29,
-    // 2026." The first retrieve after it found the site id gone from the API.
-    // https://www.cinematreasures.org/theaters/21639
-    // https://www.shortlist.com/entertainment/south-london-cinema-to-be-replaced-by-a-church-and-the-locals-are-not-happy
-    //
-    // This entry only carries today's run while the venue is removed from
-    // every repo; it lapses tomorrow so a leftover module fails loudly.
-    reason: "closed permanently, venue awaiting removal",
-  },
 ];
 
 // The closure covering this venue today, or undefined if it has none - so a
