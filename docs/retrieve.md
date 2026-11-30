@@ -552,28 +552,29 @@ used in two ways:
    source's `findEvents()` to discover events at their venue that might not
    appear on their own website
 
-| Source                         | Approach                                  | Key Detail                                                             |
-| ------------------------------ | ----------------------------------------- | ---------------------------------------------------------------------- |
-| bbk.ac.uk                      | HTML list + detail pages                  | Cheerio scraping, filtered by tag                                      |
-| bfi.org.uk-bfi-festivals       | Playwright listing + film pages           | Flare lists an A-Z; LFF lists each day, films fetched by article id    |
-| cinematik.app-                 | Programme sitemaps + booking pages        | JSON-LD per screening; link-outs kept, venues drop those they list     |
-| designmynight.com              | Paginated REST API + monthly availability | Deduplicates occurrences across months                                 |
-| dice.fm                        | Embedded JSON (`#__NEXT_DATA__`) + pages  | Also searches theatre category for films                               |
-| enchantedchristmascinema.co.uk | Home page + one page per venue            | Next.js RSC payload; a pop-up whose host venues change each season     |
-| eventbrite.co.uk               | Embedded JSON (`__SERVER_DATA__`) + pages | Searches "screening" + "film-and-media"                                |
-| feverup.com                    | HTML list + detail pages + sessions API   | Fetches calendar dates then session times per plan/place/date          |
-| freefilmfestivals.org          | HTML festival list + festival + events    | The Events Calendar pages; times and venue geo from schema.org JSON-LD |
-| japanesefilm.club              | HTML list + detail pages + venue pages    | Venue pages fetched for postcodes, as names collide UK-wide            |
-| outsavvy.com                   | HTML list + detail pages                  | Cheerio scraping                                                       |
-| rebelreelcineclub.com          | Squarespace shop JSON (`?format=json`)    | Date, time and venue read from free-text product titles; past dropped  |
-| stowfilmlounge.com             | Single HTML page                          | Simple `fetchText`                                                     |
-| thecliq.app-                   | GraphQL API                               | Queries clubs + events + batched event details                         |
-| ti.to                          | Playwright list + detail pages            | Per-venue-slug retrieval                                               |
-| ticketsource.co.uk             | Algolia search API + Playwright details   | Multiple search filters (geo, location, NT Live, Exhibition On Screen) |
-| tickettailor.com               | Playwright per-venue-slug pages           | Hardcoded venue slugs list                                             |
-| tufnellparkfilmclub.com        | Single HTML page                          | Squarespace event list, Cheerio scraping                               |
-| wegottickets.com               | Session-backed search + detail pages      | POST search held against a PHP session cookie; film and pop-up genres  |
-| wix.com                        | Embedded JSON (`wix-warmup-data`) + pages | Per-site listing pages; description from each event page, not listing  |
+| Source                         | Approach                                     | Key Detail                                                                   |
+| ------------------------------ | -------------------------------------------- | ---------------------------------------------------------------------------- |
+| bbk.ac.uk                      | HTML list + detail pages                     | Cheerio scraping, filtered by tag                                            |
+| bfi.org.uk-bfi-festivals       | Playwright listing + film pages              | Flare lists an A-Z; LFF lists each day, films fetched by article id          |
+| cinematik.app-                 | Programme sitemaps + booking pages           | JSON-LD per screening; link-outs kept, venues drop those they list           |
+| designmynight.com              | Paginated REST API + monthly availability    | Deduplicates occurrences across months                                       |
+| dice.fm                        | Embedded JSON (`#__NEXT_DATA__`) + pages     | Also searches theatre category for films                                     |
+| enchantedchristmascinema.co.uk | Home page + one page per venue               | Next.js RSC payload; a pop-up whose host venues change each season           |
+| eventbrite.co.uk               | Embedded JSON (`__SERVER_DATA__`) + pages    | Searches "screening" + "film-and-media"                                      |
+| feverup.com                    | HTML list + detail pages + sessions API      | Fetches calendar dates then session times per plan/place/date                |
+| freefilmfestivals.org          | HTML festival list + festival + events       | The Events Calendar pages; times and venue geo from schema.org JSON-LD       |
+| japanesefilm.club              | HTML list + detail pages + venue pages       | Venue pages fetched for postcodes, as names collide UK-wide                  |
+| line-up.tickets                | Playwright event pages, API answers read off | Per-organiser listing page; each month loaded until the event's count is met |
+| outsavvy.com                   | HTML list + detail pages                     | Cheerio scraping                                                             |
+| rebelreelcineclub.com          | Squarespace shop JSON (`?format=json`)       | Date, time and venue read from free-text product titles; past dropped        |
+| stowfilmlounge.com             | Single HTML page                             | Simple `fetchText`                                                           |
+| thecliq.app-                   | GraphQL API                                  | Queries clubs + events + batched event details                               |
+| ti.to                          | Playwright list + detail pages               | Per-venue-slug retrieval                                                     |
+| ticketsource.co.uk             | Algolia search API + Playwright details      | Multiple search filters (geo, location, NT Live, Exhibition On Screen)       |
+| tickettailor.com               | Playwright per-venue-slug pages              | Hardcoded venue slugs list                                                   |
+| tufnellparkfilmclub.com        | Single HTML page                             | Squarespace event list, Cheerio scraping                                     |
+| wegottickets.com               | Session-backed search + detail pages         | POST search held against a PHP session cookie; film and pop-up genres        |
+| wix.com                        | Embedded JSON (`wix-warmup-data`) + pages    | Per-site listing pages; description from each event page, not listing        |
 
 ---
 
