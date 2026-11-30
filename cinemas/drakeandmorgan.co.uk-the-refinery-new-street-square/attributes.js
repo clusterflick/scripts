@@ -10,7 +10,7 @@ module.exports = {
   },
   url: "https://www.drakeandmorgan.co.uk/the-refinery-new-street-square/",
   address: "12 New Street Square, London, EC4A 3BF, UK",
-  geo: { lat: 51.5157472, lon: -0.1081123 },
+  geo: { lat: 51.51603383454143, lon: -0.10773314578437518 },
   structure: "group",
   groupName: "Drake & Morgan",
   type: "Pub & Bar",
