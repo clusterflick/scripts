@@ -597,6 +597,7 @@ const knownRemovablePhrases = [
   "~ London Experimental Film",
   ": A Christmas Carol",
 
+  "The Screen par Desi Club Film N' Food Social",
   // Prefixes
   "LFF for Free:",
   "LEGO Friends:",
@@ -1576,6 +1577,7 @@ const knownRemovablePhrases = [
   // two words and leaves the rest on the title.
   "Film Screening Featuring Q&A With Director",
 
+  "Greenpeace Camden",
   // Weirdly specific fixes
   // The premiere bills the guest and the extras that come with the film
   // ("ft Scorcher: Screening, Q&A + After Party"). hasSeparator has already
