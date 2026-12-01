@@ -503,6 +503,12 @@ const nonFilmEvents = [
   // A vintage market, billed with the event it is part of ("Festive
   // Weekender at Wapping Power Station")
   /^Go East Vintage\b/i,
+  /^Sleigh & Whine\b/i,
+  /^irl\. BeyHive Night$/i,
+  // A book club, billed with the book it is reading ("Gwen & Art are not in
+  // love by Lex Croucher")
+  /^QFBC:/i,
+  /^Your VIP 2027 Vision Board Experience\b/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>
