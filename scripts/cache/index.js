@@ -24,18 +24,29 @@ async function combine() {
   const movieInfo = {};
   const collectionInfo = {};
   const missingIds = new Set();
+  const missingCollectionIds = new Set();
 
   // A movie's TMDB details name the collection it belongs to, but not the rest
   // of its membership - that needs a second lookup per collection.
   const cacheCollectionFor = async (movie) => {
     const collection = movie.belongs_to_collection;
     if (!collection || collectionInfo[collection.id]) return;
+    if (missingCollectionIds.has(collection.id)) return;
 
     try {
       collectionInfo[collection.id] = await getCollectionInfoAndCacheResults({
         id: collection.id,
       });
-    } catch {
+    } catch (error) {
+      // TheMovieDB deletes collections as it does movies, and a movie's
+      // details can go on naming one after it has gone - 1833967 did on 1
+      // December 2026. That answers 404 however often it is asked; the movie
+      // is still worth listing, just not as part of a collection, which is
+      // what combine does with it.
+      if (isMissingMovieDbEntry(error)) {
+        missingCollectionIds.add(collection.id);
+        return;
+      }
       // Try again to get the data if it fails. The collection info will be
       // cached from the previous run if it was successful.
       collectionInfo[collection.id] = await getCollectionInfoAndCacheResults({
@@ -167,6 +178,12 @@ async function combine() {
   if (missingIds.size > 0) {
     console.log(
       `⚠️ Missing from TheMovieDB (${missingIds.size}): ${[...missingIds].join(", ")}`,
+    );
+  }
+
+  if (missingCollectionIds.size > 0) {
+    console.log(
+      `⚠️ Collections missing from TheMovieDB (${missingCollectionIds.size}): ${[...missingCollectionIds].join(", ")}`,
     );
   }
 
