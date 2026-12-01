@@ -267,6 +267,10 @@ describe("isNonFilmEvent", () => {
     ["Freud's Afternoon Session- Origins of the Couch"],
     ["Ecstatic Dance UK - SUN•DAY"],
     ["Go East Vintage  Festive Weekender at Wapping Power Station"],
+    ["SLEIGH & WHINE – THE ULTIMATE FESTIVE DAY FETE!"],
+    ["irl. BeyHive Night"],
+    ["QFBC: Gwen & Art are not in love by Lex Croucher"],
+    ["Your VIP 2027 Vision Board Experience + Goody Bag"],
   ])("flags '%s' as a non-film event", (title) => {
     expect(isNonFilmEvent({ title })).toBe(true);
   });
