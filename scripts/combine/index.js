@@ -118,9 +118,25 @@ const getCollectionId = async (
   // No local retry: every call into The Movie DB carries its own budget - see
   // common/moviedb-retry.js - and a second one here only doubles the wait
   // before the same error arrives.
-  const collectionInfo =
-    collectionCache[id] ||
-    (await getCollectionInfoAndCacheResults({ id: belongsTo.id }));
+  let collectionInfo = collectionCache[id];
+  if (!collectionInfo) {
+    try {
+      collectionInfo = await getCollectionInfoAndCacheResults({
+        id: belongsTo.id,
+      });
+    } catch (e) {
+      // The collection was deleted from TheMovieDB while the movie's details
+      // still name it. List the movie without a collection, as a deleted
+      // movie is listed unmatched, rather than fail the release over it.
+      // Anything else means we could not reach the API, and must stop the job.
+      if (!isMissingMovieDbEntry(e)) throw e;
+      console.log(
+        ` ⚠️ Collection ${id} missing from TheMovieDB, listing without it`,
+      );
+      rejectedCollections.add(id);
+      return undefined;
+    }
+  }
 
   const collection = buildCollection(collectionInfo, {
     // TheMovieDB suffixes these "<Franchise> Collection", occasionally
