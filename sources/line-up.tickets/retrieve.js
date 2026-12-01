@@ -1,4 +1,10 @@
-const { addMonths, format, parseISO, startOfMonth } = require("date-fns");
+const {
+  addMonths,
+  endOfMonth,
+  format,
+  parseISO,
+  startOfMonth,
+} = require("date-fns");
 const { fetchText, sleep, withJitter } = require("../../common/utils");
 const {
   withPlaywrightSession,
@@ -14,12 +20,20 @@ const API_BASE = "https://api.line-up.tickets/api";
 // receives, as a visitor's browser receives them - no token is handled here.
 //
 // A page asks for one calendar month of performances at a time (the grid's
-// weeks, so a few days either side), and a `?date=YYYY-MM` loads that month.
+// weeks, so a few days either side), and a `?date=YYYY-MM` shows that month.
 // Its first load asks for the current month and then jumps to the first month
 // with something on; every answer carries the event's whole span
 // (`firstPerformance`, `lastPerformance`) and its count of upcoming
-// performances (`numberOfResults`), so each month in the span is loaded and the
+// performances (`numberOfResults`), so each month in the span is shown and the
 // performances gathered are checked against that count.
+//
+// Each event page is loaded once, and its other months are shown by moving the
+// app to them in place (see `showMonth`), never by loading the page again:
+// every load opens a Line-Up session, and Line-Up refuses them once too many
+// have been opened. On 1 December 2026, loading the page again for each month,
+// the retrieve lost its session on its 24th event, and every load for the next
+// seven minutes - across all three attempts, each in a fresh browser - was
+// refused too.
 
 function getEventIds(html, { boxOffice, listingPage }) {
   // Wix escapes the slashes in the links it writes into its page state.
@@ -55,14 +69,17 @@ function getMonths({ firstPerformance, lastPerformance }) {
   return months;
 }
 
-// The performances answer whose window holds the first of the month. The page
-// asks for the weeks its calendar grid shows, so the window starts on or before
-// the 1st and ends on or after it.
+// The performances answer whose window holds the whole month. The page asks
+// for the weeks its calendar grid shows, so a month's own answer starts on or
+// before the 1st and ends on or after its last day. The month before's grid
+// can run into this one's first days (December's ends on 3 January 2027), so
+// holding the 1st alone isn't enough once earlier answers are reused.
 const coversMonth = (url, month) => {
   const params = new URL(url).searchParams;
-  const day = `${month}-01`;
+  const first = parseISO(`${month}-01`);
   return (
-    params.get("start_date.gte") <= day && params.get("end_date.lte") >= day
+    params.get("start_date.gte") <= format(first, "yyyy-MM-dd") &&
+    params.get("end_date.lte") >= format(endOfMonth(first), "yyyy-MM-dd")
   );
 };
 
@@ -151,7 +168,38 @@ async function load(page, url, ...answers) {
   }
 }
 
+// Every performances answer the page receives, read as it arrives. The app
+// keeps the months it has fetched and doesn't ask for them again when moved
+// back to one - including the month its first load jumped to - so a month it
+// has already been answered for is taken from here.
+function collectPerformanceAnswers(page, id) {
+  const answers = [];
+  page.on("response", (response) => {
+    if (!response.ok() || !isPerformancesResponse(response.url(), id)) return;
+    const body = response.json();
+    // Awaited when the month is needed, which may be never.
+    body.catch(() => {});
+    answers.push({ url: response.url(), body });
+  });
+  return answers;
+}
+
+// Moves the app to another month as its own calendar does - the router follows
+// the address - so the month is fetched with the session the page already has.
+async function showMonth(page, url, matches) {
+  const [answer] = await Promise.all([
+    readAnswer(page, url, matches),
+    page.evaluate((target) => {
+      /* global window, PopStateEvent */
+      window.history.pushState(null, "", target);
+      window.dispatchEvent(new PopStateEvent("popstate"));
+    }, url),
+  ]);
+  return answer;
+}
+
 async function readEventPage(page, eventUrl, id) {
+  const received = collectPerformanceAnswers(page, id);
   const [{ data: event }, firstAnswer] = await load(
     page,
     eventUrl,
@@ -164,11 +212,14 @@ async function readEventPage(page, eventUrl, id) {
   const { metadata } = firstAnswer;
   if (metadata.numberOfResults > 0) {
     for (const month of getMonths(metadata)) {
-      const [answer] = await load(
-        page,
-        `${eventUrl}?date=${month}`,
-        (url) => isPerformancesResponse(url, id) && coversMonth(url, month),
-      );
+      const covering = received.find(({ url }) => coversMonth(url, month));
+      const answer = covering
+        ? await covering.body
+        : await showMonth(
+            page,
+            `${eventUrl}?date=${month}`,
+            (url) => isPerformancesResponse(url, id) && coversMonth(url, month),
+          );
       performanceAnswers.push(answer);
     }
   }
