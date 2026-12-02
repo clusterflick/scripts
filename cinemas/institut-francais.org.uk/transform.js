@@ -81,11 +81,38 @@ const getSeriesKinds = (movieListPage) => {
 //
 // A tag with no card in the listing means the two have stopped lining up, so
 // it throws rather than guess which kind of series it is.
-const getSeries = ($, seriesKinds, title) =>
-  $(".film-introduction .title-dates .tags .tags__tag a")
+//
+// The exception is a series whose own page was never published. Its tag links
+// to WordPress's fallback address, "/?post_type=festival&p=57813", which 404s,
+// and it has no card - London Short Film Festival 2027's two Romantic Matinee
+// programmes went out like that in December 2026. The venue may never fix it,
+// and throwing would fail the whole release over a page they haven't made. With
+// no card, its kind is read from the film's own terms: "Festivals & Series"
+// sits beside "Films", "Classics" or "New Releases" in the same tag list. That
+// term describes the film rather than one series, so it only stands in where
+// there is no card to say.
+const isUnpublishedSeries = (href) => {
+  const url = new URL(href, attributes.url);
+  return (
+    url.pathname === "/" && url.searchParams.get("post_type") === "festival"
+  );
+};
+
+const getSeries = ($, seriesKinds, title) => {
+  const $tags = $(".film-introduction .title-dates .tags .tags__tag");
+  const isFilmInFestivals = $tags
+    .map((_index, element) => getText($(element)))
+    .get()
+    .includes("Festivals & Series");
+
+  return $tags
+    .find("a")
     .map((_index, element) => {
       const href = $(element).attr("href");
       if (!href) return null;
+      if (isUnpublishedSeries(href)) {
+        return isFilmInFestivals ? getText($(element)) : null;
+      }
       const path = getSeriesPath(href);
       if (!path.startsWith("/festivals-and-series/")) return null;
       if (!seriesKinds.has(path)) {
@@ -98,6 +125,7 @@ const getSeries = ($, seriesKinds, title) =>
     .get()
     .filter(Boolean)
     .map((name) => `Part of ${name}`);
+};
 
 const getOverview = (details) => {
   const duration = details.duration
