@@ -1214,6 +1214,8 @@ const knownRemovablePhrases = [
   "March 2025",
   "Martini cocktail hour:",
   "MEMBERS ONLY PREVIEW:",
+  // Misspelt by the venue
+  "UK Preiview:",
   "PREVIEW:",
   "MMEMBERS ONLY:",
   "MEMBERS ONLY:",

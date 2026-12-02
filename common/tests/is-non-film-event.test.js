@@ -271,6 +271,12 @@ describe("isNonFilmEvent", () => {
     ["irl. BeyHive Night"],
     ["QFBC: Gwen & Art are not in love by Lex Croucher"],
     ["Your VIP 2027 Vision Board Experience + Goody Bag"],
+    ["Jean-Michel Jarre: Machines – In Conversation with Matt Berry"],
+    ["Book Launch: 'Talking about non-recent child sexual abuse'"],
+    ["Frontline Club Next: December Social"],
+    ["Feels Like Home presents: The Winter Gala"],
+    ["It Was A Very Good Year...1973"],
+    ["Tooting Run Club: Xmas Party 2026!"],
   ])("flags '%s' as a non-film event", (title) => {
     expect(isNonFilmEvent({ title })).toBe(true);
   });
