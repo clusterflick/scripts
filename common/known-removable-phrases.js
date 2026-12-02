@@ -1593,8 +1593,6 @@ const knownRemovablePhrases = [
   // Film clubs on Luma bill themselves ahead of the film they are showing,
   // and each spells its own name its own way.
   "AI Movie Club x",
-  "ABRC FILM CLUB",
-  "ABRC:",
   // The book club names the novel's author after the film's title.
   "by Jhumpa Lahiri",
   "and Conversation with Director Tomisin Adepeju",
