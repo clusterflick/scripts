@@ -558,6 +558,11 @@ function normalizeTitle(title, options) {
     // changes from screening to screening, so match the club's own name and
     // take whatever partner follows it up to the colon.
     [/^Feminist Fightback Film ?Club(?:\s*&\s*[^:]+)?:\s*/i, ""],
+    // The Anti-Brainrot Club bills itself ahead of the film on Luma, as
+    // "ABRC:", "ABRC FILM CLUB:" or "ABRC FILMCLUB:", sometimes with what
+    // follows the film ("& DISCUSSION"). Match the club's name in each
+    // spelling rather than a string per spelling.
+    [/^ABRC(?:\s+Film ?Club(?:\s*&\s*[^:]+)?)?:\s*/i, ""],
     // Shoreditch Arts Club bills each night of its artist series as "A—Z
     // Artist Focus Act II: <programme> - <artist>" - the act numbered, once
     // as "Act Act III" - so the leading "A" reads as an article and the
