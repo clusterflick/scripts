@@ -484,7 +484,9 @@ const nonFilmEvents = [
   /^Kids Christmas Party With Crazy Legs$/i,
   /^UNHCR x FIF: Advancing Financial Inclusion for Forcibly Displaced People$/i,
   /^BIG FAT QUIZBOX$/i,
-  /^Jean-Michel Jarre: Machines$/i,
+  // Also billed with the guest it is in conversation with ("– In Conversation
+  // with Matt Berry")
+  /^Jean-Michel Jarre: Machines\b/i,
   // Matched after basicNormalize, which takes the comma out.
   /^Fried Chicken,? Fizz & Film$/i,
   /^Merse: Chapter & Verse$/i,
@@ -509,6 +511,13 @@ const nonFilmEvents = [
   // love by Lex Croucher")
   /^QFBC:/i,
   /^Your VIP 2027 Vision Board Experience\b/i,
+  // Only this one: other book launches are billed with the film they screen
+  /^Book Launch: ['‘]Talking about non-recent child sexual abuse['’]$/i,
+  /^Frontline Club Next: December Social$/i,
+  /^Feels Like Home presents: The Winter Gala$/i,
+  /^It Was A Very Good Year\.\.\.1973$/i,
+  // Billed with the year it is in ("2026!")
+  /^Tooting Run Club: Xmas Party\b/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>
