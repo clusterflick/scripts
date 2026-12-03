@@ -46,7 +46,12 @@ async function fetchPage(page, stateKey) {
       endDate: "",
       accessibility: [],
       page,
-      safeSearch: true,
+      // Safe search hides events Humanitix flags as mature, and a film's
+      // description is enough to be flagged: on 3 December 2026 it hid Finch
+      // Community Cinema's "L'Inferno (1911) with live score", leaving 36 of
+      // London's 63 events. What it lets through is still matched to a venue
+      // we hold, like everything else.
+      safeSearch: false,
       category: "filmMediaAndEntertainment",
       stateKey,
       geobox: GEOBOX,

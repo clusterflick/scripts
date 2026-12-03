@@ -23,7 +23,7 @@ silenceConsoleLog();
 
 describe(attributes.name, () => {
   setupPolly(isRecording, __dirname);
-  jest.useFakeTimers().setSystemTime(new Date("2026-10-03"));
+  jest.useFakeTimers().setSystemTime(new Date("2026-12-03"));
 
   describe.each([
     {
@@ -32,7 +32,7 @@ describe(attributes.name, () => {
       address: "12 Sidworth Street, London, E8 3SD, UK",
       geo: { lat: 51.53977173949334, lon: -0.05752235164484993 },
       expectedMatches: 1,
-      stateKey: "00000000-0000-4000-8000-000000000001",
+      stateKey: "00000000-0000-4000-8000-000000000003",
     },
     {
       name: "Rio Cinema",
@@ -40,7 +40,7 @@ describe(attributes.name, () => {
       address: "107 Kingsland High Street, London, E8 2PB, UK",
       geo: { lat: 51.54970097438604, lon: -0.07550473771574956 },
       expectedMatches: 0,
-      stateKey: "00000000-0000-4000-8000-000000000002",
+      stateKey: "00000000-0000-4000-8000-000000000004",
     },
   ])(
     "$name",
@@ -56,8 +56,8 @@ describe(attributes.name, () => {
 
           // Make sure the input looks roughly correct
           expect(events).toBeTruthy();
-          expect(events).toHaveLength(28);
-          expect(Object.keys(eventPages)).toHaveLength(28);
+          expect(events).toHaveLength(63);
+          expect(Object.keys(eventPages)).toHaveLength(63);
 
           readJSON.mockImplementation(() => ({ events, eventPages }));
 
