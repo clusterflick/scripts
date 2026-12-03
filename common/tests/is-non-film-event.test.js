@@ -283,6 +283,9 @@ describe("isNonFilmEvent", () => {
     ["Fundraiser: Christmas Craft Workshop"],
     ["DWTN paint and Sip: 2Pac & Biggie Xmas Edition"],
     ["An Evening with Rachel Cusk: Life of M"],
+    ["Dune 1:  Cinema social Conservative in London"],
+    ["MEMBERS ONLY: Festive Beer Tasting with Five Points Brewery"],
+    ["Curator-led Exhibition Tour - Londoners on Trial"],
   ])("flags '%s' as a non-film event", (title) => {
     expect(isNonFilmEvent({ title })).toBe(true);
   });
