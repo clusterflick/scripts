@@ -28,6 +28,9 @@ describe("isSportShowing", () => {
     ["Aston Villa vs Man City Live Screening"],
     ["Kesho Collective presents Ireland versus South Africa at Brixton Jamm"],
     ["Tyson Fury v Anthony Joshua - SCREENING & PARTY"],
+    [
+      "World Darts Championship 2026 | PDC World Darts Championship Live Screening",
+    ],
     ["Bournemouth vs Liverpool Live Screening"],
     ["Man United vs Man City Live Screening"],
     ["Coventry v Brighton Live Screening"],

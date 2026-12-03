@@ -277,6 +277,8 @@ describe("isNonFilmEvent", () => {
     ["Feels Like Home presents: The Winter Gala"],
     ["It Was A Very Good Year...1973"],
     ["Tooting Run Club: Xmas Party 2026!"],
+    ["Fun, Free Friendship Gathering - 2nd Thursday of the month !"],
+    ["Act UP - Fun Improv & Drama Workshops! (No experience required, 18+)"],
   ])("flags '%s' as a non-film event", (title) => {
     expect(isNonFilmEvent({ title })).toBe(true);
   });
