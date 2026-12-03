@@ -819,6 +819,7 @@ const knownRemovablePhrases = [
   // Ahead of "Cinema Screening", which would otherwise take the end of it
   // and leave "exclusive" on the title
   "exclusive cinema screening",
+  "Filmcase Cinema Screening",
   "Cinema Screening",
   "Cinema in the Square:",
   "The Cinema of Olaa Zhyzhko",
@@ -2040,6 +2041,9 @@ const knownRemovablePhrases = [
   "Prison as a tool of empire:",
   "The Sound Mirror Symposium:",
   "the Afghan Musical Film",
+  "Masterpieces of Philippine Cinema:",
+  "SCC:",
+  "Movie Meet up:",
 ];
 
 module.exports = knownRemovablePhrases;

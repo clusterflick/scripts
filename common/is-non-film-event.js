@@ -518,6 +518,12 @@ const nonFilmEvents = [
   /^It Was A Very Good Year\.\.\.1973$/i,
   // Billed with the year it is in ("2026!")
   /^Tooting Run Club: Xmas Party\b/i,
+  // Billed with when it is held ("- 2nd Thursday of the month !"). Matched
+  // after basicNormalize, which takes the comma out.
+  /^Fun,? Free Friendship Gathering\b/i,
+  // An improv and drama class, billed with who it is for ("(No experience
+  // required, 18+)")
+  /^Act UP - Fun Improv & Drama Workshops\b/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>

@@ -2313,6 +2313,20 @@ function normalizeTitle(title, options) {
       "Munyurangabo (2007)",
     ],
     ["Santiago: The Camino Therapy", "Compostelle"],
+    [
+      /A Rustling of Leaves$/i,
+      "A Rustling of Leaves: Inside the Philippine Revolution",
+    ],
+    // Apostrophes are already straightened by the time the corrections run
+    [
+      "Mog's Christmas + Preview: Mog's Bad Thing",
+      "Mog's Christmas & Mog's Bad Thing",
+    ],
+    // The venue bills the film by its director alone. Anchored, so a title
+    // naming him as a guest is left alone.
+    [/^John Cameron Mitchell$/i, "Hedwig and the Angry Inch"],
+    ["Movie Meet up - ", "Movie Meet up: "],
+    [/^\(pie\) /i, "Pie: "],
   ];
 
   corrections.forEach(([phrase, replacement]) => {
