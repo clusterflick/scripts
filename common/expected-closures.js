@@ -146,6 +146,28 @@ const expectedClosures = [
     // through Luma still arrive from that source.
     reason: "website suspended by its host, listings unreachable",
   },
+  {
+    venue: "backyardcinema.co.uk",
+    from: "2026-12-03",
+    until: "2026-12-03",
+    // Out of season, by the venue's own word: "Christmas at Backyard Cinema
+    // 2025 has now come to an end", with no 2026 season announced and no
+    // booking links anywhere on the site.
+    // https://www.backyardcinema.co.uk/christmas-at-backyard-cinema-2025-london/
+    //
+    // The retrieve still points at last season's show, BYCXMAS25. Until
+    // yesterday Ticketek answered that with its "doesn't exist" page, which the
+    // retrieve saved as no events. Since this morning it answers with Akamai's
+    // "Access Denied" instead, on every attempt, from every self-hosted runner,
+    // and again after the router was restarted for a new IP - so it is the
+    // dead show being refused, not us. The venue has nothing to list either way.
+    //
+    // One day, for the same reason as Fulham Pier's: it buys the run blocked
+    // now and makes tomorrow a fresh decision. The lasting fix is a new
+    // `siteId` once Backyard announces a season, or taking the venue out of the
+    // retrieve until then.
+    reason: "out of season, last season's Ticketek show refused",
+  },
 ];
 
 // The closure covering this venue today, or undefined if it has none - so a
