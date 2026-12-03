@@ -164,6 +164,18 @@ describe("createAccessibility", () => {
       ).toEqual({ audioDescription: true });
     });
 
+    test("detects open audio description from description", () => {
+      // Rich Mix, through Humanitix
+      expect(
+        createAccessibility(
+          "Funny Shit",
+          {},
+          // Written with a non-breaking space after "with"
+          "This screening will be a relaxed screening with\u00a0open audio description.",
+        ),
+      ).toEqual({ audioDescription: true, relaxed: true });
+    });
+
     test("does not detect audio description when negated in description", () => {
       expect(
         createAccessibility(

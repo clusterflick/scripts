@@ -986,6 +986,9 @@ const descriptionAccessibilityMatchers = {
   audioDescription: [
     /(?:is |this |includes? )audio descri/i,
     /audio description (?:is )?available/i,
+    // Rich Mix, through Humanitix: "a relaxed screening with open audio
+    // description"
+    /\bwith\s+(?:open\s+)?audio\s+description/i,
   ],
   relaxed: [
     /relaxed screening/i,

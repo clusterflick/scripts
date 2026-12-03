@@ -68,6 +68,12 @@ function convertHumanitixEvent(event, eventPages) {
   if (!eventPages[url]) {
     throw new Error(`humanitix event ${event._id} has no retrieved page`);
   }
+  // Read for accessibility, format and occasions as well as matching. The
+  // listing's own accessibilityFeatures aren't used: an organiser sets them
+  // once for every event, so on 3 December 2026 each Rich Mix screening
+  // claimed open captions and sign language whether or not it had them, while
+  // its description said which it was - "a relaxed screening with descriptive
+  // subtitles" on one, "with open audio description" on the next.
   const description = getDescription(event, eventPages[url]);
 
   const performances = event.dates.map(({ startDate }) => {
@@ -80,9 +86,9 @@ function convertHumanitixEvent(event, eventPages) {
     return createPerformance({
       date,
       url,
-      accessibility: createAccessibility(event.name, {}),
-      format: createFormat(event.name, {}, ""),
-      occasions: createOccasions(event.name),
+      accessibility: createAccessibility(event.name, {}, description),
+      format: createFormat(event.name, {}, description),
+      occasions: createOccasions(event.name, {}, description, { date }),
     });
   });
 

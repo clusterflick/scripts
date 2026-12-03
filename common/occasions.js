@@ -166,6 +166,11 @@ const getNames = (text) => {
 
     if (/^(?:and|&)$/i.test(token)) {
       endRun();
+      // "an introduction by Roberto Oggiano *and a* live soundtrack ... by
+      // sound artist Lorenzo Prati" (Finch Community Cinema): an article after
+      // "and" starts something new rather than another name in the list, and
+      // whoever it names belongs to that, not to this trigger.
+      if (/^(?:a|an)$/i.test(tokens[index + 1] || "")) break;
       descriptors = 0;
       afterPreposition = false;
       continue;
@@ -227,7 +232,7 @@ const getNames = (text) => {
 // The Garden writes the medium in brackets: "a (video) discussion with Harmony
 // Korine".
 const notInTheRoom =
-  /pre-?recorded|\brecord\w*\s+(?:intro|introduction|message|q\s*&\s*a|q\s*and\s*a|conversation|discussion)|\b(?:video|filmed|virtual|online|zoom)\)?\s+(?:intro|introduction|message|q\s*&\s*a|q\s*and\s*a|conversation|discussion)/i;
+  /pre-?recorded|\brecord\w*\s+(?:intro|introduction|message|q\s*&\s*a|q\s*\+\s*a|q\s*and\s*a|conversation|discussion)|\b(?:video|filmed|virtual|online|zoom)\)?\s+(?:intro|introduction|message|q\s*&\s*a|q\s*\+\s*a|q\s*and\s*a|conversation|discussion)/i;
 
 // The form a description says is remote, read off the word the medium sits
 // against: "a (video) discussion" is a conversation by video, and a
@@ -239,7 +244,7 @@ const remoteForms = [
   ["inConversation", /^(?:conversation|discussion)/i],
 ];
 const remoteForm =
-  /(?:pre-?recorded|\brecord\w*|\b(?:video|filmed|virtual|online|zoom))\)?\s+(intro(?:duction)?|q\s*&\s*a|q\s*and\s*a|conversation|discussion)\b/gi;
+  /(?:pre-?recorded|\brecord\w*|\b(?:video|filmed|virtual|online|zoom))\)?\s+(intro(?:duction)?|q\s*&\s*a|q\s*\+\s*a|q\s*and\s*a|conversation|discussion)\b/gi;
 
 // A sentence about some other night, or hedging, says nothing about how this
 // one goes: "Subsequent screenings of On the Silver Globe will feature a video
@@ -259,7 +264,8 @@ const getRemoteKeys = (sentence) =>
 const routinePreview =
   /members|membership|£\s?\d|priority booking|discounted|unlimited card/i;
 
-const qAndA = String.raw`(?:q\s*&\s*a|q\s*and\s*a|screen\s?talk)`;
+// "Q+A" is Rich Mix's spelling, through Humanitix.
+const qAndA = String.raw`(?:q\s*&\s*a|q\s*\+\s*a|q\s*and\s*a|screen\s?talk)`;
 
 // "Switches Screening + Director Conversation" - a conversation billed by who
 // is in it rather than with "in". Only the roles that are someone in the room
@@ -285,7 +291,7 @@ const rules = [
   {
     key: "liveScore",
     pattern:
-      /\blive (?:score|music|accompaniment|soundtrack)\s+(?:by|from|with|performed by)\s+/i,
+      /\blive (?:score|music|accompaniment|soundtrack)\s+(?:by|from|with|(?:composed and )?performed by)\s+/i,
     names: "performers",
   },
   {
@@ -427,7 +433,7 @@ const rules = [
 // One cheap test every rule implies, so text that says nothing but a film's
 // name costs one pass rather than a dozen.
 const anySignal =
-  /q\s*&\s*a|q\s*and\s*a|screen\s?talk|intro|live|premi[eè]re|preview|conversation|discussion|in person|attendance|panel|masterclass|special guest/i;
+  /q\s*&\s*a|q\s*\+\s*a|q\s*and\s*a|screen\s?talk|intro|live|premi[eè]re|preview|conversation|discussion|in person|attendance|panel|masterclass|special guest/i;
 
 // The occasions one piece of text describes, as an occasions object. A
 // sentence of a description is read with `fromDescription`, which leaves out
