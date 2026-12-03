@@ -1,0 +1,18 @@
+module.exports = {
+  id: "arts.ac.uk-chelsea-college-of-arts",
+  name: "Chelsea College of Arts",
+  alternativeNames: ["Chelsea College of Arts, Lecture Theatre"],
+  domain: "https://www.arts.ac.uk",
+  socials: {
+    letterboxd: null,
+    twitter: "UAL",
+    instagram: "unioftheartslondon",
+  },
+  url: "https://www.arts.ac.uk/colleges/chelsea-college-of-arts",
+  address: "16 John Islip Street, London, SW1P 4JU, UK",
+  geo: { lat: 51.4902025, lon: -0.1280451 },
+  structure: "group",
+  groupName: "University of the Arts London",
+  type: "University & College",
+  programming: "host",
+};

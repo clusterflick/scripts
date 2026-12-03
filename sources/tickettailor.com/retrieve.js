@@ -37,6 +37,7 @@ const VENUE_SLUGS = [
   "koreanfilmclub", // Korean Film Club
   "fridayknights", // Friday Knights
   "cinreal", // Ciné-Real
+  "idealcinemaclub", // Ideal Cinema Club
 ];
 
 function retrieveVenuePage(getPage, slug) {

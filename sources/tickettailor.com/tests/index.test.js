@@ -106,6 +106,15 @@ describe(`${attributes.name}`, () => {
       address: "35 Lower Clapton Road, London E5 0NS, UK",
       expectedMatches: 1,
     },
+    {
+      name: "The Calder Bookshop & Theatre",
+      alternativeNames: [
+        "Calder Bookshop & Theatre",
+        "The Calder Theatre Bookshop",
+      ],
+      address: "51 The Cut, London, SE1 8LF, UK",
+      expectedMatches: 1,
+    },
   ])("$name", ({ name, alternativeNames, address, expectedMatches }) => {
     it(
       "retrieve and find events",
@@ -114,9 +123,9 @@ describe(`${attributes.name}`, () => {
 
         // Make sure the input looks roughly correct
         expect(clubPages).toBeTruthy();
-        expect(Object.keys(clubPages)).toHaveLength(28);
+        expect(Object.keys(clubPages)).toHaveLength(29);
         expect(eventPages).toBeTruthy();
-        expect(Object.keys(eventPages)).toHaveLength(79);
+        expect(Object.keys(eventPages)).toHaveLength(80);
         expect(datePages).toBeTruthy();
         expect(Object.keys(datePages)).toHaveLength(13);
 
