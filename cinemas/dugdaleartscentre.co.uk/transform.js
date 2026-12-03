@@ -90,12 +90,14 @@ async function transform({ movieListPage, moviePages }, sourcedEvents) {
   }
 
   if (movies.length === 0) {
-    // When the venue has no films scheduled, the listing grid holds an
-    // explicit empty state ("We don't currently have any scheduled events
-    // that match your selection") instead of events. Without that marker, no
-    // movies means our parsing has broken.
+    // The full listing is never empty - it carries the venue's standing
+    // activities and displays - so a venue with no films still has events
+    // here. No events at all means our parsing has broken. The empty state is
+    // what the venue shows for a listing with nothing in it.
     const $ = cheerio.load(movieListPage);
-    if ($(".whats-on-grid .empty").length === 0) {
+    const hasEvents = $(".whats-on-grid .event").length > 0;
+    const hasEmptyState = $(".whats-on-grid .empty").length > 0;
+    if (!hasEvents && !hasEmptyState) {
       throw new Error("No movies found - the page structure may have changed");
     }
   }

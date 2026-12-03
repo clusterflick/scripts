@@ -109,7 +109,9 @@ function getEvents(venuePath, tree) {
         url: venueUrl,
         overview: createOverview({}),
         performances: [],
-        matchingHints: {},
+        // The pop-up only ever screens films, and a host such as the Plaza
+        // keeps only listings that read as one - which a bare "Elf" doesn't.
+        matchingHints: { filmOrganiser: true },
       };
       eventsByFilm[film].performances.push(
         createPerformance({

@@ -59,6 +59,9 @@ describe(attributes.name, () => {
             Object.prototype.hasOwnProperty.call(movie, "matchingHints"),
           ),
         ).toBe(true);
+        expect(
+          output.every((movie) => movie.matchingHints.filmOrganiser === true),
+        ).toBe(true);
 
         const data = JSON.parse(JSON.stringify(output))
           .map(removeMatchingHints)

@@ -4,7 +4,7 @@ const {
   getEventBookingUrl,
   retrieveEventBooking,
 } = require("../../common/spektrix");
-const { url } = require("./attributes");
+const { domain } = require("./attributes");
 
 // The venue's Spektrix-hosted ticketing site (tickets.dugdaleartscentre.co.uk)
 // sits behind a Cloudflare rule which blocks non-browser clients outright, so
@@ -12,16 +12,30 @@ const { url } = require("./attributes");
 // instead — it takes the same numeric EventId used by the ticketing site.
 const spektrixClient = "millfieldartscentre";
 
+// The venue's film filter (`/whats-on?filter=film`) has been seen answering
+// with its "no scheduled events" empty state while the full listing held four
+// events typed as film, so the venue read as having nothing on. The full
+// listing is read instead and its events kept by their own type label.
+const listingUrl = `${domain}/whats-on`;
+
+const isFilmEvent = ($, event) =>
+  $(event).find(".event-type").text().trim().toLowerCase() === "film";
+
 async function retrieve() {
-  const movieListPage = await fetchText(url);
-  assertSelector(movieListPage, ".whats-on-grid");
+  const movieListPage = await fetchText(listingUrl);
+  // The full listing always carries the venue's standing activities and
+  // displays, so an event without a type label means the markup has changed.
+  assertSelector(movieListPage, ".whats-on-grid .event .event-type");
   const $ = cheerio.load(movieListPage);
 
   const moviePageUrls = new Set();
-  $(".whats-on-grid .event .event-name a").each(function () {
-    const href = $(this).attr("href");
-    moviePageUrls.add(href);
-  });
+  $(".whats-on-grid .event")
+    .filter((_, event) => isFilmEvent($, event))
+    .find(".event-name a")
+    .each(function () {
+      const href = $(this).attr("href");
+      moviePageUrls.add(href);
+    });
 
   const moviePages = {};
   for (const moviePageUrl of [...moviePageUrls]) {
