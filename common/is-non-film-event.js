@@ -524,6 +524,14 @@ const nonFilmEvents = [
   // An improv and drama class, billed with who it is for ("(No experience
   // required, 18+)")
   /^Act UP - Fun Improv & Drama Workshops\b/i,
+  // A theatre trip the club organises, billed with the play it goes to
+  // ("HAMLET HAIL TO THE THIEF")
+  /^ABRC THEATRE TRIP:/i,
+  /^Fundraiser: Christmas Craft Workshop$/i,
+  // Billed with the theme of the night ("2Pac & Biggie Xmas Edition")
+  /^DWTN paint (?:and|&) Sip:/i,
+  // Only this one: other "An Evening with" listings screen the guest's films
+  /^An Evening with Rachel Cusk: Life of M$/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>

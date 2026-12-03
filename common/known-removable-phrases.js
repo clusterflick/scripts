@@ -2044,6 +2044,8 @@ const knownRemovablePhrases = [
   "Masterpieces of Philippine Cinema:",
   "SCC:",
   "Movie Meet up:",
+  "In the Mix:",
+  "Screening & Panel with the Film's Sound Team",
 ];
 
 module.exports = knownRemovablePhrases;
