@@ -84,6 +84,17 @@ describe("createOccasions", () => {
       ).toEqual({ intro: { guests: ["Benjamin Crais"] } });
     });
 
+    test("reads Q+A as a Q&A (Rich Mix, through Humanitix)", () => {
+      expect(
+        createOccasions(
+          "Make it Make Sense",
+          {},
+          "BSL: This event will have a live introduction lasting 10 minutes and a post-screening Q+A lasting 20 minutes which will be BSL interpreted",
+          at("2026-12-10T18:30Z"),
+        ),
+      ).toEqual({ intro: true, qAndA: true });
+    });
+
     test("names every guest, without the roles between them", () => {
       expect(
         createOccasions(
@@ -168,6 +179,15 @@ describe("createOccasions", () => {
         "an apposition after the name",
         "This screening will be introduced by David Jenkins, editor of Little White Lies.",
         { intro: { guests: ["David Jenkins"] } },
+      ],
+      [
+        // Finch Community Cinema, through Humanitix
+        "a second clause naming someone else",
+        "The screening will feature an introduction by film critic and programmer Roberto Oggiano and a live soundtrack composed and performed by sound artist Lorenzo Prati.",
+        {
+          intro: { guests: ["Roberto Oggiano"] },
+          liveScore: { performers: ["Lorenzo Prati"] },
+        },
       ],
       [
         "a capitalised descriptor before the name",
