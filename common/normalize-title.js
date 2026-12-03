@@ -2327,6 +2327,9 @@ function normalizeTitle(title, options) {
     [/^John Cameron Mitchell$/i, "Hedwig and the Angry Inch"],
     ["Movie Meet up - ", "Movie Meet up: "],
     [/^\(pie\) /i, "Pie: "],
+    ["DocHouse at Central Film School - ", "DocHouse at Central Film School: "],
+    ["Athi Manoharam", "Athimanoharam"],
+    ["Romantic Matinee - ", "Romantic Matinee: "],
   ];
 
   corrections.forEach(([phrase, replacement]) => {

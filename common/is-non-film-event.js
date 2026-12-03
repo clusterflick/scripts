@@ -532,6 +532,13 @@ const nonFilmEvents = [
   /^DWTN paint (?:and|&) Sip:/i,
   // Only this one: other "An Evening with" listings screen the guest's films
   /^An Evening with Rachel Cusk: Life of M$/i,
+  // A social for the party's members, billed after the film they meet at
+  // ("Dune 1:")
+  /Cinema social Conservative in London$/i,
+  /^MEMBERS ONLY: Festive Beer Tasting with Five Points Brewery$/i,
+  // A guided tour of the exhibition, billed with its name ("Londoners on
+  // Trial"), never a screening
+  /^Curator-led Exhibition Tour\b/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>
