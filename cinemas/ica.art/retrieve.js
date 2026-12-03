@@ -18,13 +18,22 @@ async function retrieve() {
   }
   const movieListPage = await movieListResponse.text();
   assertSelector(movieListPage, ".item.films");
-  const $ = cheerio.load(movieListPage);
+
+  // /upcoming stops a few weeks out - on 3 December 2026 its last film was on
+  // the 20th - while /films also lists what is booking further ahead (January's
+  // "My Undesirable Friends"). Read both. /films lists season landing pages
+  // too, which the transform skips.
+  const filmsListPage = await fetchText(`${domain}/films`);
+  assertSelector(filmsListPage, ".item.films");
 
   const moviePageUrls = new Set();
-  $(".item.films").each(function () {
-    const url = $(this).children("a").attr("href");
-    moviePageUrls.add(`${domain}${url}`);
-  });
+  for (const listPage of [movieListPage, filmsListPage]) {
+    const $ = cheerio.load(listPage);
+    $(".item.films").each(function () {
+      const url = $(this).children("a").attr("href");
+      moviePageUrls.add(`${domain}${url}`);
+    });
+  }
 
   const moviePages = {};
   for (const moviePageUrl of [...moviePageUrls]) {
@@ -33,6 +42,7 @@ async function retrieve() {
 
   return {
     movieListPage,
+    filmsListPage,
     moviePages,
   };
 }
