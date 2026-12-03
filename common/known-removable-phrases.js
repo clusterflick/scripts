@@ -1745,6 +1745,7 @@ const knownRemovablePhrases = [
   "NEW DATE:",
   "Drink-Along",
   "DRINK-AND-SING-ALONG",
+  "The Original Sing-A-Long-",
   "A Sing-A-Long Event",
   "A Sing-Along Event",
   "SING-ALONG SCREENING",
@@ -2046,6 +2047,9 @@ const knownRemovablePhrases = [
   "Movie Meet up:",
   "In the Mix:",
   "Screening & Panel with the Film's Sound Team",
+  "DocHouse at Central Film School:",
+  "London, Camera, Action:",
+  "Sh!t Theatre:",
 ];
 
 module.exports = knownRemovablePhrases;
