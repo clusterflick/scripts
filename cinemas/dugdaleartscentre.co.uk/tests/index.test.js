@@ -11,7 +11,7 @@ const isRecording = false;
 
 describe(attributes.name, () => {
   setupPolly(isRecording, __dirname);
-  jest.useFakeTimers().setSystemTime(new Date("2026-08-05"));
+  jest.useFakeTimers().setSystemTime(new Date("2026-12-03"));
 
   it(
     "retrieve and transform",
@@ -50,6 +50,20 @@ describe(attributes.name, () => {
       <div class="whats-on-grid" id="whats_on_grid">
         <div class="empty">
           <h2>We don’t currently have any scheduled events that match your selection.</h2>
+        </div>
+      </div>`;
+
+    expect(await transform({ movieListPage, moviePages: {} }, {})).toEqual([]);
+  });
+
+  it("transforms a listing with no film events to no movies", async () => {
+    const movieListPage = `
+      <div class="whats-on-grid" id="whats_on_grid">
+        <div class="event">
+          <div class="content">
+            <h5 class="event-type">Activity</h5>
+            <h3 class="event-name"><a href="https://www.dugdaleartscentre.co.uk/whats-on/knit-and-natter">Knit &amp; Natter</a></h3>
+          </div>
         </div>
       </div>`;
 
