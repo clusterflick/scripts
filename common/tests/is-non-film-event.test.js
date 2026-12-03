@@ -279,6 +279,10 @@ describe("isNonFilmEvent", () => {
     ["Tooting Run Club: Xmas Party 2026!"],
     ["Fun, Free Friendship Gathering - 2nd Thursday of the month !"],
     ["Act UP - Fun Improv & Drama Workshops! (No experience required, 18+)"],
+    ["ABRC THEATRE TRIP: HAMLET HAIL TO THE THIEF"],
+    ["Fundraiser: Christmas Craft Workshop"],
+    ["DWTN paint and Sip: 2Pac & Biggie Xmas Edition"],
+    ["An Evening with Rachel Cusk: Life of M"],
   ])("flags '%s' as a non-film event", (title) => {
     expect(isNonFilmEvent({ title })).toBe(true);
   });
