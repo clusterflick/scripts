@@ -2050,6 +2050,10 @@ const knownRemovablePhrases = [
   "DocHouse at Central Film School:",
   "London, Camera, Action:",
   "Sh!t Theatre:",
+  "John Cameron Mitchell:",
+  "Movie Tour",
+  ": Minus Color",
+  "Upstairs at the Ritzy",
 ];
 
 module.exports = knownRemovablePhrases;

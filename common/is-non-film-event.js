@@ -539,6 +539,22 @@ const nonFilmEvents = [
   // A guided tour of the exhibition, billed with its name ("Londoners on
   // Trial"), never a screening
   /^Curator-led Exhibition Tour\b/i,
+  // A choir's concert, a gallery's free recital series, an exhibition and a
+  // careers fair, none of them screenings
+  /^London Gay Men['’]s Chorus$/i,
+  /^Concert & Cake: Free 30-minute Piano Concert Series$/i,
+  /^Londoners on Trial: .+ - Exhibition$/i,
+  /^Grads: Career Crossroads \d{4}\b/i,
+  // Socials, classes and workshops with no film attached to them, billed by
+  // the night or by who they are for ("| Ages 40–65 | DateinaDash")
+  /^Friday Night Speed Dating in the City\b/i,
+  /^Merengue Class$/i,
+  /^Sheed Sessions Xmas Shindig$/i,
+  /^ROOM TO PLAY: .+ Workshop$/i,
+  /^Free Yoga and Meditation at Riverside Studios\b/i,
+  // A civic day of talks, not a screening. Anchored, because the phrase could
+  // as easily be a film's own title.
+  /^WHAT WE DID ON CITIZEN FRIDAY$/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>
