@@ -286,6 +286,18 @@ describe("isNonFilmEvent", () => {
     ["Dune 1:  Cinema social Conservative in London"],
     ["MEMBERS ONLY: Festive Beer Tasting with Five Points Brewery"],
     ["Curator-led Exhibition Tour - Londoners on Trial"],
+    ["London Gay Men’s Chorus"],
+    ["Concert & Cake: Free 30-minute Piano Concert Series"],
+    [
+      "Londoners on Trial: Crime, Courts and the Public 1244-1924  - Exhibition",
+    ],
+    ["Grads: Career Crossroads 2027 - Design, Media and Technology"],
+    ["Friday Night Speed Dating in the City | Ages 40–65 | DateinaDash"],
+    ["Merengue Class"],
+    ["Sheed Sessions Xmas Shindig"],
+    ["ROOM TO PLAY: Mid/Plus-Size Workshop"],
+    ["Free Yoga and Meditation at Riverside Studios with Heartfulness"],
+    ["WHAT WE DID ON CITIZEN FRIDAY"],
   ])("flags '%s' as a non-film event", (title) => {
     expect(isNonFilmEvent({ title })).toBe(true);
   });

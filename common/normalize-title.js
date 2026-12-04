@@ -2322,14 +2322,15 @@ function normalizeTitle(title, options) {
       "Mog's Christmas + Preview: Mog's Bad Thing",
       "Mog's Christmas & Mog's Bad Thing",
     ],
-    // The venue bills the film by its director alone. Anchored, so a title
-    // naming him as a guest is left alone.
-    [/^John Cameron Mitchell$/i, "Hedwig and the Angry Inch"],
     ["Movie Meet up - ", "Movie Meet up: "],
     [/^\(pie\) /i, "Pie: "],
     ["DocHouse at Central Film School - ", "DocHouse at Central Film School: "],
     ["Athi Manoharam", "Athimanoharam"],
     ["Romantic Matinee - ", "Romantic Matinee: "],
+    ["Hedwig 25th Anniversary", "Hedwig and the Angry Inch"],
+    // Without the dash, so the title keeps "Diary"
+    ["CORINNE DAY - DIARY", "CORINNE DAY DIARY"],
+    ["The Hillbilly Scientist, Lazarus Lake", "The Hillbilly Scientist"],
   ];
 
   corrections.forEach(([phrase, replacement]) => {
