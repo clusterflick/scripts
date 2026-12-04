@@ -35,13 +35,11 @@ const extractOverviewFromDescription = (description) => {
 };
 
 async function transform({ moviePages }, sourcedEvents) {
-  // The listing is ACF's film tag, which also carries partner events held
+  // No check for an empty listing here: ACF's film tag can have nothing on,
+  // and then lists no events at all. The retrieve tells that apart from a
+  // changed page, and the film tag also carries partner events held
   // elsewhere, so a run where every event is somewhere else is a real listing
-  // with nothing on here - only finding no event pages at all means the parse
-  // broke.
-  if (Object.keys(moviePages).length === 0) {
-    throw new Error("No movies found - the page structure may have changed");
-  }
+  // with nothing on here too.
 
   const movies = [];
 

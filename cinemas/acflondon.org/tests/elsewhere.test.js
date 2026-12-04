@@ -34,6 +34,11 @@ describe("acf london events held elsewhere", () => {
     ).resolves.toEqual([]);
   });
 
+  // The retrieve finds no events when the film tag has nothing on at all.
+  it("reads a listing with no events as nothing on", async () => {
+    await expect(transform({ moviePages: {} }, {})).resolves.toEqual([]);
+  });
+
   // ACF's page for "Ice Station 2026" (November 2026), a partner event at the
   // RGS: the booking block is there, with no location and nothing to book.
   it("skips an event with an empty booking block", async () => {
@@ -58,11 +63,5 @@ describe("acf london events held elsewhere", () => {
     await expect(
       transform({ moviePages: { [url]: page } }, {}),
     ).rejects.toThrow("No booking block found");
-  });
-
-  it("fails when no event pages were found at all", async () => {
-    await expect(transform({ moviePages: {} }, {})).rejects.toThrow(
-      "No movies found - the page structure may have changed",
-    );
   });
 });
