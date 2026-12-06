@@ -1645,8 +1645,6 @@ const knownRemovablePhrases = [
   "Tezuka's",
   "Praavinkoodu ",
   "Prickly pear cocktails, ",
-  "/Minus Colour",
-  "/ Minus Colour",
   "Aleksandar Petrović's ",
   "Ken Russell's",
   "(10th Anniversary) Event",
@@ -2052,7 +2050,6 @@ const knownRemovablePhrases = [
   "Sh!t Theatre:",
   "John Cameron Mitchell:",
   "Movie Tour",
-  ": Minus Color",
   "Upstairs at the Ritzy",
 ];
 

@@ -547,7 +547,7 @@ const nonFilmEvents = [
   /^Grads: Career Crossroads \d{4}\b/i,
   // Socials, classes and workshops with no film attached to them, billed by
   // the night or by who they are for ("| Ages 40–65 | DateinaDash")
-  /^Friday Night Speed Dating in the City\b/i,
+  /^(?:Friday Night|DateinaDash) Speed Dating in the City\b/i,
   /^Merengue Class$/i,
   /^Sheed Sessions Xmas Shindig$/i,
   /^ROOM TO PLAY: .+ Workshop$/i,
@@ -555,6 +555,14 @@ const nonFilmEvents = [
   // A civic day of talks, not a screening. Anchored, because the phrase could
   // as easily be a film's own title.
   /^WHAT WE DID ON CITIZEN FRIDAY$/i,
+  // A dance festival, a stand-up set, a book launch and a concert, none of
+  // them screenings
+  /^AMAPIANOLAND - DETTY DECEMBER FESTIVAL\b/i,
+  /^Ewa Błachnio Stand-Up$/i,
+  /^DOPPELGANGER book launch$/i,
+  /^The Big British Vtuber Concert\b/i,
+  // Anchored, because the phrase could as easily be a film's own title
+  /^A Season of Imagination$/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>

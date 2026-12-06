@@ -298,6 +298,12 @@ describe("isNonFilmEvent", () => {
     ["ROOM TO PLAY: Mid/Plus-Size Workshop"],
     ["Free Yoga and Meditation at Riverside Studios with Heartfulness"],
     ["WHAT WE DID ON CITIZEN FRIDAY"],
+    ["AMAPIANOLAND - DETTY DECEMBER FESTIVAL in LONDON (2000 PEOPLE)"],
+    ["Ewa Błachnio Stand-Up"],
+    ["DateinaDash Speed Dating in the City with DateScore™ | Ages 40-65"],
+    ["A Season of Imagination"],
+    ["DOPPELGANGER book launch"],
+    ["The Big British Vtuber Concert: Christmas Special"],
   ])("flags '%s' as a non-film event", (title) => {
     expect(isNonFilmEvent({ title })).toBe(true);
   });

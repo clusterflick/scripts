@@ -2331,6 +2331,10 @@ function normalizeTitle(title, options) {
     // Without the dash, so the title keeps "Diary"
     ["CORINNE DAY - DIARY", "CORINNE DAY DIARY"],
     ["The Hillbilly Scientist, Lazarus Lake", "The Hillbilly Scientist"],
+    [
+      "Last Christmas, I Gave You George Michael",
+      "George Michael: The Faith Tour",
+    ],
   ];
 
   corrections.forEach(([phrase, replacement]) => {
@@ -2686,6 +2690,11 @@ function normalizeTitle(title, options) {
   // Story", "7 Miles Out: Journey to The Hacienda", "Inside Out: A Curated
   // Short Film Screening".
   title = title.replace(/(?:^|(?<=-))out:\s*/i, "");
+
+  // The colour version of a film billed after its title, spelled either way
+  // and set off with a slash or a colon, spaced or not ("Godzilla Minus Zero/
+  // Minus Color"), so one pattern rather than a phrase per spelling.
+  title = title.replace(/\s*[:/]\s*minus colou?r\b/i, "");
 
   knownRemovablePhrases.forEach((phrase) => {
     title = title.replace(phrase.toLowerCase(), "");
