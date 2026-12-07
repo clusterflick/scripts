@@ -119,12 +119,28 @@ function resolveDay({ weekday, day, month, year }, product) {
     .filter(isRealDate)
     .filter((candidate) => candidate >= published)
     .find((candidate) => !weekday || candidate.getDay() === weekdayIndex);
-  if (!date) {
-    throw new Error(
-      `"${product.title}" gives no year, and its weekday doesn't fall on that date in the two years after it went on sale`,
-    );
-  }
-  return date;
+  if (date) return date;
+
+  // The club sometimes puts an old listing back on sale, which moves its
+  // publish date on without touching its title: "The Swimmer - Friday 13
+  // September" was published again on 6 December 2026, for a screening in
+  // 2024. A weekday that falls on the date in one of the few years before
+  // publication, already past, is that listing rather than a mistake. Four
+  // years back is short of the five a weekday and date take to come round
+  // again, so at most one year fits.
+  const startOfToday = new Date();
+  startOfToday.setHours(0, 0, 0, 0);
+  const pastDate = weekday
+    ? [1, 2, 3, 4]
+        .map((offset) => at(published.getFullYear() - offset))
+        .filter(isRealDate)
+        .find((candidate) => candidate.getDay() === weekdayIndex)
+    : undefined;
+  if (pastDate && pastDate < startOfToday) return pastDate;
+
+  throw new Error(
+    `"${product.title}" gives no year, and its weekday doesn't fall on that date in the two years after it went on sale`,
+  );
 }
 
 function toHoursAndMinutes(timeMatch) {
