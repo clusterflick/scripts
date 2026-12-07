@@ -544,7 +544,7 @@ const nonFilmEvents = [
   /^London Gay Men['’]s Chorus$/i,
   /^Concert & Cake: Free 30-minute Piano Concert Series$/i,
   /^Londoners on Trial: .+ - Exhibition$/i,
-  /^Grads: Career Crossroads \d{4}\b/i,
+  /^Grads: Career Crossroads\b/i,
   // Socials, classes and workshops with no film attached to them, billed by
   // the night or by who they are for ("| Ages 40–65 | DateinaDash")
   /^(?:Friday Night|DateinaDash) Speed Dating in the City\b/i,
@@ -563,6 +563,24 @@ const nonFilmEvents = [
   /^The Big British Vtuber Concert\b/i,
   // Anchored, because the phrase could as easily be a film's own title
   /^A Season of Imagination$/i,
+  // Socials, parties, classes, a quiz, a tour, awards, talks and a concert,
+  // none of them screenings
+  /^Got Soul - End Of Year BH Special\b/i,
+  /^PASCOL — A WINTER GATHERING$/i,
+  /^#IamRemarkable & #ShowMeYouCare Awards$/i,
+  /^Word Space Poetry Workshop$/i,
+  /^Holocaust Memorial Day Event – Staging Holocaust-Era Stories$/i,
+  /^Tuesday eve - Traditional Sanskrit Mantra\b/i,
+  /^P Club x Rackets & Rhythms: End of Year Social$/i,
+  /^Free Tour - Wiener Holocaust Library\b/i,
+  /^BRING YOUR BABY PUB QUIZ\b/i,
+  /^RUMBA LATINA UK - CUBAN SALSA CLASS & PARTY$/i,
+  /^Ragheb Alama London$/i,
+  // basicNormalize drops the comma before this is matched
+  /^United in Love,? United In History: Black Couples Who Made World History$/i,
+  // Anchored, because each could as easily be a film's own title
+  /^Little Flamingos$/i,
+  /^The Scam Before Christmas$/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>

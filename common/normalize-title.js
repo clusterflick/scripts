@@ -2335,6 +2335,7 @@ function normalizeTitle(title, options) {
       "Last Christmas, I Gave You George Michael",
       "George Michael: The Faith Tour",
     ],
+    ["All I Want for Christmas is...Mariah Carey!", "Glitter"],
   ];
 
   corrections.forEach(([phrase, replacement]) => {
