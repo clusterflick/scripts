@@ -304,6 +304,25 @@ describe("isNonFilmEvent", () => {
     ["A Season of Imagination"],
     ["DOPPELGANGER book launch"],
     ["The Big British Vtuber Concert: Christmas Special"],
+    ["Grads: Career Crossroads - Design, Media and Technology"],
+    ["Got Soul - End Of Year BH Special (No Work Monday)"],
+    ["United in Love, United In History: Black Couples Who Made World History"],
+    ["PASCOL — A WINTER GATHERING"],
+    ["#IamRemarkable & #ShowMeYouCare Awards"],
+    ["Word Space Poetry Workshop"],
+    ["Holocaust Memorial Day Event – Staging Holocaust-Era Stories"],
+    [
+      "Tuesday eve - Traditional Sanskrit Mantra: Chanting, Listening & Meditation",
+    ],
+    ["P Club x Rackets & Rhythms: End of Year Social"],
+    ["Little Flamingos"],
+    ["Free Tour - Wiener Holocaust Library and Archive (Tuesdays)"],
+    [
+      "BRING YOUR BABY PUB QUIZ | Walthamstow Parent Social at Big Penny Social",
+    ],
+    ["RUMBA LATINA UK - CUBAN SALSA CLASS & PARTY"],
+    ["The Scam Before Christmas"],
+    ["Ragheb Alama London"],
   ])("flags '%s' as a non-film event", (title) => {
     expect(isNonFilmEvent({ title })).toBe(true);
   });
