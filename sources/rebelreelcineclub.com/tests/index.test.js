@@ -72,4 +72,40 @@ describe(attributes.name, () => {
 
     await expect(findEvents(allIsJoySoho)).rejects.toThrow(/No start time/);
   });
+
+  describe("a year-less listing put back on sale", () => {
+    // The Swimmer screened on Friday 13 September 2024, and the club published
+    // its listing again on 6 December 2026, title unchanged
+    const product = (title) => ({
+      id: "6a0c1e2f",
+      title,
+      fullUrl: "/bookhere/p/dungenessignup-tn58j",
+      publishOn: Date.parse("2026-12-06T23:05:05.558Z"),
+      excerpt:
+        "<p>Screening at 8pm, gates open for drinks and food from 7.30pm</p>",
+      variants: [{ qtyInStock: 0, unlimited: false }],
+    });
+    const venue = "Coal House Cafe, Woodberry Wetlands, London N16";
+
+    beforeEach(() => jest.setSystemTime(new Date("2026-12-07")));
+    afterEach(() => jest.setSystemTime(new Date("2024-12-01")));
+
+    it("is skipped when its weekday places it in a past year", async () => {
+      readJSON.mockImplementation(() => ({
+        products: [product(`The Swimmer - Friday 13 September - ${venue}`)],
+      }));
+
+      await expect(findEvents(plazaCamden)).resolves.toEqual([]);
+    });
+
+    it("still throws when its weekday fits no nearby year", async () => {
+      readJSON.mockImplementation(() => ({
+        products: [product(`The Swimmer - Friday 14 September - ${venue}`)],
+      }));
+
+      await expect(findEvents(plazaCamden)).rejects.toThrow(
+        /its weekday doesn't fall on that date/,
+      );
+    });
+  });
 });
