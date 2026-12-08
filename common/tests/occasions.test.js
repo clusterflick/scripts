@@ -323,6 +323,75 @@ describe("createOccasions", () => {
       ).toEqual({ inConversation: { guests: ["Chris Petit"] } });
     });
 
+    describe("someone joined by a guest to talk", () => {
+      test("names who joins the host, not the host (Everyman, Soundtracking Film Club)", () => {
+        const description =
+          'Join us at Everyman Broadgate on Monday, 14 December, for the final Soundtracking Film Club in partnership with Range Rover, featuring a screening of Emerald Fennell\'s "Wuthering Heights". This closes our series of 10 specially curated events, in a partnership built on a shared belief in excellence, craftsmanship and the power of extraordinary experiences.\n\n' +
+          "Edith Bowman will be joined by Academy Award-winning writer and director Emerald Fennell (Promising Young Woman, Saltburn) to discuss her career across film and television, the stories that shaped her, and what drew her to reimagine Emily Brontë's classic for the big screen.\n\n" +
+          "A passionate and tumultuous love story set against the backdrop of the Yorkshire moors, exploring the intense and destructive relationship between Heathcliff (Jacob Elordi) and Catherine Earnshaw (Margot Robbie), whose forbidden passion for one another turns from romantic to intoxicating in an epic tale of lust, love and madness. Inspired by Emily Brontë's 1847 novel Wuthering Heights.";
+        expect(
+          createOccasions(
+            'Soundtracking Film Club: "Wuthering Heights" with Emerald Fennell',
+            {},
+            description,
+            at("2026-12-14T19:00Z"),
+          ),
+        ).toEqual({ inConversation: { guests: ["Emerald Fennell"] } });
+      });
+
+      test.each([
+        [
+          // Unrestricted View, a work-in-progress screening
+          "the cast and crew, unnamed",
+          "Buy a ghost ticket to attend our exclusive W.I.P screening on the 13th of September at the Hens and Chickens Theatre, London, where we will be joined by some of the cast and crew to talk about the film and the filmmaking experience to date.",
+          at("2026-09-13T18:30Z"),
+        ],
+        [
+          // Through Luma: the guest is described at more length than a name
+          // can be read past
+          "an evening of conversation",
+          "Haseeb Iqbal is joined by one of the most significant photographers in British history, Charlie Phillips OBE, for an evening of conversation and music.",
+          at("2026-11-11T19:00Z"),
+        ],
+      ])("reads %s", (_, description, context) => {
+        expect(createOccasions("Film", {}, description, context)).toEqual({
+          inConversation: true,
+        });
+      });
+
+      test.each([
+        [
+          // Odeon, Godzilla Minus Zero
+          "a synopsis's cast",
+          "Additionally confirmed out of CinemaCon, Ryunosuke Kamiki, the hero who faced Godzilla’s terror in Godzilla Minus One, returns as Koichi Shikishima, and is joined by Minami Hamabe as Noriko Oishi, who miraculously survived Godzilla’s first attack on Tokyo.",
+        ],
+        [
+          // The Cinema Museum
+          "a second film on the bill",
+          "Zombies of Mora Tau opens our ‘season within a season’ look at the world of legendary producer Sam Katzman (1901-1973), whose speciality was low-budget genre films, and is joined by The Vampire, a stately Mexican film that predated Hammer’s Dracula by almost eight months.",
+        ],
+        [
+          // Love Camden
+          "musicians joining a choir",
+          "Voxcetera will be joined by harpist Olivia Jageurs and pianist and organist Martyn Noble, with readings from writer, broadcaster, actor and award-winning podcaster Gyles Brandreth.",
+        ],
+        [
+          // The Royal Albert Hall
+          "a singer's band",
+          "In this exclusive monumental performance, ‘The British Queen of Blues’ will be joined by her full band, alongside the spectacular London-based Engines Orchestra, magnificently conducted by the acclaimed Phil Meadows.",
+        ],
+        [
+          // The Royal Albert Hall
+          "an orchestra and choir",
+          "The Dutch symphonic metal group will be joined by an epic orchestra and choir as they bring their sold-out tour to UK fans for one night only.",
+        ],
+      ])("ignores %s", (_, description) => {
+        expect(
+          createOccasions("Film", {}, description, at("2026-11-11T19:00Z")),
+        ).toEqual({});
+      });
+    });
+
     describe("a form of appearance the description says is remote", () => {
       // The Garden
       const title = "Julien Donkey-Boy + Discussion with Harmony Korine";

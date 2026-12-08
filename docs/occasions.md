@@ -46,6 +46,12 @@ post-film discussion where every voice is welcome"), and a "panel discussion" or
 "in conversation with the final chapter of Taring Padi's Rakyat Pasti Menang",
 an exhibition - is a curator's phrase, not a guest.
 
+Someone "joined by" a guest is an `inConversation` only when the sentence says
+what for: "Edith Bowman will be joined by ... Emerald Fennell ... to discuss her
+career", "joined by ... for an evening of conversation". On its own "joined by"
+is a singer's band, a synopsis's cast ("is joined by Minami Hamabe as Noriko
+Oishi") or a second film on the bill. The guests are who joins, not the host.
+
 Someone appearing by video, online or in a recording isn't in the room, so a
 description saying so ("followed by a video Q&A with ...", "a (video) discussion
 with Harmony Korine") takes that form off what the title bills as well - a title

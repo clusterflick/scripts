@@ -279,6 +279,18 @@ const conversationRole = String.raw`(?:director|filmmaker|film-maker|writer|acto
 const conversationWithWork =
   /\bin conversation with\s+(?:(?:the|an?|our|its|their|this|these)\s+)?(?:[\p{L}'’-]+\s+){0,3}?(?:exhibitions?|chapters?|installations?|works?|programmes?|seasons?|series|collections?|archives?|shows?)(?![\p{L}'’])/iu;
 
+// "Edith Bowman will be joined by ... Emerald Fennell ... to discuss her
+// career" (Everyman's Soundtracking Film Club) - a conversation billed by who
+// joins the host. Only with what they are joined *for*: on its own "joined by"
+// is a concert's band ("will be joined by her full band", the Royal Albert
+// Hall), a synopsis's cast ("is joined by Minami Hamabe as Noriko Oishi") or a
+// second film on the bill ("is joined by The Vampire", the Cinema Museum). The
+// purpose is looked ahead for within the sentence, so the names still follow
+// the match.
+const joinedBy = String.raw`\b(?:will be|is|are)\s+joined\s+(?:on stage\s+|in person\s+)?by\s+`;
+const joinedToTalk = String.raw`(?=[^.!?\n]*?\b(?:to (?:discuss|talk)|for an?\s+(?:[\p{L}'’-]+\s+){0,3}?(?:conversation|discussion|chat))\b)`;
+const joinedByToTalk = new RegExp(`${joinedBy}${joinedToTalk}`, "iu");
+
 const notInTheRoomOrAWork = new RegExp(
   `${notInTheRoom.source}|${conversationWithWork.source}`,
   "iu",
@@ -348,6 +360,17 @@ const rules = [
       "iu",
     ),
     names: "guests",
+    unless: notInTheRoom,
+  },
+  {
+    key: "inConversation",
+    pattern: joinedByToTalk,
+    names: "guests",
+    unless: notInTheRoom,
+  },
+  {
+    key: "inConversation",
+    pattern: joinedByToTalk,
     unless: notInTheRoom,
   },
   {
@@ -433,7 +456,7 @@ const rules = [
 // One cheap test every rule implies, so text that says nothing but a film's
 // name costs one pass rather than a dozen.
 const anySignal =
-  /q\s*&\s*a|q\s*\+\s*a|q\s*and\s*a|screen\s?talk|intro|live|premi[eè]re|preview|conversation|discussion|in person|attendance|panel|masterclass|special guest/i;
+  /q\s*&\s*a|q\s*\+\s*a|q\s*and\s*a|screen\s?talk|intro|live|premi[eè]re|preview|conversation|discussion|in person|attendance|panel|masterclass|special guest|joined/i;
 
 // The occasions one piece of text describes, as an occasions object. A
 // sentence of a description is read with `fromDescription`, which leaves out
@@ -488,6 +511,10 @@ const screeningCue = new RegExp(
     String.raw`\b(?:post|pre)[- ]?screening\b`,
     String.raw`\bscreen\s?talk\b`,
     String.raw`\bafter the (?:screening|film)\b`,
+    // "Haseeb Iqbal is joined by ... Charlie Phillips OBE, for an evening of
+    // conversation and music" (through Luma): someone joining the host to talk
+    // is the event itself.
+    joinedByToTalk.source,
     // Billing added to the film, as a festival heads its page: "+ Q&A with
     // director Alexandre Arcady".
     String.raw`^\s*\+\s`,
