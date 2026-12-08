@@ -329,6 +329,8 @@ describe("isNonFilmEvent", () => {
     ["The Christmas Party - Folk of the Round Table"],
     ["Ragheb Alama London"],
     ["Members only: Christmas Origami workshop"],
+    ["Grads: Industry Networking Event -  Design, Media and Technology"],
+    ["Book Presentation – “Trauma Bonds” by Joshua Nelken-Zitser."],
   ])("flags '%s' as a non-film event", (title) => {
     expect(isNonFilmEvent({ title })).toBe(true);
   });

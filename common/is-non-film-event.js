@@ -591,6 +591,9 @@ const nonFilmEvents = [
   /^The Christmas Party - Folk of the Round Table$/i,
   // A members' craft workshop, not a screening
   /^Members only: Christmas Origami workshop$/i,
+  // A careers networking event and a book presentation, not screenings
+  /^Grads: Industry Networking Event\b/i,
+  /^Book Presentation – “Trauma Bonds”/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>

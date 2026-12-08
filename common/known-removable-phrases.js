@@ -2051,6 +2051,11 @@ const knownRemovablePhrases = [
   "John Cameron Mitchell:",
   "Movie Tour",
   "Upstairs at the Ritzy",
+  "Y2K After Party feat Duncan from Blue",
+  "Short Film Industry Screening",
+  "with Emerald Fennell",
+  "Off The Record:",
+  "A Remarkable Story of Art and Survival",
 ];
 
 module.exports = knownRemovablePhrases;
