@@ -328,6 +328,7 @@ describe("isNonFilmEvent", () => {
     ["Set Stage Gallery Presents: TECHNOfRUITION"],
     ["The Christmas Party - Folk of the Round Table"],
     ["Ragheb Alama London"],
+    ["Members only: Christmas Origami workshop"],
   ])("flags '%s' as a non-film event", (title) => {
     expect(isNonFilmEvent({ title })).toBe(true);
   });

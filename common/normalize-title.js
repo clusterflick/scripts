@@ -2337,6 +2337,8 @@ function normalizeTitle(title, options) {
       "George Michael: The Faith Tour",
     ],
     ["All I Want for Christmas is...Mariah Carey!", "Glitter"],
+    [/Shaun the Sheep$/i, "Shaun the Sheep: The Beast of Mossy Bottom"],
+    ["Sundure Jatra", "Sindure Jatra"],
   ];
 
   corrections.forEach(([phrase, replacement]) => {

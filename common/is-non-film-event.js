@@ -589,6 +589,8 @@ const nonFilmEvents = [
   /^SEX \| A Year in Review: Christmas Quiz$/i,
   /^Set Stage Gallery Presents: TECHNOfRUITION$/i,
   /^The Christmas Party - Folk of the Round Table$/i,
+  // A members' craft workshop, not a screening
+  /^Members only: Christmas Origami workshop$/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>
