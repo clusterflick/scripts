@@ -322,6 +322,11 @@ describe("isNonFilmEvent", () => {
     ],
     ["RUMBA LATINA UK - CUBAN SALSA CLASS & PARTY"],
     ["The Scam Before Christmas"],
+    ["Hip Hop vs R&B @ Plaza Camden - London New Year's Eve 2026"],
+    ["Anna Lapwood: Voyagers"],
+    ["SEX | A Year in Review: Christmas Quiz"],
+    ["Set Stage Gallery Presents: TECHNOfRUITION"],
+    ["The Christmas Party - Folk of the Round Table"],
     ["Ragheb Alama London"],
   ])("flags '%s' as a non-film event", (title) => {
     expect(isNonFilmEvent({ title })).toBe(true);

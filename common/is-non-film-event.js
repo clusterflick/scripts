@@ -581,6 +581,14 @@ const nonFilmEvents = [
   // Anchored, because each could as easily be a film's own title
   /^Little Flamingos$/i,
   /^The Scam Before Christmas$/i,
+  // A club night, a concert, a quiz, a gallery night and a folk Christmas
+  // party, none of them screenings. The club night is billed with the year it
+  // is in ("- London New Year's Eve 2026").
+  /^Hip Hop vs R&B @ Plaza Camden\b/i,
+  /^Anna Lapwood: Voyagers$/i,
+  /^SEX \| A Year in Review: Christmas Quiz$/i,
+  /^Set Stage Gallery Presents: TECHNOfRUITION$/i,
+  /^The Christmas Party - Folk of the Round Table$/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>
