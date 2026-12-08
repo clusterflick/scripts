@@ -145,6 +145,7 @@ function normalizeTitle(title, options) {
     ["Superworm + ", "Superworm & "],
     ["Before Sunset (2004) + ", "Before Sunset (2004) & "],
     ["I, Your Mother + ", "I, Your Mother & "],
+    ["Woubi Cheri + ", "Woubi Cheri & "],
     // Double bills billed with a plus, which the separator rule reads as a
     // separator and drops the second film at. The second film is named because
     // the same venues bill an intro or a short after these films with a plus.
