@@ -594,6 +594,9 @@ const nonFilmEvents = [
   // A careers networking event and a book presentation, not screenings
   /^Grads: Industry Networking Event\b/i,
   /^Book Presentation – “Trauma Bonds”/i,
+  // A speed dating night, billed by who it is for ("| Ages 23-45 yrs |
+  // DateinaDash")
+  /^Speed Dating Balham @ The Exhibit\b/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>
