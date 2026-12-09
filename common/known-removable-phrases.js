@@ -2056,6 +2056,11 @@ const knownRemovablePhrases = [
   "with Emerald Fennell",
   "Off The Record:",
   "A Remarkable Story of Art and Survival",
+  "Queer Filmmakers Network Mixer:",
+  "Morland Estate Film Club",
+  "film with Jane Giles & Ali Catterall",
+  ": A Kwanzaa Celebration",
+  "Sketching, gossip & alcohol-free cocktails & ",
 ];
 
 module.exports = knownRemovablePhrases;

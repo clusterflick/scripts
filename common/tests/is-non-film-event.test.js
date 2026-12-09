@@ -301,6 +301,7 @@ describe("isNonFilmEvent", () => {
     ["AMAPIANOLAND - DETTY DECEMBER FESTIVAL in LONDON (2000 PEOPLE)"],
     ["Ewa Błachnio Stand-Up"],
     ["DateinaDash Speed Dating in the City with DateScore™ | Ages 40-65"],
+    ["Speed Dating Balham @ The Exhibit | Ages 23-45 yrs | DateinaDash"],
     ["A Season of Imagination"],
     ["DOPPELGANGER book launch"],
     ["The Big British Vtuber Concert: Christmas Special"],
