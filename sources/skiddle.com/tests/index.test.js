@@ -1,5 +1,6 @@
 /** @jest-environment setup-polly-jest/jest-environment-node */
 const {
+  disableCache,
   setupPolly,
   schemaValidate,
   silenceConsoleLog,
@@ -15,6 +16,10 @@ jest.mock("../../../common/utils", () => ({
   ...jest.requireActual("../../../common/utils"),
   readJSON: jest.fn(),
 }));
+// Passthrough the daily cache so every page is served by the recordings below,
+// rather than read from or written to cache files on disk.
+jest.mock("../../../common/cache");
+disableCache();
 
 const isRecording = false;
 
