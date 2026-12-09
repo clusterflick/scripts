@@ -18,6 +18,20 @@ const durationMatch = /\s+min(ute)?s?\.?/i;
 const yearMatch = /(^|\s)\d{4}($|,)/i;
 const classificationMatch = /\s+\(([^)]+)\)$/i;
 
+// Written as free text: "172 mins", "60 minutes including adverts", or for a
+// long film "2hrs 46 mins (excluding adverts ...)". Reading only the leading
+// number made that last one 2 minutes, so hours are counted too.
+const parseDurationMins = (text) => {
+  if (!text) return undefined;
+  const hours = text.match(/(\d+)\s*(hrs?|hours?)\b/i);
+  const mins = text.match(/(\d+)\s*min/i);
+  if (!hours && !mins) throw new Error(`Unreadable duration "${text}"`);
+  return (
+    (hours ? parseInt(hours[1], 10) : 0) * 60 +
+    (mins ? parseInt(mins[1], 10) : 0)
+  );
+};
+
 const getClassification = (colophonSource, detailsSource, titleSource) => {
   const validClassifications = [
     colophonSource,
@@ -38,7 +52,7 @@ const getOverview = (fullColophon, details, trailer, title) => {
   const rawDuration = details.duration || colophonDuration;
 
   return createOverview({
-    duration: rawDuration?.replace(durationMatch, ""),
+    duration: parseDurationMins(rawDuration),
     year: colophon.find((val) => val.match(yearMatch)),
     directors: director?.replace(directorMatch, ""),
     classification: getClassification(
