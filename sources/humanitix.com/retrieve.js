@@ -5,7 +5,11 @@ const { getEventUrl } = require("./utils");
 const USER_AGENT =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:151.0) Gecko/20100101 Firefox/151.0";
 
-const API_URL = "https://humanitix.com/api/recommendations";
+// Humanitix moved its search from a POST to /api/recommendations onto tRPC in
+// December 2026: the old endpoint now answers 405, allowing only GET. The query
+// is the same object as before, sent as the first entry of a tRPC batch in the
+// query string, and the events come back wrapped in that batch's result.
+const API_URL = "https://humanitix.com/trpc/recommendations";
 
 const GEOBOX = {
   slug: "gb--england--london",
@@ -25,14 +29,8 @@ const GEOBOX = {
 };
 
 async function fetchPage(page, stateKey) {
-  return fetchJson(API_URL, {
-    method: "POST",
-    headers: {
-      "User-Agent": USER_AGENT,
-      "content-type": "application/json",
-      Accept: "*/*",
-    },
-    body: JSON.stringify({
+  const input = {
+    0: {
       query: "",
       locationQuery: "",
       locationType: "",
@@ -55,8 +53,21 @@ async function fetchPage(page, stateKey) {
       category: "filmMediaAndEntertainment",
       stateKey,
       geobox: GEOBOX,
-    }),
+    },
+  };
+  const url = new URL(API_URL);
+  url.searchParams.set("batch", "1");
+  url.searchParams.set("input", JSON.stringify(input));
+  const [response] = await fetchJson(url.href, {
+    headers: { "User-Agent": USER_AGENT, Accept: "*/*" },
   });
+  const events = response?.result?.data;
+  if (!Array.isArray(events)) {
+    throw new Error(
+      `Unexpected Humanitix response for page ${page}: ${JSON.stringify(response).slice(0, 500)}`,
+    );
+  }
+  return events;
 }
 
 async function retrieve() {

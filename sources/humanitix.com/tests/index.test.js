@@ -23,16 +23,16 @@ silenceConsoleLog();
 
 describe(attributes.name, () => {
   setupPolly(isRecording, __dirname);
-  jest.useFakeTimers().setSystemTime(new Date("2026-12-03"));
+  jest.useFakeTimers().setSystemTime(new Date("2026-12-09"));
 
   describe.each([
     {
-      name: "Finch Community Cinema",
-      alternativeNames: ["Finch Cafe/Restaurant"],
-      address: "12 Sidworth Street, London, E8 3SD, UK",
-      geo: { lat: 51.53977173949334, lon: -0.05752235164484993 },
-      expectedMatches: 1,
-      stateKey: "00000000-0000-4000-8000-000000000003",
+      name: "Rich Mix",
+      alternativeNames: [],
+      address: "35-47 Bethnal Green Road, London, E1 6LA, UK",
+      geo: { lat: 51.52457570406875, lon: -0.07315388679058897 },
+      expectedMatches: 20,
+      stateKey: "00000000-0000-4000-8000-000000000009",
     },
     {
       name: "Rio Cinema",
@@ -40,7 +40,7 @@ describe(attributes.name, () => {
       address: "107 Kingsland High Street, London, E8 2PB, UK",
       geo: { lat: 51.54970097438604, lon: -0.07550473771574956 },
       expectedMatches: 0,
-      stateKey: "00000000-0000-4000-8000-000000000004",
+      stateKey: "00000000-0000-4000-8000-00000000000a",
     },
   ])(
     "$name",
@@ -48,16 +48,16 @@ describe(attributes.name, () => {
       it(
         "retrieve and find events",
         async () => {
-          // Polly matches on the request body, so the stateKey must be the
-          // recorded one. Each case needs its own: the server leaves out what it
+          // Polly matches on the request URL, which carries the query, so the
+          // stateKey must be the recorded one. Each case needs its own: the server leaves out what it
           // has already served under a key, so a reused one returns nothing.
           jest.spyOn(crypto, "randomUUID").mockReturnValue(stateKey);
           const { events, eventPages } = await retrieve();
 
           // Make sure the input looks roughly correct
           expect(events).toBeTruthy();
-          expect(events).toHaveLength(63);
-          expect(Object.keys(eventPages)).toHaveLength(63);
+          expect(events).toHaveLength(61);
+          expect(Object.keys(eventPages)).toHaveLength(61);
 
           readJSON.mockImplementation(() => ({ events, eventPages }));
 
