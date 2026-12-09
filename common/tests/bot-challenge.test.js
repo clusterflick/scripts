@@ -45,6 +45,7 @@ describe("classifyFetchResponse", () => {
     ["cf-mitigated", "challenge", "cloudflare"],
     ["sg-captcha", "challenge", "siteground"],
     ["cdn-challenge", "true", "bunny-shield"],
+    ["x-amzn-waf-action", "challenge", "aws-waf"],
   ])("trusts %s for %s", (header, value, vendor) => {
     expect(classify(403, "", { [header]: value })).toEqual({
       kind: "challenge",
@@ -52,6 +53,12 @@ describe("classifyFetchResponse", () => {
       via: header,
       status: 403,
     });
+  });
+
+  it("recognises an AWS WAF challenge, a 202 with an empty body", () => {
+    expect(
+      classify(202, "", { "x-amzn-waf-action": "challenge" }),
+    ).toMatchObject({ vendor: "aws-waf", status: 202 });
   });
 
   it("recognises a SiteGround challenge even though it is a 202", () => {

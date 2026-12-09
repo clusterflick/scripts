@@ -32,6 +32,12 @@ const isSiteGroundChallengeFetchResponse = (response) =>
 const isBunnyShieldChallengeFetchResponse = (response) =>
   response?.headers?.get("cdn-challenge") === "true";
 
+// AWS WAF's challenge, as CloudFront serves it in front of Skiddle's event
+// pages: a 202 with an empty body and `x-amzn-waf-action: challenge`. `fetch`
+// counts the 202 as ok, so without the header the empty page passed for the
+// event page itself and the retrieve failed on a missing `__NEXT_DATA__`
+// instead (9 December 2026).
+
 // A *block* is not a challenge: there is no puzzle being offered, the request
 // was simply refused. It carries no `cf-mitigated` header and none of the
 // challenge copy, so without this it reads as an ordinary failed page load —
@@ -57,6 +63,7 @@ const CHALLENGE_HEADERS = [
   { header: "cf-mitigated", value: "challenge", vendor: "cloudflare" },
   { header: "sg-captcha", value: "challenge", vendor: "siteground" },
   { header: "cdn-challenge", value: "true", vendor: "bunny-shield" },
+  { header: "x-amzn-waf-action", value: "challenge", vendor: "aws-waf" },
 ];
 
 // Say whether a response was a bot refusal, and which: `{ kind, vendor, via,
