@@ -11,7 +11,7 @@ const isRecording = false;
 
 describe(attributes.name, () => {
   setupPolly(isRecording, __dirname);
-  jest.useFakeTimers().setSystemTime(new Date("2026-11-02"));
+  jest.useFakeTimers().setSystemTime(new Date("2026-12-09"));
 
   it(
     "retrieve and transform",
@@ -19,7 +19,7 @@ describe(attributes.name, () => {
       const retrieved = await retrieve();
 
       // Make sure the input looks roughly correct
-      expect(retrieved.events).toHaveLength(67);
+      expect(retrieved.events).toHaveLength(99);
 
       const output = sortAndFilterMovies(await transform(retrieved, {}));
       expect(
@@ -33,7 +33,7 @@ describe(attributes.name, () => {
         .map(addTestCategory);
 
       // Make sure the data looks roughly correct
-      expect(data).toHaveLength(8);
+      expect(data).toHaveLength(3);
 
       expect(schemaValidate(data)).toBe(true);
       expect(data).toMatchSnapshot();

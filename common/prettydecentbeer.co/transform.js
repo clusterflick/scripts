@@ -1,5 +1,5 @@
 const cheerio = require("cheerio");
-const { parse, startOfDay } = require("date-fns");
+const { isValid, parse, startOfDay } = require("date-fns");
 const {
   createAccessibility,
   createOccasions,
@@ -26,14 +26,22 @@ async function transform(attributes, { events }, sourcedEvents) {
   const taproomLine = new RegExp(`^${taproom}:\\s*(.+)$`);
 
   const movies = events
-    .map((event) => ({
-      event,
-      date: parse(
+    .map((event) => {
+      // Seconds since the December 2026 widget (v2.56): "18:00:00". A date
+      // that doesn't parse would otherwise fail the filter below and drop the
+      // screening without a word.
+      const date = parse(
         `${event.start.date} ${event.start.time}`,
-        "yyyy-MM-dd HH:mm",
+        "yyyy-MM-dd HH:mm:ss",
         new Date(),
-      ),
-    }))
+      );
+      if (!isValid(date)) {
+        throw new Error(
+          `"${event.name}" has a start we can't read: ${JSON.stringify(event.start)}`,
+        );
+      }
+      return { event, date };
+    })
     .filter(({ event, date }) => FILM_EVENT.test(event.name) && date >= today)
     .map(({ event, date }) => {
       const lines = getDescriptionLines(event.description);
