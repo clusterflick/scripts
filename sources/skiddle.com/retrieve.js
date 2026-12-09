@@ -1,5 +1,7 @@
 const { format } = require("date-fns");
-const { fetchJson, fetchText } = require("../../common/utils");
+const { withCamoufoxSession } = require("../../common/get-page-with-camoufox");
+const { getPageEscalating } = require("../../common/camoufox-escalation");
+const { fetchJson, getId } = require("../../common/utils");
 const attributes = require("./attributes");
 const seededVenues = require("./seeded-venues");
 
@@ -56,6 +58,26 @@ async function search(params) {
   return events;
 }
 
+// Skiddle's event pages sit behind AWS WAF, which on 9 December 2026 began
+// answering the runner with its challenge - a 202 with an empty body - while
+// the search API beside them still answered. So each page is tried cheaply
+// first and the session escalates to Camoufox at the first challenge, as
+// Close-Up's and JW3's do - see `common/camoufox-escalation.js`. The search
+// stays on fetch.
+//
+// The page's data is what the retrieve reads, and a challenge can't carry it,
+// so it is what tells the real page apart and what the browser waits for.
+const EVENT_PAGE_SELECTOR = "script#__NEXT_DATA__";
+
+// One cache entry per page, so a rerun after a failure part-way through
+// resumes rather than paying for every page again - which matters once each
+// costs a browser load. The hash keeps the key unique; the slug keeps the cache
+// directory readable.
+const getCacheKey = (url) => {
+  const slug = new URL(url).pathname.split("/").filter(Boolean).at(-2);
+  return `${attributes.id}-${getId(url)}-${slug}`;
+};
+
 /**
  * Read an event from its own page.
  *
@@ -65,8 +87,10 @@ async function search(params) {
  * 6pm on 17 October is searched as "2026-10-17T18:00:00+00:00", which is 7pm
  * in London.
  */
-async function retrieveEvent(url) {
-  const html = await fetchText(url);
+async function retrieveEvent(getPage, url) {
+  const html = await getPageEscalating(getPage, url, getCacheKey(url), {
+    selector: EVENT_PAGE_SELECTOR,
+  });
   const match = html.match(
     /<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/,
   );
@@ -101,10 +125,13 @@ async function retrieve() {
     ...new Set([...filmEvents, ...venueEvents].map(({ link }) => link)),
   ];
 
-  const events = [];
-  for (const url of eventUrls) {
-    events.push(await retrieveEvent(url));
-  }
+  const events = await withCamoufoxSession(async (getPage) => {
+    const retrieved = [];
+    for (const url of eventUrls) {
+      retrieved.push(await retrieveEvent(getPage, url));
+    }
+    return retrieved;
+  });
 
   return { events };
 }
