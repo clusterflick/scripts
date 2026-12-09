@@ -13,6 +13,18 @@ const getKeywordId = ($) => {
   return match ? Number(match[1]) : undefined;
 };
 
+// Screenings are in the IMAX, and their pages say so ("Location: IMAX: The
+// Ronson Theatre"). Search results also hold group-booking pages, articles and
+// late events, which don't.
+const isImaxScreeningPage = ($) =>
+  Array.from($(".c-info-block--primary .o-label")).some((el) => {
+    const label = $(el);
+    return (
+      label.text().trim().toLowerCase() === "location:" &&
+      /^\s*IMAX\b/i.test(label.parent().text().replace(label.text(), ""))
+    );
+  });
+
 async function retrieve() {
   const now = new Date();
   const getProductionSeasons = (keywordIds) =>
@@ -66,8 +78,12 @@ async function retrieve() {
   );
   // The listings carry no link to a film's page, so it is found through the
   // site search. The first result can't be trusted: "Dune (12A)" ranks Dune:
-  // Part Three's page above Part One's. A page is only taken once the keyword
-  // its booking link filters on covers this production.
+  // Part Three's page above Part One's. Only IMAX screening pages are
+  // candidates, and one whose booking link filters on a keyword is skipped
+  // unless that keyword covers this production. Not every film page has such
+  // a link - the long-running documentaries' pages only point at the generic
+  // ticket site - so a page without one is taken as it was before: there is
+  // nothing on it to rule it out.
   const pages = {};
   const getPage = async (url) => {
     if (!(url in pages)) pages[url] = await fetchText(url);
@@ -104,16 +120,19 @@ async function retrieve() {
       .filter((href) => href?.startsWith("/"));
 
     for (const resultPath of resultPaths) {
+      if (!resultPath.startsWith("/see-and-do/")) continue;
       const url = `${domain}${resultPath}`;
       const page = await getPage(url);
-      const keywordId = getKeywordId(cheerio.load(page));
-      if (keywordId === undefined) continue;
-      const productionIds = await getProductionIdsForKeyword(keywordId);
-      if (productionIds.has(productionSeasonId)) {
-        movie.moviePageUrl = url;
-        moviePages[url] = page;
-        break;
+      const $page = cheerio.load(page);
+      if (!isImaxScreeningPage($page)) continue;
+      const keywordId = getKeywordId($page);
+      if (keywordId !== undefined) {
+        const productionIds = await getProductionIdsForKeyword(keywordId);
+        if (!productionIds.has(productionSeasonId)) continue;
       }
+      movie.moviePageUrl = url;
+      moviePages[url] = page;
+      break;
     }
 
     if (!movie.moviePageUrl) {
