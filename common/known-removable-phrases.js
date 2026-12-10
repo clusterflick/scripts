@@ -308,6 +308,7 @@ const knownRemovablePhrases = [
   "Intergalactic Experience",
   "Community Screening and Q&A",
   "Film Screening and Q&A",
+  "film screening and talent Q&A",
   ": screening and panel discussion with director",
   "screening and Q&A with Byline Times",
   "Special Screening and Q&A",
