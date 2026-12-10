@@ -96,8 +96,8 @@ describe("getPresent", () => {
 
     const { showings } = await getPresent(root);
 
-    expect([...showings.keys()]).toEqual(["venue.com-1"]);
-    expect(showings.get("venue.com-1")).toEqual({
+    expect([...showings.keys()]).toEqual(["a.com/venue.com-1"]);
+    expect(showings.get("a.com/venue.com-1")).toEqual({
       venueId: "a.com",
       title: "Fight Club",
       category: "movie",
@@ -109,14 +109,18 @@ describe("getPresent", () => {
     });
   });
 
-  // Combine fails on the same collision (scripts/combine/assert-unique-showing-ids.js).
-  it("refuses a showing id listed by two venues", async () => {
+  // Combine fails on this (scripts/combine/assert-unique-showing-ids.js), but
+  // older releases hold it, and the registry can record it as it was.
+  it("keeps a showing id listed by two venues apart", async () => {
     writeVenue("a.com", [showing()]);
     writeVenue("b.com", [showing()]);
 
-    await expect(getPresent(root)).rejects.toThrow(
-      "Showing id venue.com-1 is listed more than once (a.com, b.com)",
-    );
+    const { showings } = await getPresent(root);
+
+    expect([...showings.keys()]).toEqual([
+      "a.com/venue.com-1",
+      "b.com/venue.com-1",
+    ]);
   });
 
   it("skips a file that does not hold a list of showings", async () => {

@@ -50,10 +50,9 @@ function parseTagDate(tag) {
  *
  * @param {string} directory - A directory of transformed-data venue files
  * @returns {Promise<{ movies: Map<string, number|undefined>, venues: Map<string, number>, showings: Map<string, object> }>}
- *   TMDB id -> last performance, venue id -> last performance, and showing id
- *   -> `{ venueId, title, category, url, performances: Map<notes, last performance> }`
- * @throws {Error} If a showing id is listed more than once - see
- *   scripts/combine/assert-unique-showing-ids.js, which fails combine for it
+ *   TMDB id -> last performance, venue id -> last performance, and
+ *   `<venue id>/<showing id>` -> `{ venueId, title, category, url,
+ *   performances: Map<notes, last performance> }`
  */
 /**
  * The latest performance time across a set of showings, or undefined when
@@ -93,13 +92,12 @@ async function getPresent(directory) {
       const latest = getLatestPerformance([showing]);
 
       if (latest !== undefined) {
-        const claimed = showingsPresent.get(showing.showingId);
-        if (claimed) {
-          throw new Error(
-            `Showing id ${showing.showingId} is listed more than once (${claimed.venueId}, ${file})`,
-          );
-        }
-        showingsPresent.set(showing.showingId, {
+        // Keyed by venue as well as showing: a sourced event matched to two
+        // venues arrives with one showing id at both. Combine fails a release
+        // for that (scripts/combine/assert-unique-showing-ids.js), but older
+        // releases hold it, and the registry has no reason to fail the diff
+        // job over a collision it can record faithfully.
+        showingsPresent.set(`${file}/${showing.showingId}`, {
           venueId: file,
           title: showing.title,
           category: showing.category,
