@@ -88,3 +88,37 @@ it("reads the rest of the details from the paragraph layout", async () => {
     classification: "12A",
   });
 });
+
+// The venue's "Tender Loving Care + Q&A" page bolds the labels rather than the
+// values, which once published "Year of Release:" as the film's year.
+it("reads the details when the label is in bold rather than the value", async () => {
+  const movie = {
+    id: "5601",
+    title: "Tender Loving Care + Q&A with Marion Bailey",
+    url: "https://riversidestudios.co.uk/whats-on/uiZ-tender-loving-care-qa-with-marion-bailey/",
+    duration: "138 minutes",
+    age_rating_class: "",
+    performances: {},
+  };
+  const page = `
+    <html><body><div class="te">
+      <p><strong>Tender Loving Care + Q&amp;A with lead actress Marion Bailey</strong><br>&nbsp;</p>
+      <p><strong>Film: </strong>108 mins</p>
+      <p><strong>Age Rating:</strong> 15</p>
+      <p><strong>Director: </strong>Mike Leigh</p>
+      <p><strong>Cast:</strong> Marion Bailey, Kate O'Flynn, Paul Jesson</p>
+      <p><strong>Year of Release:</strong> 2026</p>
+    </div></body></html>
+  `;
+  const [output] = await transform(
+    { movieListPage: [movie], moviePages: { [movie.url]: page } },
+    {},
+  );
+
+  expect(output.overview).toMatchObject({
+    year: "2026",
+    directors: ["Mike Leigh"],
+    actors: ["Marion Bailey", "Kate O'Flynn", "Paul Jesson"],
+    classification: "15",
+  });
+});

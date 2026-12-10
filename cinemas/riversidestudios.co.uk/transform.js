@@ -59,16 +59,21 @@ function getOverviewData(pageData) {
   });
 
   // Newer pages list the details in .te, either as a figure table or as
-  // paragraphs of the form "Language: <strong>German with subtitles</strong>"
+  // paragraphs with part of the line in bold. Which part varies between pages:
+  // "Language: <strong>German with subtitles</strong>" bolds the value, while
+  // "<strong>Year of Release:</strong> 2026" bolds the label - reading the bold
+  // text as the value once published "Year of Release:" as a film's year. So
+  // the value is whatever follows the label's colon, wherever the bold sits.
   const assignDetail = (label, value) => {
     const field = detailFields[basicNormalize(label)];
     if (field && value) data[field] = value;
   };
   $(".te p").each(function () {
-    const $strong = $(this).find("strong").first();
-    const label = getText($(this)).split(":")[0];
-    if (!$strong.length || label === getText($(this))) return;
-    assignDetail(`${label}:`, getText($strong));
+    if (!$(this).find("strong").length) return;
+    const text = getText($(this));
+    const colon = text.indexOf(":");
+    if (colon === -1) return;
+    assignDetail(text.slice(0, colon + 1), text.slice(colon + 1).trim());
   });
   $(".te figure table tr").each(function () {
     const cells = $(this).find("td");
