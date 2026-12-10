@@ -111,6 +111,7 @@ const setupDirectory = async (type) => {
 
     const {
       buildRegistry,
+      buildShowingRegistry,
       buildVenueRegistry,
       getPresent,
       readPreviousRegistry,
@@ -124,6 +125,9 @@ const setupDirectory = async (type) => {
     );
     const previousVenueRegistry = await readPreviousRegistry(
       path.join(process.cwd(), "previous-registry", "venue-registry.json"),
+    );
+    const previousShowingRegistry = await readPreviousRegistry(
+      path.join(process.cwd(), "previous-registry", "showing-registry.json"),
     );
 
     await setupDirectory("diffed-data");
@@ -145,6 +149,18 @@ const setupDirectory = async (type) => {
       buildVenueRegistry({
         present: present.venues,
         previousRegistry: previousVenueRegistry,
+        release,
+      }),
+    );
+    // What the website's film club and festival matchers read, kept for the
+    // showings that have gone, so a club page can say when it last screened.
+    // The clubs themselves are defined on the website - see
+    // buildShowingRegistry for why this holds showings rather than clubs.
+    await writeJSON(
+      path.join(process.cwd(), "diffed-data", "showing-registry.json"),
+      buildShowingRegistry({
+        present: present.showings,
+        previousRegistry: previousShowingRegistry,
         release,
       }),
     );

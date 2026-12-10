@@ -43,9 +43,17 @@ function parseTagDate(tag) {
  * performances are counted whether or not their listing matched TheMovieDB: an
  * unmatched film, a quiz or a talk is still the venue putting something on.
  *
+ * Showings are collected for the showing registry: what a venue listed each
+ * showing as, and the latest performance under each distinct note. Like
+ * venues, a showing counts whether or not it matched TheMovieDB - a club night
+ * is often a quiz or a double bill - and only once it has a performance.
+ *
  * @param {string} directory - A directory of transformed-data venue files
- * @returns {Promise<{ movies: Map<string, number|undefined>, venues: Map<string, number> }>}
- *   TMDB id -> last performance, and venue id -> last performance
+ * @returns {Promise<{ movies: Map<string, number|undefined>, venues: Map<string, number>, showings: Map<string, object> }>}
+ *   TMDB id -> last performance, venue id -> last performance, and showing id
+ *   -> `{ venueId, title, category, url, performances: Map<notes, last performance> }`
+ * @throws {Error} If a showing id is listed more than once - see
+ *   scripts/combine/assert-unique-showing-ids.js, which fails combine for it
  */
 /**
  * The latest performance time across a set of showings, or undefined when
@@ -71,6 +79,7 @@ function getLatestPerformance(showings) {
 async function getPresent(directory) {
   const movies = new Map();
   const venues = new Map();
+  const showingsPresent = new Map();
 
   for (const file of (await fs.readdir(directory)).sort()) {
     const showings = await readJSON(path.join(directory, file));
@@ -82,6 +91,22 @@ async function getPresent(directory) {
 
     for (const showing of showings) {
       const latest = getLatestPerformance([showing]);
+
+      if (latest !== undefined) {
+        const claimed = showingsPresent.get(showing.showingId);
+        if (claimed) {
+          throw new Error(
+            `Showing id ${showing.showingId} is listed more than once (${claimed.venueId}, ${file})`,
+          );
+        }
+        showingsPresent.set(showing.showingId, {
+          venueId: file,
+          title: showing.title,
+          category: showing.category,
+          url: showing.url,
+          performances: getLatestByNotes(showing.performances),
+        });
+      }
 
       const id = showing.themoviedb?.id;
       if (id === undefined || id === null) continue;
@@ -96,7 +121,29 @@ async function getPresent(directory) {
     }
   }
 
-  return { movies, venues };
+  return { movies, venues, showings: showingsPresent };
+}
+
+/**
+ * The latest performance time under each distinct note a showing carries. A
+ * film club is often only named in a performance's notes - the Japanese Film
+ * Club's own source supplies "Japanese Film Club" on the screenings it runs at
+ * venues that list the film plainly - so one showing can be the club's on one
+ * night and not the next, and the note has to be kept with its time.
+ *
+ * A performance without notes is filed under the empty string.
+ *
+ * @param {Array<object>} performances - A transformed showing's performances
+ * @returns {Map<string, number>} notes -> latest performance time
+ */
+function getLatestByNotes(performances) {
+  const latest = new Map();
+  for (const { time, notes } of performances ?? []) {
+    if (typeof time !== "number") continue;
+    const key = notes ?? "";
+    if (!(latest.get(key) >= time)) latest.set(key, time);
+  }
+  return latest;
 }
 
 /**
@@ -368,6 +415,143 @@ function buildVenueRegistry({ present, previousRegistry, release }) {
 }
 
 /**
+ * Fold a release of transformed data into the showing registry: every showing
+ * listed in the last year, with what the venue called it, its category, where
+ * it was and the latest performance under each note it carried.
+ *
+ * It exists for the website's film club and festival pages. A club is not
+ * something this pipeline knows about - it is a set of matchers over showing
+ * titles, notes, URLs and venues, defined on the website - so once a club's
+ * last screening has passed, nothing in the listings remembers it happened.
+ * This keeps the fields those matchers read, for showings that have gone, so
+ * the website can run its own matchers over them and say when a club last
+ * screened. Keeping the fields rather than a per-club answer is deliberate:
+ * the club definitions live in one place, and a club added there finds its
+ * history straight away instead of waiting for its next screening.
+ *
+ * Retention is the movie registry's year. Unlike venues, showings are not
+ * bounded by anything - every listing ever made would be kept - and a year is
+ * also how far back the website's short date ("21 Jun") can go without naming
+ * the wrong one.
+ *
+ * Like buildVenueRegistry, the fold does not depend on the order releases
+ * arrive in: `lastSeen`, each performance time and the registry's own release
+ * only ever take the later value, so a backfill can fold older releases
+ * straight into the published registry. Title and URL are taken from whichever
+ * release saw the showing last.
+ *
+ * @param {object} options
+ * @param {Map<string, object>} options.present - The `showings` of getPresent
+ * @param {object} [options.previousRegistry] - The last published showing registry
+ * @param {string} options.release - Tag of the release being folded in
+ * @param {number} [options.retentionDays] - Days before an absent entry is dropped
+ * @returns {object} The showing registry to publish
+ */
+function buildShowingRegistry({
+  present,
+  previousRegistry,
+  release,
+  retentionDays = RETENTION_DAYS,
+}) {
+  if (parseTagDate(release) === null) {
+    throw new Error(
+      `Could not parse a date out of release tag "${release}"; expected YYYYMMDD.HHMMSS`,
+    );
+  }
+
+  const previousShowings = previousRegistry?.showings ?? {};
+  const previousRelease = previousRegistry?.metadata?.release;
+  // Release tags are `YYYYMMDD.HHMMSS`, so they order lexicographically.
+  const latestRelease =
+    previousRelease && previousRelease > release ? previousRelease : release;
+  const latestDate = parseTagDate(latestRelease);
+
+  const showings = {};
+  let pruned = 0;
+
+  for (const [id, entry] of Object.entries(previousShowings)) {
+    if (present.has(id)) continue;
+
+    const lastSeenDate = parseTagDate(entry.lastSeen);
+    // As in buildRegistry: an entry with no readable age would otherwise be
+    // kept forever, hiding whatever wrote it.
+    if (lastSeenDate === null) {
+      throw new Error(
+        `Showing ${id} has an unparseable lastSeen tag "${entry.lastSeen}"`,
+      );
+    }
+    if (latestDate - lastSeenDate > retentionDays * MS_PER_DAY) {
+      pruned++;
+      continue;
+    }
+
+    showings[id] = entry;
+  }
+
+  let listed = 0;
+  for (const [id, showing] of present) {
+    const previous = previousShowings[id];
+    // Only an older release than the entry's own - a backfill - leaves the
+    // entry describing the showing as it was last seen.
+    const source =
+      previous?.lastSeen && previous.lastSeen > release
+        ? previous
+        : { ...showing, lastSeen: release };
+
+    // A backfilled release from further back than the window would only be
+    // pruned again by the next fold.
+    if (
+      latestDate - parseTagDate(source.lastSeen) >
+      retentionDays * MS_PER_DAY
+    ) {
+      pruned++;
+      continue;
+    }
+
+    const byNotes = new Map(
+      (previous?.performances ?? []).map(({ time, notes }) => [
+        notes ?? "",
+        time,
+      ]),
+    );
+    for (const [notes, time] of showing.performances) {
+      if (!(byNotes.get(notes) >= time)) byNotes.set(notes, time);
+    }
+
+    showings[id] = {
+      venueId: source.venueId,
+      title: source.title,
+      category: source.category,
+      ...(source.url ? { url: source.url } : {}),
+      lastSeen: source.lastSeen,
+      // Notes left out rather than empty when there were none, as a
+      // transformed performance leaves them out.
+      performances: [...byNotes]
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([notes, time]) => (notes ? { time, notes } : { time })),
+    };
+    listed++;
+  }
+
+  const gone = Object.keys(showings).length - listed;
+  console.log(
+    `➡️  Showing registry holds ${Object.keys(showings).length} showings: ${listed} listed in ${release}, ${gone} gone (${pruned} pruned)`,
+  );
+
+  return {
+    metadata: {
+      release: latestRelease,
+      retentionDays,
+      showingCount: Object.keys(showings).length,
+    },
+    // Sorted so an unchanged registry serialises identically run to run.
+    showings: Object.fromEntries(
+      Object.entries(showings).sort(([a], [b]) => a.localeCompare(b)),
+    ),
+  };
+}
+
+/**
  * Read the previously published registry, if there is one. Its absence is
  * expected on the very first run and whenever the download step found no
  * release to take it from, and means the registry starts over from what is
@@ -391,6 +575,7 @@ async function readPreviousRegistry(filePath) {
 module.exports = {
   RETENTION_DAYS,
   buildRegistry,
+  buildShowingRegistry,
   buildVenueRegistry,
   getLatestPerformance,
   getPresent,
