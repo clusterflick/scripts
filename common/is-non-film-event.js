@@ -601,6 +601,11 @@ const nonFilmEvents = [
   // than by any film
   /^Alternatíva presents: SLOW BURN\b/i,
   /^GUEST EVENT: LIVE MUSIC\b/i,
+  // A New Year's Eve club night, a garden event and a book club's Christmas
+  // party, none of them screenings
+  /\bNYE NAACH\b/i,
+  /^Our Mothers' Secret Garden$/i,
+  /^Rock 'n' Roll Book Club Christmas Party\b/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>

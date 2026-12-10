@@ -2062,6 +2062,10 @@ const knownRemovablePhrases = [
   "film with Jane Giles & Ali Catterall",
   ": A Kwanzaa Celebration",
   "Sketching, gossip & alcohol-free cocktails & ",
+  "NEER:",
+  "Thinking in Frames:",
+  "Kitchen-Sink Realism, or Dickensian Fantasy?",
+  "Dorothy Arzner's Birthday Party:",
 ];
 
 module.exports = knownRemovablePhrases;
