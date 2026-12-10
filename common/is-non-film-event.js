@@ -606,6 +606,10 @@ const nonFilmEvents = [
   /\bNYE NAACH\b/i,
   /^Our Mothers' Secret Garden$/i,
   /^Rock 'n' Roll Book Club Christmas Party\b/i,
+  // A wreath-making workshop and a dental industry event, none of them
+  // screenings
+  /^Luxury Fresh Christmas Wreath Making Workshop\b/i,
+  /^Element X Bego X Ivoclar UK Event$/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>

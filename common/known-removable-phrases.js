@@ -2066,6 +2066,8 @@ const knownRemovablePhrases = [
   "Thinking in Frames:",
   "Kitchen-Sink Realism, or Dickensian Fantasy?",
   "Dorothy Arzner's Birthday Party:",
+  "Moving Pictures:",
+  "Edward Albee's ",
 ];
 
 module.exports = knownRemovablePhrases;

@@ -2346,6 +2346,7 @@ function normalizeTitle(title, options) {
       "Sketching, gossip & alcohol-free cocktails & ",
     ],
     ["NEER | ", "NEER: "],
+    ["Tony Palmer Film – Callas", "Callas: A Documentary"],
   ];
 
   corrections.forEach(([phrase, replacement]) => {

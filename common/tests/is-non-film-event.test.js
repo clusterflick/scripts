@@ -309,6 +309,10 @@ describe("isNonFilmEvent", () => {
     ["2027  NYE NAACH - New Year's Eve Bollywood and Bhangra Party"],
     ["Our Mothers' Secret Garden"],
     ["Rock 'n' Roll Book Club Christmas Party with Bob Stanley"],
+    [
+      "Luxury Fresh Christmas Wreath Making Workshop + Complimentary Glass of Fizz",
+    ],
+    ["Element X Bego X Ivoclar UK Event"],
     ["A Season of Imagination"],
     ["DOPPELGANGER book launch"],
     ["The Big British Vtuber Concert: Christmas Special"],
