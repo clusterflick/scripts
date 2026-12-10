@@ -302,6 +302,10 @@ describe("isNonFilmEvent", () => {
     ["Ewa Błachnio Stand-Up"],
     ["DateinaDash Speed Dating in the City with DateScore™ | Ages 40-65"],
     ["Speed Dating Balham @ The Exhibit | Ages 23-45 yrs | DateinaDash"],
+    ["Alternatíva presents: SLOW BURN VOL. 1"],
+    [
+      "GUEST EVENT: LIVE MUSIC - Scenecollapser presents Greet, Dawn Terry + Aster",
+    ],
     ["A Season of Imagination"],
     ["DOPPELGANGER book launch"],
     ["The Big British Vtuber Concert: Christmas Special"],

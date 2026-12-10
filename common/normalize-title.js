@@ -2339,6 +2339,7 @@ function normalizeTitle(title, options) {
     ["All I Want for Christmas is...Mariah Carey!", "Glitter"],
     [/Shaun the Sheep$/i, "Shaun the Sheep: The Beast of Mossy Bottom"],
     ["Sundure Jatra", "Sindure Jatra"],
+    ["Bridget Jones Diary 2001", "Bridget Jones Diary (2001)"],
     ["Queer Filmmakers Network Mixer + ", "Queer Filmmakers Network Mixer: "],
     [
       "Sketching, gossip & alcohol-free cocktails + ",

@@ -597,6 +597,10 @@ const nonFilmEvents = [
   // A speed dating night, billed by who it is for ("| Ages 23-45 yrs |
   // DateinaDash")
   /^Speed Dating Balham @ The Exhibit\b/i,
+  // A club night and a gig the venues host, billed by their line-ups rather
+  // than by any film
+  /^Alternatíva presents: SLOW BURN\b/i,
+  /^GUEST EVENT: LIVE MUSIC\b/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>
