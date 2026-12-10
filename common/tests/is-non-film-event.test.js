@@ -306,6 +306,9 @@ describe("isNonFilmEvent", () => {
     [
       "GUEST EVENT: LIVE MUSIC - Scenecollapser presents Greet, Dawn Terry + Aster",
     ],
+    ["2027  NYE NAACH - New Year's Eve Bollywood and Bhangra Party"],
+    ["Our Mothers' Secret Garden"],
+    ["Rock 'n' Roll Book Club Christmas Party with Bob Stanley"],
     ["A Season of Imagination"],
     ["DOPPELGANGER book launch"],
     ["The Big British Vtuber Concert: Christmas Special"],

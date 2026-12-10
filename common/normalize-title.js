@@ -2345,6 +2345,7 @@ function normalizeTitle(title, options) {
       "Sketching, gossip & alcohol-free cocktails + ",
       "Sketching, gossip & alcohol-free cocktails & ",
     ],
+    ["NEER | ", "NEER: "],
   ];
 
   corrections.forEach(([phrase, replacement]) => {
