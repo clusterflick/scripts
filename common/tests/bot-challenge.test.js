@@ -96,6 +96,20 @@ describe("classifyFetchResponse", () => {
     ).toMatchObject({ kind: "block", via: "response-text" });
   });
 
+  // As Ticketek served Backyard Cinema's show page on 11 December 2026.
+  it("recognises Akamai's edge refusal", () => {
+    expect(
+      classify(
+        403,
+        '<html><head>\n<title>Access Denied</title>\n</head><body>\n<h1>Access Denied</h1>\n \nYou don\'t have permission to access "http://premier.ticketek.co.uk/shows/show.aspx?" on this server.<p>\nReference #18.161a1202.1797008908.7b8fa05f\n</p><p>https://errors.edgesuite.net/18.161a1202.1797008908.7b8fa05f</p>\n</body></html>',
+      ),
+    ).toMatchObject({ kind: "block", vendor: "akamai", via: "response-text" });
+  });
+
+  it("does not read a site's own Access Denied page as Akamai's", () => {
+    expect(classify(403, "<h1>Access Denied</h1> Please sign in")).toBeNull();
+  });
+
   it("never judges a good page on its text", () => {
     expect(classify(200, "<h1>Just a Moment (2026)</h1>")).toBeNull();
   });

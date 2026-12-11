@@ -4,6 +4,9 @@ const attributes = require("../attributes");
 
 jest.mock("../../../common/ticketek.co.uk/retrieve", () => jest.fn());
 const ticketekRetrieve = require("../../../common/ticketek.co.uk/retrieve");
+const {
+  withCamoufoxSession,
+} = require("../../../common/get-page-with-camoufox");
 const retrieve = require("../retrieve");
 
 // The declared closure this venue's carve-out rides on. Read rather than
@@ -11,9 +14,11 @@ const retrieve = require("../retrieve");
 // with it when it lapses.
 const closure = expectedClosures.find(({ venue }) => venue === attributes.id);
 
-// What the retrieve throws while Ticketek refuses last season's show: Akamai's
-// "Access Denied" never renders the page it waits for.
-const refusal = new Error("locator.waitFor: Timeout 90000ms exceeded.");
+// What the Ticketek retrieve throws when Akamai's edge refuses the show page.
+const refusal = Object.assign(
+  new Error("Ticketek refused https://premier.ticketek.co.uk/shows/show.aspx"),
+  { botRefusal: { kind: "block", vendor: "akamai" } },
+);
 
 const retrieved = { movieListPage: "<html></html>", moviePages: {} };
 
@@ -64,4 +69,35 @@ describe("backyard cinema retrieve when Ticketek refuses the show", () => {
       await expect(retrieve()).resolves.toEqual(retrieved);
     },
   );
+});
+
+describe("backyard cinema retrieve escalating to Camoufox", () => {
+  silenceConsoleLog();
+
+  beforeEach(() => {
+    ticketekRetrieve.mockReset();
+  });
+
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+
+  it("retries a refused show page through Camoufox", async () => {
+    ticketekRetrieve
+      .mockRejectedValueOnce(refusal)
+      .mockResolvedValueOnce(retrieved);
+    await expect(retrieve()).resolves.toEqual(retrieved);
+    expect(ticketekRetrieve).toHaveBeenCalledTimes(2);
+    expect(ticketekRetrieve).toHaveBeenLastCalledWith(attributes, {
+      withSession: withCamoufoxSession,
+    });
+  });
+
+  it("does not escalate a failure that isn't a refusal", async () => {
+    jest.useFakeTimers().setSystemTime(new Date("2026-07-11"));
+    const timeout = new Error("locator.waitFor: Timeout 90000ms exceeded.");
+    ticketekRetrieve.mockRejectedValue(timeout);
+    await expect(retrieve()).rejects.toThrow(timeout.message);
+    expect(ticketekRetrieve).toHaveBeenCalledTimes(1);
+  });
 });
