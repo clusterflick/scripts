@@ -148,8 +148,8 @@ const expectedClosures = [
   },
   {
     venue: "backyardcinema.co.uk",
-    from: "2026-12-03",
-    until: "2026-12-05",
+    from: "2026-12-11",
+    until: "2026-12-12",
     // Out of season, by the venue's own word: "Christmas at Backyard Cinema
     // 2025 has now come to an end", with no 2026 season announced and no
     // booking links anywhere on the site.
@@ -170,6 +170,12 @@ const expectedClosures = [
     // Extended to 5 December: the site is unchanged - Christmas 2025 still the
     // only Christmas page, Romeo + Juliet's tour also "has now come to an end",
     // and no booking links anywhere - and Ticketek still refuses BYCXMAS25.
+    //
+    // Lapsed on 5 December, and from the 6th Ticketek went back to its
+    // "doesn't exist" page, which the retrieve saved as no events. On the
+    // afternoon of 11 December it refused BYCXMAS25 again, on every attempt and
+    // after the router was restarted for a new IP. Reopened for 11 and 12
+    // December: the site still announces no 2026 season.
     reason: "out of season, last season's Ticketek show refused",
   },
 ];
