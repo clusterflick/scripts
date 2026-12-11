@@ -190,13 +190,20 @@ async function main() {
   );
 
   const started = Date.now();
+  // Each release takes longer than the last: the registry grows as it folds,
+  // and it is rewritten after every release. An average over the whole run
+  // would promise too little, so the estimate is taken from recent releases.
+  const finishedAt = [started];
+  const RECENT = 10;
   const restore = quiet();
   try {
     for (const [index, tag] of pending.entries()) {
-      const elapsed = Date.now() - started;
+      const window = finishedAt.slice(-RECENT - 1);
+      const perRelease =
+        (window[window.length - 1] - window[0]) / (window.length - 1);
       const eta =
         index > 0
-          ? `, ~${formatDuration((elapsed / index) * (pending.length - index))} left`
+          ? `, ~${formatDuration(perRelease * (pending.length - index))} left`
           : "";
       process.stdout.write(
         `\r  ${index + 1}/${pending.length} ${tag}${eta}`.padEnd(60),
@@ -213,6 +220,7 @@ async function main() {
       // A crash between the two folds that release again, which is harmless.
       await writeJSON(outRegistryPath, registry);
       await writeJSON(foldedPath, [...folded].sort());
+      finishedAt.push(Date.now());
     }
   } finally {
     restore();
