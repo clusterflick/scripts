@@ -610,6 +610,13 @@ const nonFilmEvents = [
   // screenings
   /^Luxury Fresh Christmas Wreath Making Workshop\b/i,
   /^Element X Bego X Ivoclar UK Event$/i,
+  // A gig's pre-party, a club night's Christmas special, a singles night, a
+  // workshop and a sound bath, none of them screenings
+  /^JAMIE T PRE PARTY$/i,
+  /^Slow Jamm: Friendsmas Special$/i,
+  /^RED LIPS Singles Night\b/i,
+  /^LEARN FROM US & DEEP DIVE$/i,
+  /^The Oracle Chamber: Hypnosound Bath$/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>
