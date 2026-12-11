@@ -179,6 +179,18 @@ never had a performance gets no entry; its absence is the record. Nothing in
 this repo consumes it: the website merges it onto its venues at build time, the
 same way it merges the ratings out of `data-matched`.
 
+It publishes `showing-registry.json` too: every showing listed in the last
+year, with the fields the website's film club and festival matchers read - the
+venue's own title, category, URL, venue - and the latest performance under each
+note it carried. A club is a set of those matchers, defined on the website in
+`@clusterflick/catalogue`, so once its last screening passes nothing in the
+listings remembers it; the website runs its matchers over this to say "Last
+screening was ...", as a venue page does. It holds showings rather than an
+answer per club because the club list changes on the website without a release
+of the package, and a club added there finds its history at once. Retention is
+the movie registry's year, and its fold keeps only later values, so
+`helpers/backfill-showing-registry.js` folds older releases straight into it.
+
 `departed` runs after `combine` in the same job. Movies the registry knows about
 that `combine` did not produce have finished their run, and it writes them to
 `combined-data/departed-movies.json` so the website can keep rendering pages
