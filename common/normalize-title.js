@@ -2347,6 +2347,11 @@ function normalizeTitle(title, options) {
     ],
     ["NEER | ", "NEER: "],
     ["Tony Palmer Film – Callas", "Callas: A Documentary"],
+    [
+      "Christopher Nolan in Conversation + ",
+      "Christopher Nolan in Conversation & ",
+    ],
+    ["Docs Night - ", "Docs Night: "],
   ];
 
   corrections.forEach(([phrase, replacement]) => {
