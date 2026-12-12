@@ -2068,6 +2068,11 @@ const knownRemovablePhrases = [
   "Dorothy Arzner's Birthday Party:",
   "Moving Pictures:",
   "Edward Albee's ",
+  "Christopher Nolan in Conversation &",
+  "Daniela Völker:",
+  "Plus Live Broadcast Interview",
+  "Event Paused",
+  "Docs Night:",
 ];
 
 module.exports = knownRemovablePhrases;

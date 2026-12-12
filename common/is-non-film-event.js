@@ -617,6 +617,19 @@ const nonFilmEvents = [
   /^RED LIPS Singles Night\b/i,
   /^LEARN FROM US & DEEP DIVE$/i,
   /^The Oracle Chamber: Hypnosound Bath$/i,
+  // A day party, a disco, a masterclass, a life drawing class, a dance class,
+  // a gallery tour, a quiz and karaoke night and a science lecture, none of
+  // them screenings
+  /^AMAPIANO LAND\b/i,
+  /^Shadobeni$/i,
+  /^Social Disco for Adults with Learning Disabilities\b/i,
+  /^Agave Masterclass at The Perception$/i,
+  /^Life painting at Newington Green Meeting House\b/i,
+  /^Freedom Jazz Dance$/i,
+  /^Introduction to Africanistic Movement$/i,
+  /^BSL Tour: Kang Seung Lee$/i,
+  /^ULTIMATE Christmas Quiz and Karaoke FUNdraiser\b/i,
+  /^Stemness Regeneration and Immunity: from development to therapy$/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>
