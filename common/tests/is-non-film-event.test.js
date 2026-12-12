@@ -332,6 +332,8 @@ describe("isNonFilmEvent", () => {
       "ULTIMATE Christmas Quiz and Karaoke FUNdraiser in aid of BRAX Foundation",
     ],
     ["Stemness, Regeneration and Immunity: from development to therapy"],
+    ["Book talk: The Vanishing Girl of Kabul"],
+    ["Cash Out: An Evening with Nick Hornby"],
     ["A Season of Imagination"],
     ["DOPPELGANGER book launch"],
     ["The Big British Vtuber Concert: Christmas Special"],

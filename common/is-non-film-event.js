@@ -630,6 +630,9 @@ const nonFilmEvents = [
   /^BSL Tour: Kang Seung Lee$/i,
   /^ULTIMATE Christmas Quiz and Karaoke FUNdraiser\b/i,
   /^Stemness Regeneration and Immunity: from development to therapy$/i,
+  // A book talk and an evening with an author, neither of them screenings
+  /^Book talk: The Vanishing Girl of Kabul$/i,
+  /^Cash Out: An Evening with Nick Hornby$/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>
