@@ -13,7 +13,7 @@ module.exports = {
   },
   url: "https://calderbookshop.com/",
   address: "51 The Cut, London, SE1 8LF, UK",
-  geo: { lat: 51.503034, lon: -0.106711 },
+  geo: { lat: 51.503034202890014, lon: -0.10712807426805025 },
   structure: "solo",
   type: "Theatre",
   programming: "host",

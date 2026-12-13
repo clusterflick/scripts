@@ -6,11 +6,11 @@ module.exports = {
   socials: {
     letterboxd: null,
     twitter: null,
-    instagram: null,
+    instagram: "180.studios",
   },
   url: "https://www.180studios.com/",
   address: "180 The Strand, London, WC2R 1EA, UK",
-  geo: { lat: 51.512422, lon: -0.115084 },
+  geo: { lat: 51.51252938735034, lon: -0.11485044291664699 },
   structure: "solo",
   type: "Creative Space",
   programming: "host",

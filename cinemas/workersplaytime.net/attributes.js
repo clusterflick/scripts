@@ -15,7 +15,7 @@ module.exports = {
   },
   url: "https://workersplaytime.net/THISWEEK.htm",
   address: "42-46 Pollard Row, Bethnal Green, London, E2 6NB, UK",
-  geo: { lat: 51.527082, lon: -0.063328 },
+  geo: { lat: 51.52808274656514, lon: -0.06383608954408143 },
   structure: "solo",
   type: "Music Venue",
   programming: "host",

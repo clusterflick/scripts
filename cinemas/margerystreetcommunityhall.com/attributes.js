@@ -5,11 +5,11 @@ module.exports = {
   socials: {
     letterboxd: null,
     twitter: null,
-    instagram: null,
+    instagram: "margeryst_communityhall",
   },
   url: "https://www.margerystreetcommunityhall.com/",
   address: "1 Margery Street, London, WC1X 0HR, UK",
-  geo: { lat: 51.5264481, lon: -0.1126882 },
+  geo: { lat: 51.526693306115845, lon: -0.1125938418097312 },
   structure: "solo",
   type: "Community Centre",
   programming: "host",

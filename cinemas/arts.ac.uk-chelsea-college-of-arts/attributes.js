@@ -10,7 +10,7 @@ module.exports = {
   },
   url: "https://www.arts.ac.uk/colleges/chelsea-college-of-arts",
   address: "16 John Islip Street, London, SW1P 4JU, UK",
-  geo: { lat: 51.4902025, lon: -0.1280451 },
+  geo: { lat: 51.49021249224992, lon: -0.12804644291750555 },
   structure: "group",
   groupName: "University of the Arts London",
   type: "University & College",

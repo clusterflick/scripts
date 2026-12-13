@@ -14,7 +14,7 @@ module.exports = {
   },
   url: "https://hlsi.org.uk/events/category/music-and-film/films/",
   address: "11 South Grove, Highgate, London, N6 6BS, UK",
-  geo: { lat: 51.57035, lon: -0.148216 },
+  geo: { lat: 51.57026310378213, lon: -0.1486201321500357 },
   structure: "solo",
   type: "Cultural Centre",
   programming: "host",
