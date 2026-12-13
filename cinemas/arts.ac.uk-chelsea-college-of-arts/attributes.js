@@ -9,8 +9,8 @@ module.exports = {
   domain: "https://www.arts.ac.uk",
   socials: {
     letterboxd: null,
-    twitter: "UAL",
-    instagram: "unioftheartslondon",
+    twitter: "ChelseaUAL",
+    instagram: "chelseaual",
   },
   url: "https://www.arts.ac.uk/colleges/chelsea-college-of-arts",
   address: "16 John Islip Street, London, SW1P 4JU, UK",
