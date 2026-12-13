@@ -28,6 +28,26 @@ const {
 const { getSeriesId } = require("./series-sessions");
 const { buildTicketsUrl, splitLocalDateTime } = require("./organizer-events");
 
+// Eventbrite's own classification, as against the free-text tags an organiser
+// adds (prefixed OrganizerTag), which say whatever the organiser likes
+const hasEventbriteTag = (tags, prefix, names) =>
+  tags.some(
+    (tag) =>
+      tag.prefix === prefix && names.includes(basicNormalize(tag.display_name)),
+  );
+
+const isReligiousEvent = (tags) =>
+  hasEventbriteTag(tags, "EventbriteCategory", [
+    basicNormalize("Religion & Spirituality"),
+  ]) ||
+  hasEventbriteTag(tags, "EventbriteSubCategory", [
+    basicNormalize("Religious/Spiritual"),
+  ]);
+
+const isScreeningEvent = (tags) =>
+  hasEventbriteTag(tags, "EventbriteFormat", [basicNormalize("Screening")]) ||
+  hasEventbriteTag(tags, "EventbriteSubCategory", [basicNormalize("Film")]);
+
 // Events recovered from an organiser's own calendar carry no `tags`:
 // Eventbrite attaches them to search results only, and they are absent from the
 // event page too. The tag rules below therefore can't speak to those events -
@@ -41,6 +61,14 @@ function isExcludedEvent({ name, tags = [] }) {
         basicNormalize(tag.display_name).includes("healthcare"),
     )
   ) {
+    return true;
+  }
+
+  // Exclude religious events - a carol service, a mosque talk, a church's New
+  // Year's Eve celebration held in a hired screen ("New Year's Eve" at
+  // Greenwich Picturehouse, whose title is also a film's) - unless Eventbrite
+  // files them as a screening, as it does a church's film night
+  if (isReligiousEvent(tags) && !isScreeningEvent(tags)) {
     return true;
   }
 
