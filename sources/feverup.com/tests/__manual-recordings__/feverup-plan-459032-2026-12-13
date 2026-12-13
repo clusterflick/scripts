@@ -1,0 +1,670 @@
+{
+  "a_b_testing": null,
+  "access_rules": [],
+  "available_locales": [
+    "de-DE",
+    "es-ES",
+    "fr-FR",
+    "it-IT"
+  ],
+  "base_locale": "en-GB",
+  "category": null,
+  "categories": [
+    "Entertainment",
+    "Play",
+    "Theatre Performance"
+  ],
+  "taxonomy_term_ids": [
+    101005,
+    200001,
+    300003,
+    400024,
+    500006,
+    600007,
+    600008,
+    700005,
+    850302
+  ],
+  "taxonomy_term_uids": [
+    "101005",
+    "200001",
+    "300003",
+    "400024",
+    "500006",
+    "600007",
+    "600008",
+    "700005",
+    "850302"
+  ],
+  "city_available_locales": [
+    "de-DE",
+    "fr-FR",
+    "it-IT",
+    "es-ES",
+    "en-GB"
+  ],
+  "city_code": "LON",
+  "city_country_iso_code": "UK",
+  "city_slug": "london",
+  "city_slug_lang": "en",
+  "city_standard_id": 1006886,
+  "custom_label": {
+    "text": "Fever exclusive",
+    "background_color": "#6f41d7",
+    "text_color": "#ffffff",
+    "border_color": null
+  },
+  "custom_labels": [
+    {
+      "text": "Fever exclusive",
+      "background_color": "#6f41d7",
+      "text_color": "#ffffff",
+      "border_color": null,
+      "id": 333,
+      "uid": "333",
+      "type": null
+    }
+  ],
+  "default_level_display": "disabled",
+  "default_session": {
+    "id": 552204504,
+    "uid": "552204504",
+    "attend_text": "Join in!",
+    "available_tickets": 30,
+    "has_available_tickets": true,
+    "currency": "GBP",
+    "ends_at_iso": "2027-01-31T17:00:00+00:00",
+    "expiration_iso": "2027-01-31T15:00:00+00:00",
+    "purchasable_from_iso": null,
+    "label": "Zone C",
+    "last_tickets": false,
+    "max_num_tickets": 30,
+    "min_num_tickets": 1,
+    "place_id": 10707,
+    "place_uid": "10707",
+    "price": 39.5,
+    "starts_at_iso": "2027-01-31T16:00:00+00:00",
+    "surcharge_per_ticket": 1.98,
+    "surcharge_per_transaction": 0,
+    "timezone": "Europe/London"
+  },
+  "session_recommendation": {
+    "recommended_by": "promoter_lp_v1",
+    "is_fallback": false,
+    "fallback_reason": null,
+    "computed_at": "2026-12-13T12:15:33.157987+00:00"
+  },
+  "date_promoter": null,
+  "description": "<style type=\"text/css\">* { box-sizing: border-box; }\nimg { max-width: 100%; }\n\n.tje-wrap { max-width: 100%; overflow-x: hidden; }\n\n.tje-section-title {\n  font-size: 1rem;\n  font-weight: 700;\n  letter-spacing: -0.01em;\n  color: #0f0f0f;\n  margin: 0 0 0.875rem 0;\n  position: relative;\n  padding-bottom: 0.5rem;\n}\n\n.tje-section-title::after {\n  content: \"\";\n  display: block;\n  position: absolute;\n  bottom: 0;\n  left: 0;\n  width: 3rem;\n  height: 4px;\n  background: #C8222A;\n  border-radius: 3px;\n}\n\n.tje-label-small {\n  font-size: 0.65rem;\n  font-weight: 700;\n  letter-spacing: 0.14em;\n  text-transform: uppercase;\n  color: #8a8a8a;\n  margin: 0 0 0.625rem 0;\n  display: block;\n}\n\n.tje-intro {\n  font-size: 1rem;\n  line-height: 1.7;\n  color: #444;\n  margin: 0 0 1.5rem 0;\n}\n\n.tje-hero-quote {\n  position: relative;\n  padding: 0.75rem 0 0.75rem 1.25rem;\n  margin: 1.5rem 0 1.75rem 0;\n  border-left: 4px solid #C8222A;\n}\n\n.tje-hero-quote p {\n  margin: 0;\n  font-family: Georgia, 'Times New Roman', serif;\n  font-size: 1.35rem;\n  line-height: 1.3;\n  font-weight: 500;\n  font-style: italic;\n  color: #0f0f0f;\n  letter-spacing: -0.01em;\n}\n\n.tje-hero-quote .quote-accent {\n  color: #C8222A;\n  font-style: italic;\n  font-weight: 700;\n}\n\n/* Show the line break only on mobile */\n.tje-mobile-break {\n  display: none;\n}\n\n@media (max-width: 48rem) {\n  .tje-mobile-break {\n    display: inline;\n  }\n}\n\n.tje-divider {\n  border: none;\n  border-top: 1px solid #ece9e3;\n  margin: 1.75rem 0;\n  height: 0;\n}\n\n.tje-badges {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 0.5rem;\n  margin-bottom: 1.5rem;\n}\n\n.tje-badge {\n  font-size: 0.7rem;\n  font-weight: 600;\n  letter-spacing: 0.02em;\n  padding: 0.3rem 0.7rem;\n  border-radius: 2rem;\n  white-space: nowrap;\n  display: inline-flex;\n  align-items: center;\n  gap: 0.3rem;\n}\n\n.tje-badge-dark {\n  background: transparent;\n  color: #032230;\n  border: 1px solid rgba(3, 34, 48, 0.25);\n}\n\n.tje-highlights {\n  list-style: none;\n  padding: 0;\n  margin: 0 0 0.5rem 0;\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  gap: 0.75rem;\n}\n\n@media (max-width: 48rem) {\n  .tje-highlights { grid-template-columns: 1fr; }\n}\n\n.tje-highlights li {\n  font-size: 0.95rem;\n  line-height: 1.55;\n  color: #222;\n  padding: 1rem 1.25rem;\n  background: #f5f5f5;\n  border-radius: 0.5rem;\n  border-left: 3px solid #C8222A;\n}\n\n.tje-case-card {\n  border: none;\n  border-radius: 0.875rem;\n  padding: 1.25rem 1.5rem 1.5rem;\n  margin-bottom: 0.75rem;\n  background: linear-gradient(160deg, #060d1a 0%, #0d1428 20%, #1a0d35 45%, #3d0f5a 70%, #6b1a7a 100%);\n  color: #fff;\n}\n\n.tje-case-card .card-poster {\n  margin: 0 0 1.3rem -0.9rem;\n  text-align: left;\n  font-family: \"Arial Black\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", sans-serif;\n  font-weight: 900;\n  font-size: 3.7rem;\n  line-height: 0.82;\n  text-transform: uppercase;\n  letter-spacing: -1px;\n  word-spacing: -0.25em;\n  transform: scaleX(0.95);\n}\n\n.tje-case-card .card-description {\n  font-size: 0.92rem;\n  color: #cbd5e0;\n  line-height: 1.65;\n  margin: 0;\n}\n\n.tje-warning {\n  margin-top: 1rem;\n  background: #FDF0E0;\n  border: none;\n  border-radius: 0.625rem;\n  padding: 0.875rem 1rem;\n  font-size: 0.82rem;\n  color: #5C3D14;\n  display: flex;\n  gap: 0.625rem;\n  align-items: flex-start;\n  line-height: 1.55;\n}\n\n.tje-steps {\n  display: flex;\n  flex-direction: row;\n  gap: 0.625rem;\n  flex-wrap: nowrap;\n  position: relative;\n  align-items: stretch;\n  margin-top: 0.5rem;\n}\n\n.tje-step {\n  flex: 1;\n  min-width: 0;\n  background: #f5f5f5;\n  border-radius: 0.875rem;\n  padding: 2.5rem 0.875rem 1rem;\n  text-align: center;\n  border: none;\n  position: relative;\n  z-index: 1;\n  margin: 1.125rem 0 0 0;\n}\n\n/* Desktop: dashed connectors between circles (not extending past first/last) */\n.tje-step:not(:last-child)::after {\n  content: \"\";\n  position: absolute;\n  top: -1px;\n  left: 50%;\n  right: calc(-50% - 0.625rem);\n  height: 2px;\n  background: repeating-linear-gradient(to right, #C8222A 0, #C8222A 6px, transparent 6px, transparent 12px);\n  z-index: 0;\n}\n\n.tje-step-num {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 2.25rem;\n  height: 2.25rem;\n  background: #C8222A;\n  color: #fff;\n  border-radius: 50%;\n  font-size: 0.92rem;\n  font-weight: 800;\n  border: 4px solid #fff;\n  box-shadow: 0 0 0 1px rgba(200, 34, 42, 0.25);\n  position: absolute;\n  top: -1.125rem;\n  left: 50%;\n  transform: translateX(-50%);\n  z-index: 2;\n}\n\n.tje-step .card-title {\n  font-weight: 700;\n  font-size: 0.9rem;\n  margin: 0 0 0.375rem 0;\n  color: #0f0f0f;\n  display: block;\n}\n\n.tje-step .card-description {\n  font-size: 0.78rem;\n  color: #666;\n  margin: 0;\n  line-height: 1.5;\n  display: block;\n}\n\n/* Mobile: stacked vertical with vertical dashed line */\n@media (max-width: 48rem) {\n  .tje-steps {\n    flex-direction: column;\n    padding-left: 2.5rem;\n    gap: 0.75rem;\n  }\n\n  /* Hide desktop horizontal connectors on mobile */\n  .tje-step:not(:last-child)::after {\n    display: none;\n  }\n\n  /* Mobile vertical line */\n  .tje-steps::before {\n    content: \"\";\n    position: absolute;\n    top: 1rem;\n    bottom: 1rem;\n    left: 1.125rem;\n    width: 2px;\n    background: repeating-linear-gradient(to bottom, #C8222A 0, #C8222A 6px, transparent 6px, transparent 12px);\n    z-index: 0;\n  }\n\n  .tje-step {\n    margin: 0;\n    padding: 1rem 1.25rem;\n    text-align: left;\n  }\n\n  .tje-step-num {\n    top: 50%;\n    left: -2.5rem;\n    transform: translateY(-50%);\n  }\n}\n\n.tje-editorial {\n  background: #f5f5f5;\n  border-radius: 0.875rem;\n  padding: 1.25rem 1.5rem;\n  margin: 1.5rem 0;\n}\n\n.tje-editorial .tje-label-small {\n  color: #8a8a8a;\n  letter-spacing: 0.16em;\n}\n\n.tje-editorial .tje-section-title {\n  color: #0f0f0f;\n  margin: 0 0 1rem 0;\n  font-size: 1.1rem;\n  line-height: 1.3;\n  letter-spacing: -0.01em;\n}\n\n.tje-editorial .tje-section-title::after {\n  background: #C8222A;\n}\n\n.tje-editorial .content-text {\n  font-size: 0.9rem;\n  line-height: 1.75;\n  color: #444;\n  margin: 0 0 0.75rem 0;\n}\n\n.tje-editorial a {\n  color: #B01C23;\n  font-weight: 600;\n  text-decoration: underline;\n  text-underline-offset: 2px;\n}\n\n.tje-accent {\n  color: #C8222A;\n  font-weight: 700;\n}\n\n.tje-faq {\n  background: #f5f5f5;\n  color: #111;\n  border-radius: 0.875rem;\n  padding: 1.25rem 1.25rem 0.25rem;\n  margin: 1.5rem 0;\n}\n\n.tje-faq-header {\n  margin-bottom: 0.25rem;\n}\n\n.tje-faq .tje-section-title {\n  color: #0f0f0f;\n  margin: 0 0 0.625rem 0;\n  padding-bottom: 0;\n}\n\n.tje-faq .tje-section-title::after {\n  display: none;\n}\n\n.tje-faq-category {\n  border-bottom: 1px solid rgba(0, 0, 0, 0.12);\n}\n\n.tje-faq-category:last-child {\n  border-bottom: none;\n}\n\n.tje-faq-cat-summary {\n  list-style: none;\n  cursor: pointer;\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 0.75rem;\n  padding: 0.8rem 0;\n  font-size: 0.92rem;\n  font-weight: 700;\n  color: #555;\n  transition: color 0.15s ease;\n}\n\n.tje-faq-cat-summary::-webkit-details-marker {\n  display: none;\n}\n\n.tje-faq-cat-summary::after {\n  content: \"\";\n  flex-shrink: 0;\n  width: 1.5rem;\n  height: 1.5rem;\n  border-radius: 50%;\n  background: #555 url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M6 9l6 6 6-6' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") no-repeat center;\n  background-size: 0.85rem 0.85rem;\n  transition: transform 0.2s ease, background-color 0.15s ease;\n}\n\n.tje-faq-category[open] .tje-faq-cat-summary::after {\n  transform: rotate(180deg);\n  background-color: #888;\n}\n\n.tje-faq-cat-summary:hover {\n  color: #B01C23;\n}\n\n.tje-faq-panel {\n  padding: 0 0 0.5rem 0;\n}\n\n.tje-faq-item {\n  border-bottom: 1px solid rgba(0, 0, 0, 0.06);\n}\n\n.tje-faq-item:last-child {\n  border-bottom: none;\n}\n\n.tje-faq-summary {\n  list-style: none;\n  cursor: pointer;\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 0.75rem;\n  padding: 0.625rem 0;\n  font-size: 0.86rem;\n  font-weight: 600;\n  color: #222;\n  transition: color 0.15s ease;\n}\n\n.tje-faq-summary::-webkit-details-marker {\n  display: none;\n}\n\n.tje-faq-summary::after {\n  content: \"\";\n  flex-shrink: 0;\n  width: 1.4rem;\n  height: 1.4rem;\n  border-radius: 50%;\n  background: #aaa url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M6 9l6 6 6-6' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") no-repeat center;\n  background-size: 0.75rem 0.75rem;\n  transition: transform 0.2s ease, background-color 0.15s ease;\n}\n\n.tje-faq-item[open] .tje-faq-summary::after {\n  transform: rotate(180deg);\n  background-color: #c0c0c0;\n}\n\n.tje-faq-summary:hover {\n  color: #B01C23;\n}\n\n.tje-faq-content {\n  padding: 0.15rem 2rem 0.75rem 0;\n  font-size: 0.82rem;\n  line-height: 1.6;\n  color: #555;\n}\n\n.tje-faq-content p { margin: 0 0 0.5rem 0; }\n.tje-faq-content p:last-child { margin-bottom: 0; }\n.tje-faq-content ul { margin: 0.25rem 0 0.5rem 1rem; padding: 0; }\n.tje-faq-content li { margin-bottom: 0.2rem; }\n.tje-faq-content strong { color: #0f0f0f; }\n.tje-faq-content a {\n  color: #B01C23;\n  font-weight: 600;\n  text-decoration: underline;\n  text-underline-offset: 2px;\n}\n\n.tje-info-grid {\n  display: grid;\n  gap: 0.5rem;\n  grid-template-columns: repeat(2, 1fr);\n}\n\n.tje-info-card {\n  border: 1px solid #e0e0e0;\n  border-radius: 0.625rem;\n  padding: 0.625rem 0.75rem;\n  background: transparent;\n  display: grid;\n  grid-template-columns: auto 1fr;\n  column-gap: 0.625rem;\n  align-items: start;\n}\n\n.tje-info-card .card-icon {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 1.75rem;\n  height: 1.75rem;\n  background: #f0f0f0;\n  border-radius: 50%;\n  font-size: 0.92rem;\n  line-height: 1;\n  grid-row: 1 / 4;\n  align-self: center;\n  margin: 0;\n}\n\n.tje-info-card .card-label {\n  font-size: 0.58rem;\n  font-weight: 800;\n  letter-spacing: 0.1em;\n  text-transform: uppercase;\n  color: #999;\n  margin: 0;\n  display: block;\n  line-height: 1.3;\n}\n\n.tje-info-card .card-title {\n  font-size: 0.82rem;\n  font-weight: 700;\n  color: #111;\n  margin: 0;\n  line-height: 1.25;\n  display: block;\n}\n\n.tje-info-card .card-description {\n  font-size: 0.7rem;\n  color: #777;\n  margin: 0.1rem 0 0 0;\n  line-height: 1.35;\n  display: block;\n}\n\n.tje-info-card a {\n  color: #B01C23;\n  font-weight: 600;\n  text-decoration: underline;\n  text-underline-offset: 2px;\n}\n\n.tje-map { max-width: 280px; margin: 0 auto; }\n\n.tje-map-frame {\n  display: flex;\n  flex-direction: column;\n  gap: 0.5rem;\n  padding: 0.25rem 0;\n}\n\n.tje-map-stage {\n  align-self: center;\n  width: 60%;\n  background: #E5E5E5;\n  color: #333;\n  text-align: center;\n  font-weight: 700;\n  font-size: 0.85rem;\n  letter-spacing: 0.15em;\n  padding: 0.625rem 0;\n  border-radius: 0.375rem;\n}\n\n.tje-map-zone {\n  position: relative;\n  border-radius: 0.375rem;\n  padding: 1rem 0.875rem;\n  text-align: center;\n  min-height: 0;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n\n.tje-map-zone-a { background: #D67781; }\n.tje-map-zone-b { background: #6B95C9; }\n.tje-map-zone-c { background: #82B274; }\n\n.tje-map-zone-letter {\n  color: #fff;\n  font-weight: 700;\n  font-size: 1.75rem;\n  line-height: 1;\n}\n\n.tje-map-zone-tag {\n  position: absolute;\n  top: 0.4rem;\n  right: 0.55rem;\n  color: #fff;\n  font-size: 0.55rem;\n  font-weight: 600;\n  letter-spacing: 0.02em;\n  line-height: 1;\n}\n\n.tje-map-entrance {\n  text-align: center;\n  font-size: 0.65rem;\n  font-weight: 600;\n  letter-spacing: 0.1em;\n  color: #888;\n  margin-top: 0.25rem;\n}\n\n.tje-map-caption {\n  text-align: center;\n  font-size: 0.92rem;\n  font-weight: 700;\n  color: #0f0f0f;\n  margin: 0 0 0.625rem 0;\n  letter-spacing: -0.005em;\n}\n\n.tje-tags {\n  margin: 2rem 0 0.5rem 0;\n  font-size: 0.7rem;\n  font-weight: 600;\n  letter-spacing: 0.08em;\n  text-transform: uppercase;\n  color: #999;\n  text-align: center;\n}\n\n@media (max-width: 30rem) {\n  .tje-case-card .card-poster {\n    font-size: 2.3rem;\n  }\n}\n</style>\n<div class=\"tje-wrap\">\n<div class=\"tje-badges\"><span class=\"tje-badge tje-badge-dark\">⚖️ Watch drama</span> <span class=\"tje-badge tje-badge-dark\">🗳️ Cast your vote</span> <span class=\"tje-badge tje-badge-dark\">🕵️ Solve the case</span></div>\n\n<p class=\"tje-intro\">⭐ You've been called for jury duty. Step into a thrilling courtroom drama where the audience is the jury. Listen to testimonies, analyze evidence, and ultimately decide… guilty or not guilty?</p>\n\n<blockquote class=\"tje-hero-quote\">\n<p>It's not theatre you watch.&nbsp;<br class=\"tje-mobile-break\">\n<span class=\"quote-accent\">It's justice you deliver.</span></p>\n</blockquote>\n\n<div class=\"tje-case-card\">\n<div class=\"card-poster\">\n<h3>Death<br>\non the<br>\nPort Side</h3>\n</div>\n\n<p class=\"card-description\">On a summer night, the son of a powerful politician took the wheel of the family's speedboat with an ex-lover and old friends on board. Hours later, one was dead, one in a coma, and the son is facing murder charges. Was it an act of jealous rage - or is there more to this tragedy than meets the eye?</p>\n</div>\n\n<div class=\"tje-warning\"><span>🚩</span> <span>This experience includes themes of domestic violence, emotional manipulation, alcohol use, and a distressing 112 call. The performance contains moments of intense emotional conflict.</span></div>\n\n<div class=\"tje-divider\"></div>\n\n<h3 class=\"tje-section-title\">Highlights</h3>\n\n<ul class=\"tje-highlights\">\n\t<li>🤩 Enjoy a live theatre courtroom drama where you decide the final verdict</li>\n\t<li>🫵 Vote during key moments - your decisions shape hidden angles in the case, making every show different!</li>\n\t<li>🕵️‍♂️ Dissect witness testimonies, unpack evidence, and weigh every argument</li>\n\t<li>🎢 A high-stakes case full of twists - more turns than a rollercoaster, and a verdict only you can deliver</li>\n</ul>\n\n<main>\n<div class=\"tje-divider\"></div>\n\n<h3 class=\"tje-section-title\">How it works</h3>\n\n<div class=\"tje-steps\">\n<div class=\"tje-step\"><span class=\"tje-step-num\">1</span> <span class=\"card-title\">Take your seat</span> <span class=\"card-description\">Arrive 30 min early. Doors close at show time — late entry is not permitted.</span></div>\n\n<div class=\"tje-step\"><span class=\"tje-step-num\">2</span> <span class=\"card-title\">Hear the case</span> <span class=\"card-description\">Track every testimony, spot the contradictions, and vote at key moments to steer the trial.</span></div>\n\n<div class=\"tje-step\"><span class=\"tje-step-num\">3</span> <span class=\"card-title\">Deliver your verdict</span> <span class=\"card-description\">The jury speaks. Guilty or not guilty - the outcome rests entirely with you.</span></div>\n</div>\n\n<div class=\"tje-divider\"></div>\n\n<h3 class=\"tje-section-title\">Practical info</h3>\n\n<div class=\"tje-info-grid\">\n<div class=\"tje-info-card\"><span class=\"card-icon\">⏳</span> <span class=\"card-label\">Duration</span> <span class=\"card-title\">60 minutes</span> <span class=\"card-description\">Doors open 30 min before</span></div>\n\n<div class=\"tje-info-card\"><span class=\"card-icon\">📍</span> <span class=\"card-label\">Venue</span> <span class=\"card-title\">Shaw Theatre</span> <span class=\"card-description\">100-110 Euston Road, London, NW1 2AJ</span></div>\n\n<div class=\"tje-info-card\"><span class=\"card-icon\">👤</span> <span class=\"card-label\">Age</span> <span class=\"card-title\">12+</span> <span class=\"card-description\">Under 16s must be with an adult</span></div>\n\n<div class=\"tje-info-card\"><span class=\"card-icon\">♿</span> <span class=\"card-label\">Accessibility</span> <span class=\"card-title\">Fully accessible</span> <span class=\"card-description\">Wheelchair zone available</span></div>\n\n<div class=\"tje-info-card\"><span class=\"card-icon\">✨</span> <span class=\"card-label\">Groups &amp; Private</span> <span class=\"card-title\"><a href=\"https://thejuryexperience.com/groups/\" rel=\"noopener\" target=\"_blank\">Take the stand</a></span> <span class=\"card-description\">30+ people or private show</span></div>\n\n<div class=\"tje-info-card\"><span class=\"card-icon\">🎁</span> <span class=\"card-label\">Gift card</span> <span class=\"card-title\"><a href=\"https://www.feverup.com/m/502019\" rel=\"noopener\" target=\"_blank\">Send gift</a></span> <span class=\"card-description\">Gift memories to someone special</span></div>\n</div>\n\n<div class=\"tje-faq\">\n<div class=\"tje-faq-header\">\n<h3 class=\"tje-section-title\">Frequently asked questions</h3>\n</div>\n\n<details class=\"tje-faq-category\" name=\"faq-cat\"><summary class=\"tje-faq-cat-summary\">About the experience</summary>\n\n<div class=\"tje-faq-panel\">\n<details class=\"tje-faq-item\"><summary class=\"tje-faq-summary\">What is The Jury Experience and what can I expect?</summary>\n\n<div class=\"tje-faq-content\">\n<p>The Jury Experience is an immersive courtroom drama where you become part of the story as a juror. Analyse testimonies, cross-examinations, and evidence to uncover the truth. Your vote will determine the accused's fate in this high-stakes theatrical event.</p>\n</div>\n</details>\n\n<details class=\"tje-faq-item\"><summary class=\"tje-faq-summary\">How long does the experience last?</summary>\n\n<div class=\"tje-faq-content\">\n<p>The experience lasts approximately 1 hour.</p>\n</div>\n</details>\n\n<details class=\"tje-faq-item\"><summary class=\"tje-faq-summary\">Are seats numbered?</summary>\n\n<div class=\"tje-faq-content\">\n<p>Yes, you will be assigned a specific seat within your chosen zone.</p>\n</div>\n</details>\n\n<details class=\"tje-faq-item\"><summary class=\"tje-faq-summary\">Can I purchase drinks on-site?</summary>\n\n<div class=\"tje-faq-content\">\n<p>Yes, there is an on-site bar from which you can purchase beverages during the experience. Food is not available for purchase on-site.</p>\n</div>\n</details>\n\n<details class=\"tje-faq-item\"><summary class=\"tje-faq-summary\">Will there be strobe lights?</summary>\n\n<div class=\"tje-faq-content\">\n<p>No, there will not be any strobe lights.</p>\n</div>\n</details>\n\n<details class=\"tje-faq-item\"><summary class=\"tje-faq-summary\">Can I take photos or record the experience?</summary>\n\n<div class=\"tje-faq-content\">\n<p>Yes, guests are welcome to take photos and/or record the experience.</p>\n</div>\n</details>\n</div>\n</details>\n\n<details class=\"tje-faq-category\" name=\"faq-cat\"><summary class=\"tje-faq-cat-summary\">About your tickets</summary>\n\n<div class=\"tje-faq-panel\">\n<details class=\"tje-faq-item\"><summary class=\"tje-faq-summary\">Do I need to print my ticket?</summary>\n\n<div class=\"tje-faq-content\">\n<p>No, just show your Fever ticket in the app or via email upon arrival.</p>\n</div>\n</details>\n\n<details class=\"tje-faq-item\"><summary class=\"tje-faq-summary\">Are refunds allowed?</summary>\n\n<div class=\"tje-faq-content\">\n<p>Refunds are not permitted. Exchanges to other dates or times are allowed up to 48 hours before the original show time, subject to availability. <a href=\"https://fever.zendesk.com/hc/en-us/requests/new\" rel=\"noopener\" target=\"_blank\">Contact us here</a> to change your ticket.</p>\n</div>\n</details>\n\n<details class=\"tje-faq-item\"><summary class=\"tje-faq-summary\">Where can I get tickets?</summary>\n\n<div class=\"tje-faq-content\">\n<p>Tickets are available on the Fever App (Google Play and Apple Store) or at <a href=\"https://www.feverup.com\" rel=\"noopener\" target=\"_blank\">feverup.com</a>. Tickets cannot be purchased at the venue.</p>\n</div>\n</details>\n\n<details class=\"tje-faq-item\"><summary class=\"tje-faq-summary\">Can I transfer my tickets to another person?</summary>\n\n<div class=\"tje-faq-content\">\n<p>Yes, ticket transfers are free and easy — tap \"Transfer Tickets\" in the Fever App. <a href=\"https://fever.zendesk.com/hc/en-us/requests/new\" rel=\"noopener\" target=\"_blank\">Contact us</a> if you need further help (include your order number).</p>\n</div>\n</details>\n\n<details class=\"tje-faq-item\"><summary class=\"tje-faq-summary\">I can't find my ticket — what should I do?</summary>\n\n<div class=\"tje-faq-content\">\n<p>Check the Tickets section in the Fever App, logging in with the same account used to purchase. If you still can't find it, <a href=\"https://fever.zendesk.com/hc/en-us/requests/new\" rel=\"noopener\" target=\"_blank\">contact us here</a>.</p>\n</div>\n</details>\n\n<details class=\"tje-faq-item\"><summary class=\"tje-faq-summary\">Can I book a ticket for my carer / Personal Assistant?</summary>\n\n<div class=\"tje-faq-content\">\n<p>Guests requiring assistance are entitled to one free Personal Assistant/Support Worker pass.</p>\n\n<p><strong>Wheelchair Accessible Zone:</strong> Arrive on the day with your PA/Support Worker — no separate ticket application needed.</p>\n\n<p><strong>Zone A, B, or C:</strong> Apply for a free PA ticket before purchasing your own ticket. <a href=\"https://fever.zendesk.com/hc/en-us/requests/new\" rel=\"noopener\" target=\"_blank\">Contact us here</a> with proof of need. We will send a voucher code to use alongside your zone ticket in the same transaction.</p>\n</div>\n</details>\n</div>\n</details>\n\n<details class=\"tje-faq-category\" name=\"faq-cat\"><summary class=\"tje-faq-cat-summary\">Access &amp; venue</summary>\n\n<div class=\"tje-faq-panel\">\n<details class=\"tje-faq-item\"><summary class=\"tje-faq-summary\">Where is the venue and when should I arrive?</summary>\n\n<div class=\"tje-faq-content\">\n<p>The show takes place at Shaw Theatre, 100-110 Euston Road, London, NW1 2AJ. Doors open 30 minutes before the start time. <strong>No late entry is permitted</strong> as this would disrupt the show for other attendees.</p>\n</div>\n</details>\n\n<details class=\"tje-faq-item\"><summary class=\"tje-faq-summary\">Is the venue wheelchair accessible?</summary>\n\n<div class=\"tje-faq-content\">\n<p>Yes, the venue is wheelchair accessible within the dedicated Wheelchair Accessible Zone.</p>\n</div>\n</details>\n\n<details class=\"tje-faq-item\"><summary class=\"tje-faq-summary\">Is there an age requirement?</summary>\n\n<div class=\"tje-faq-content\">\n<p>This event is 12+. Children under 16 must be accompanied by an adult and require their own ticket.</p>\n</div>\n</details>\n\n<details class=\"tje-faq-item\"><summary class=\"tje-faq-summary\">Is parking available on-site?</summary>\n\n<div class=\"tje-faq-content\">\n<p>No on-site parking is available. The nearest tube station is King's Cross St. Pancras (served by the Hammersmith &amp; City, Circle, Northern, Metropolitan, Piccadilly, and Victoria lines).</p>\n</div>\n</details>\n\n<details class=\"tje-faq-item\"><summary class=\"tje-faq-summary\">Are toilets, air conditioning, and cloakroom available?</summary>\n\n<div class=\"tje-faq-content\">\n<p>On-site toilets and air conditioning are available. There is no cloakroom or lockers, but space is provided next to your seat or at the corners of the room for coats and belongings.</p>\n</div>\n</details>\n\n<details class=\"tje-faq-item\"><summary class=\"tje-faq-summary\">Can I bring my own food and drink?</summary>\n\n<div class=\"tje-faq-content\">\n<p>No, outside food or beverages are not permitted. An on-site bar is available for drinks. Smoking and vaping are not allowed inside the venue.</p>\n</div>\n</details>\n\n<details class=\"tje-faq-item\"><summary class=\"tje-faq-summary\">Are service animals welcome?</summary>\n\n<div class=\"tje-faq-content\">\n<p>Yes, service animals are welcome inside the venue. No other pets or animals are permitted.</p>\n</div>\n</details>\n</div>\n</details>\n</div>\n\n<h3 class=\"tje-section-title\" style=\"margin-top:1.75rem;\">Seating Map</h3>\n\n<div class=\"tje-map\">\n<p class=\"tje-map-caption\">Shaw Theatre</p>\n\n<div class=\"tje-map-frame\" style=\"gap:0.2rem; overflow:visible; align-items:center;\">\n<div class=\"tje-map-stage\" style=\"width:52%;\">STAGE</div>\n\n<div class=\"tje-map-zone\" style=\"background:#D4A843; min-height:1.4rem; padding:0.25rem 0.5rem; width:64%; border-radius:0.25rem;\"><span style=\"color:#fff; font-size:0.52rem; font-weight:700; letter-spacing:0.07em; text-transform:uppercase; line-height:1;\">Wheelchair Accessible Zone</span></div>\n\n<div class=\"tje-map-zone tje-map-zone-a\" style=\"width:70%; min-height:2rem; border-radius:0.25rem;\"><span class=\"tje-map-zone-letter\">A</span></div>\n\n<div class=\"tje-map-zone tje-map-zone-b\" style=\"width:85%; min-height:2.4rem; border-radius:0.25rem;\"><span class=\"tje-map-zone-letter\">B</span></div>\n\n<div class=\"tje-map-zone tje-map-zone-c\" style=\"width:100%; min-height:2.75rem; border-radius:0.25rem;\"><span class=\"tje-map-zone-letter\">C</span></div>\n</div>\n</div>\n</main>\n</div>\n\n<p class=\"tje-tags\">Murder #3 · Death on the Port Side</p>",
+  "enable_image_test_experiment": false,
+  "first_active_session_date": "2027-01-29T18:00:00+00:00",
+  "first_session_date": "2027-01-29T18:00:00+00:00",
+  "gallery": [
+    "https://applications-media.feverup.com/image/upload/f_auto,w_720,h_720/fever2/plan/photo/94e2e4c8-1271-11f1-9fde-5a92634d281f.jpg",
+    "https://applications-media.feverup.com/image/upload/f_auto,w_720,h_720/fever2/plan/photo/da9dd091-1cdf-4f8b-842a-e8e13429d425.jpg",
+    "https://applications-media.feverup.com/image/upload/f_auto,w_720,h_720/fever2/plan/photo/b9b3e92f-8e61-4750-aadd-8f99612b83fb.jpg",
+    "https://applications-media.feverup.com/image/upload/f_auto,w_720,h_720/fever2/plan/photo/963543d4-1271-11f1-9fde-5a92634d281f.jpg"
+  ],
+  "gallery_layout": null,
+  "media_gallery": [
+    {
+      "media_type": "video",
+      "url": "https://applications-media.feverup.com/video/upload/f_auto:video,w_720,h_720/fever2/plan/video/ee2b7a34-2221-403d-ba35-ce102587acec.mp4",
+      "playback_rate": 0.75,
+      "poster": null,
+      "g_auto_enabled": false,
+      "category": {
+        "role": "default"
+      }
+    },
+    {
+      "media_type": "photo",
+      "url": "https://applications-media.feverup.com/image/upload/f_auto,w_720,h_720/fever2/plan/photo/94e2e4c8-1271-11f1-9fde-5a92634d281f.jpg",
+      "playback_rate": null,
+      "poster": null,
+      "g_auto_enabled": true,
+      "category": {
+        "role": "cover_image"
+      }
+    },
+    {
+      "media_type": "photo",
+      "url": "https://applications-media.feverup.com/image/upload/f_auto,w_720,h_720/fever2/plan/photo/da9dd091-1cdf-4f8b-842a-e8e13429d425.jpg",
+      "playback_rate": null,
+      "poster": null,
+      "g_auto_enabled": true,
+      "category": {
+        "role": "default"
+      }
+    },
+    {
+      "media_type": "photo",
+      "url": "https://applications-media.feverup.com/image/upload/f_auto,w_720,h_720/fever2/plan/photo/b9b3e92f-8e61-4750-aadd-8f99612b83fb.jpg",
+      "playback_rate": null,
+      "poster": null,
+      "g_auto_enabled": true,
+      "category": {
+        "role": "default"
+      }
+    },
+    {
+      "media_type": "photo",
+      "url": "https://applications-media.feverup.com/image/upload/f_auto,w_720,h_720/fever2/plan/photo/963543d4-1271-11f1-9fde-5a92634d281f.jpg",
+      "playback_rate": null,
+      "poster": null,
+      "g_auto_enabled": true,
+      "category": {
+        "role": "default"
+      }
+    }
+  ],
+  "has_add_ons": true,
+  "has_seasons": false,
+  "id": 459032,
+  "uid": "459032",
+  "is_3ds_required": false,
+  "is_calendar_selector": false,
+  "is_multiple_sessions": true,
+  "is_timeless": false,
+  "is_urgent": false,
+  "last_active_session_date": "2027-02-13T18:00:00+00:00",
+  "last_session_date": "2027-02-13T18:00:00+00:00",
+  "logo_url": null,
+  "meta": {
+    "description": "You’ve been called for jury duty. Step into a thrilling courtroom drama where the audience is the jury. Listen to testimonies, analyze evidence, and ultimately decide… guilty or not guilty?",
+    "disallow_indexing": false,
+    "json_ld_overrides": [
+      {
+        "type": "Product"
+      },
+      {
+        "type": "Event"
+      }
+    ],
+    "title": "The Jury Experience - London - Tickets"
+  },
+  "name": "The Jury Experience: The Deadly Boat Ride",
+  "partner_id": 4953,
+  "partner_uid": "4953",
+  "presentation_settings": {
+    "enable_redeem_vouchers_web": false,
+    "has_affiliate_link": false,
+    "hide_coupon_loyalty": false,
+    "hide_help": false,
+    "hide_similar_plans": false,
+    "hide_recommender_items": false,
+    "is_streaming": false,
+    "show_bsa_toggle": false,
+    "show_important_information": false,
+    "show_place_preview": true,
+    "banners": [],
+    "reviews_from_plan_id": null,
+    "reviews_from_plan_uid": null,
+    "show_reviews_from_main_plan_info": false,
+    "hide_rating": true,
+    "show_loyalty_points_disclaimer": true,
+    "display_calendar_price": false,
+    "display_best_price_indicator": false,
+    "hide_place_selector": false,
+    "show_multimedia_gallery": true,
+    "show_optimized_seating_map": false,
+    "ticket_selector": null,
+    "session_type_presentation_position": null,
+    "infoview_enabled": false,
+    "short_titles_enabled": false,
+    "session_type_presentation_available": false,
+    "show_sessions_grouped_on_ticket_selector": false,
+    "is_real_time": false,
+    "is_onebox_real_time": false,
+    "show_time_slot_best_price": false,
+    "continuous_time_selector": false,
+    "hide_artists": false,
+    "should_hide_time_selector_for_single_time": false,
+    "mobile_webview": {
+      "url": "https://feverup.com/m/459032",
+      "ios_max_version": null,
+      "android_max_version": null
+    }
+  },
+  "price_info": {
+    "type": "from",
+    "currency": "GBP",
+    "amount": 38.85,
+    "strikethrough": null,
+    "strikethrough_discount": null
+  },
+  "rating": {
+    "is_hidden": true,
+    "num_ratings": 277,
+    "average": 3.93
+  },
+  "redirect_to": null,
+  "link_out_info": null,
+  "selector_settings": {
+    "type": "single",
+    "view_configuration": "vertical"
+  },
+  "session_selector_type": "date-time",
+  "places": [
+    {
+      "id": 10707,
+      "uid": "10707",
+      "address": "100-110 Euston Road, Kings Road, NW12AJ",
+      "has_place_page": true,
+      "is_hidden": false,
+      "latitude": 51.528861,
+      "locale": "en",
+      "longitude": -0.128087,
+      "metro_stations": [
+        {
+          "id": 2233,
+          "uid": "2233",
+          "images": [
+            "https://applications-media.feverup.com/image/upload/f_auto/fever2/metrostations/android-xxhdpi/london_metro_Hammersmith.png",
+            "https://applications-media.feverup.com/image/upload/f_auto/fever2/metrostations/android-xxhdpi/london_metro_Circle.png",
+            "https://applications-media.feverup.com/image/upload/f_auto/fever2/metrostations/android-xxhdpi/london_metro_Northern.png",
+            "https://applications-media.feverup.com/image/upload/f_auto/fever2/metrostations/android-xxhdpi/london_metro_Metropolitan.png",
+            "https://applications-media.feverup.com/image/upload/f_auto/fever2/metrostations/android-xxhdpi/london_metro_Piccadilly.png",
+            "https://applications-media.feverup.com/image/upload/f_auto/fever2/metrostations/android-xxhdpi/london_metro_Victoria.png"
+          ],
+          "name": "King's Cross St. Pancras"
+        }
+      ],
+      "name": "Shaw Theatre",
+      "signed_map_url": "https://applications-media.feverup.com/image/upload/f_auto/fever2/place/maps/10707__51.528861_-0.128087.png",
+      "slug": "shaw-theatre",
+      "displayed_venue_id": 10707,
+      "display_settings": {
+        "display_calendar_price": false
+      }
+    }
+  ],
+  "should_display_featured_review_answers": false,
+  "slug": null,
+  "translation_languages": [
+    "de",
+    "es",
+    "fr",
+    "it"
+  ],
+  "type": "standard",
+  "youtube_id": null,
+  "queue": null,
+  "timeless_validity_message": null,
+  "has_shop_products": false,
+  "is_purchaseable_as_guest": false,
+  "displayed_min_price_session_type_id": 28006693,
+  "displayed_min_price_session_type_uid": "28006693",
+  "season_pass_plan_id": null,
+  "season_pass_plan_uid": null,
+  "plan_metadata": null,
+  "immersive_url": "https://feverup.com/immersive/459032/en",
+  "immersive": {
+    "schema": {
+      "schema_version": "1",
+      "modules": [
+        {
+          "id": "hero-1",
+          "props": {
+            "ctaDisabled": false,
+            "exclusiveIconSrc": "",
+            "isExclusive": true,
+            "items": [
+              {
+                "icon": "clock",
+                "label": "Duration",
+                "value": "60 minutes"
+              },
+              {
+                "icon": "puzzle-piece",
+                "label": "Verdict",
+                "value": "You decide"
+              },
+              {
+                "icon": "star-shooting",
+                "label": "Experience",
+                "value": "Courtroom drama"
+              },
+              {
+                "icon": "user-plus",
+                "label": "Ages",
+                "value": "12+ | <16 w/ adult"
+              },
+              {
+                "icon": "knife-kitchen",
+                "label": "Inspired",
+                "value": "By true events"
+              },
+              {
+                "icon": "microphone-lines",
+                "label": "Language",
+                "value": "English"
+              },
+              {
+                "icon": "users",
+                "label": "Seating",
+                "value": "Assigned seats"
+              }
+            ],
+            "media": {
+              "desktop": [
+                {
+                  "src": "https://media.feverup.com/video/upload/v1789129897/Autoplay_Boat_16x9_nh3you.mp4",
+                  "type": "video"
+                }
+              ],
+              "mobile": [
+                {
+                  "src": "https://media.feverup.com/video/upload/v1789129898/Autoplay_Boat_9x16_z31zug.mp4",
+                  "type": "video"
+                }
+              ]
+            }
+          },
+          "type": "immersive-hero"
+        },
+        {
+          "id": "description-1",
+          "navbarLabelKey": "immersivePlan.description.navbar",
+          "props": {
+            "header": {
+              "title": "What to expect"
+            },
+            "items": [
+              {
+                "kind": "text",
+                "text": "Step into an immersive courtroom trial. As members of the jury, the power to deliver justice rests entirely in your hands. Debate the case, question the motives and cast your votes throughout the show. Decide who walks free... and who pays the price. This is jury duty like you've never experienced it before."
+              }
+            ]
+          },
+          "type": "immersive-description"
+        },
+        {
+          "id": "lineup-1",
+          "props": {
+            "header": {
+              "title": "The Deadly Boat Ride"
+            },
+            "items": [
+              {
+                "kind": "program-block",
+                "label": "",
+                "subitems": [
+                  {
+                    "subtitle": "",
+                    "title": "On a summer night, the son of a powerful politician took the wheel of the family's speedboat - an ex-lover and old friends on board. Hours later, one was dead, one in a coma, and the son is facing a murder charge. Was it an act of jealous rage? Or is there far more to this tragedy than meets the eye?"
+                  }
+                ]
+              }
+            ]
+          },
+          "type": "immersive-lineup"
+        },
+        {
+          "id": "highlights-1",
+          "navbarLabelKey": "immersivePlan.highlights.navbar",
+          "props": {
+            "header": {
+              "title": ""
+            },
+            "items": [
+              {
+                "description": "Our cases are designed to be challenging, taking you through more twists and turns than a rollercoaster.",
+                "image": "https://media.feverup.com/image/upload/v1789122633/boat_sq52pi.jpg",
+                "title": "Not an average case"
+              },
+              {
+                "description": "In this courtroom, jury duty is more than casting a vote. Because when it comes to catching a murderer, there is no joking around. Every word matters. Every detail counts.",
+                "image": "https://media.feverup.com/image/upload/v1789122633/boat-3_a9tfjj.jpg",
+                "title": "Serve on a jury"
+              },
+              {
+                "description": "Pay attention to testimonies, exhibits and details. Because someone might be playing you... and they might just get away with it.",
+                "image": "https://media.feverup.com/image/upload/v1789978764/generic_jcenax.jpg",
+                "title": "Stay sharp, think smart"
+              },
+              {
+                "description": "Vote throughout the show and ultimately decide: guilty or not guilty. Will justice be served? Well, that's up to you.",
+                "image": "https://media.feverup.com/image/upload/v1789122633/boat-2_pus4sv.jpg",
+                "title": "Deliver the verdict"
+              }
+            ]
+          },
+          "type": "immersive-highlights"
+        },
+        {
+          "id": "gallery-1",
+          "navbarLabelKey": "immersivePlan.gallery.navbar",
+          "props": {
+            "header": {
+              "title": ""
+            }
+          },
+          "type": "immersive-photo"
+        },
+        {
+          "id": "how-it-works-1",
+          "navbarLabelKey": "immersivePlan.howItWorks.navbar",
+          "props": {
+            "header": {
+              "title": "How it works"
+            },
+            "items": [
+              {
+                "description": "Arrive 30 minutes early. Doors close at the start and no entry is allowed once the show has begun.",
+                "image": "https://media.feverup.com/image/upload/fl_preserve_transparency/v1786536077/1_oz0hkl_wgw4re.jpg?_s=public-apps",
+                "overline": "",
+                "title": "Take your seat"
+              },
+              {
+                "description": "Weigh each testimony, spot the contradictions and vote at key moments to steer the trial.",
+                "image": "https://media.feverup.com/image/upload/fl_preserve_transparency/v1786536077/2_hvaiut_ogqjnt.jpg?_s=public-apps",
+                "overline": "",
+                "title": "Hear the case"
+              },
+              {
+                "description": "The jury has the final word. Guilty or not guilty, the outcome rests entirely with you.",
+                "image": "https://media.feverup.com/image/upload/fl_preserve_transparency/v1786536077/3_x8tirk_gxpeae.jpg?_s=public-apps",
+                "overline": "",
+                "title": "Deliver your verdict"
+              }
+            ]
+          },
+          "type": "immersive-how-it-works"
+        },
+        {
+          "id": "links-1",
+          "props": {
+            "items": [
+              {
+                "description": "Send tickets as a gift",
+                "icon": "gift",
+                "label": "Gift this experience",
+                "value": "https://feverup.com/m/502019"
+              },
+              {
+                "description": "Corporate, educational & large groups",
+                "icon": "user-group",
+                "label": "Corporate events & groups",
+                "value": "https://thejuryexperience.com/groups/#private-events"
+              }
+            ]
+          },
+          "type": "immersive-links"
+        },
+        {
+          "id": "reviews-1",
+          "navbarLabelKey": "immersivePlan.reviews.navbar",
+          "props": {
+            "communityCaption": "",
+            "communityHeader": {
+              "title": "Photos from our fans"
+            },
+            "footerText": "",
+            "header": {
+              "title": "What our guests say"
+            }
+          },
+          "type": "immersive-user-reviews"
+        },
+        {
+          "id": "venue-1",
+          "navbarLabelKey": "immersivePlan.venue.navbar",
+          "props": {
+            "items": [
+              {
+                "icon": "location-dot",
+                "kind": "location"
+              },
+              {
+                "icon": "square-parking",
+                "kind": "parking",
+                "value": "No on-site parking is available. The nearest tube station is King's Cross St. Pancras (served by the Hammersmith & City, Circle, Northern, Metropolitan, Piccadilly, and Victoria lines)."
+              },
+              {
+                "icon": "wheelchair",
+                "kind": "accessibility",
+                "value": "Fully accessible. Wheelchair zone available."
+              }
+            ]
+          },
+          "type": "immersive-venue"
+        },
+        {
+          "id": "faqs-1",
+          "navbarLabelKey": "immersivePlan.faqs.navbar",
+          "props": {
+            "header": {
+              "title": "Got questions? We’ve got answers"
+            },
+            "items": [
+              {
+                "answer": "No, just show your Fever ticket in the app or via email upon arrival.",
+                "expanded": false,
+                "question": "Do I need to print out my ticket?"
+              },
+              {
+                "answer": "Refunds are not permitted. Exchanges to other dates or times are allowed up to 48 hours before the original show time, subject to availability. Contact us here to change your ticket.",
+                "question": "Can I change the date of my ticket? Are refunds allowed?",
+                "expanded": false
+              },
+              {
+                "answer": "Yes, ticket transfers are free and easy — tap \"Transfer Tickets\" in the Fever App. Contact us if you need further help (include your order number).",
+                "question": "Can I transfer my tickets to another person?",
+                "expanded": false
+              },
+              {
+                "answer": "Check the Tickets section in the Fever App, logging in with the same account used to purchase. If you still can't find it, contact us here.",
+                "question": "Where can I find my ticket?",
+                "expanded": false
+              },
+              {
+                "answer": "The show takes place at Shaw Theatre, 100-110 Euston Road, London, NW1 2AJ. Doors open 30 minutes before the start time. No late entry is permitted as this would disrupt the show for other attendees.",
+                "question": "When should I arrive?",
+                "expanded": false
+              },
+              {
+                "answer": "Yes, the venue is wheelchair accessible within the dedicated Wheelchair Accessible Zone.",
+                "question": "Is the venue accessible?",
+                "expanded": false
+              },
+              {
+                "answer": "This event is 12+. Children under 16 must be accompanied by an adult and require their own ticket.",
+                "question": "Is there an age requirement for the event?",
+                "expanded": false
+              },
+              {
+                "answer": "Yes, guests are welcome to take photos and/or record the experience.",
+                "question": "Can I take photos or record the performance?",
+                "expanded": false
+              },
+              {
+                "answer": "This experience includes themes of domestic violence, emotional manipulation, alcohol use, and a distressing 112 call. The performance contains moments of intense emotional conflict.",
+                "question": "Are there content warnings?",
+                "expanded": false
+              },
+              {
+                "answer": "The Jury Experience is an immersive courtroom drama where you become part of the story as a juror. Analyse testimonies, cross-examinations, and evidence to uncover the truth. Your vote will determine the accused's fate in this high-stakes theatrical event.",
+                "question": "What is The Jury Experience and what can I expect?",
+                "expanded": false
+              },
+              {
+                "answer": "The experience lasts approximately 1 hour.",
+                "question": "How long does the experience last?",
+                "expanded": false
+              },
+              {
+                "answer": "Yes, you will be assigned a specific seat within your chosen zone.",
+                "question": "Are seats numbered?",
+                "expanded": false
+              },
+              {
+                "answer": "Yes, there is an on-site bar from which you can purchase beverages during the experience. Food is not available for purchase on-site.",
+                "question": "Can I purchase drinks on-site?",
+                "expanded": false
+              },
+              {
+                "answer": "No, there will not be any strobe lights.",
+                "question": "Will there be strobe lights?",
+                "expanded": false
+              },
+              {
+                "answer": "Tickets are available on the Fever App (Google Play and Apple Store) or at feverup.com. Tickets cannot be purchased at the venue.",
+                "question": "Where can I get tickets?",
+                "expanded": false
+              },
+              {
+                "answer": "Guests requiring assistance are entitled to one free Personal Assistant/Support Worker pass. Wheelchair Accessible Zone: Arrive on the day with your PA/Support Worker — no separate ticket application needed. Zone A, B, or C: Apply for a free PA ticket before purchasing your own ticket. Contact us here with proof of need. We will send a voucher code to use alongside your zone ticket in the same transaction.",
+                "question": "Can I book a ticket for my carer / Personal Assistant?",
+                "expanded": false
+              },
+              {
+                "answer": "On-site toilets and air conditioning are available. There is no cloakroom or lockers, but space is provided next to your seat or at the corners of the room for coats and belongings.",
+                "question": "Are toilets, air conditioning, and cloakroom available?",
+                "expanded": false
+              },
+              {
+                "answer": "No, outside food or beverages are not permitted. An on-site bar is available for drinks. Smoking and vaping are not allowed inside the venue.",
+                "question": "Can I bring my own food and drink?",
+                "expanded": false
+              },
+              {
+                "answer": "Yes, service animals are welcome inside the venue. No other pets or animals are permitted.",
+                "question": "Are service animals welcome?",
+                "expanded": false
+              }
+            ]
+          },
+          "type": "immersive-faqs"
+        },
+        {
+          "id": "similar-1",
+          "navbarLabelKey": "immersivePlan.similar.navbar",
+          "props": {
+            "header": {
+              "title": "You might also like"
+            }
+          },
+          "type": "immersive-similar"
+        }
+      ],
+      "zone_selector_png_url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1NjAiIGhlaWdodD0iMjc0IiB2aWV3Qm94PSIwIDAgNTYwIDI3NCI+PHJlY3Qgd2lkdGg9IjU2MCIgaGVpZ2h0PSIyNzQiIGZpbGw9IiNGRkZGRkYiLz48cmVjdCB4PSIxMTIiIHk9IjE2IiB3aWR0aD0iMzM2IiBoZWlnaHQ9IjQyIiByeD0iMjEiIGZpbGw9IiNFNUU1RTUiLz48dGV4dCB4PSIyODAiIHk9IjQzIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtd2VpZ2h0PSI3MDAiIGxldHRlci1zcGFjaW5nPSIzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNTU1Ij5TVEFHRTwvdGV4dD48cmVjdCB4PSIxMjIiIHk9Ijc0IiB3aWR0aD0iMzE3IiBoZWlnaHQ9IjIyIiByeD0iNCIgZmlsbD0iI0Q0QTg0MyIvPjx0ZXh0IHg9IjI4MCIgeT0iODkuMiIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjRkZGRkZGIj5XaGVlbGNoYWlyIEFjY2Vzc2libGUgWm9uZTwvdGV4dD48cmVjdCB4PSIxMDciIHk9IjExMiIgd2lkdGg9IjM0NyIgaGVpZ2h0PSIzMiIgcng9IjQiIGZpbGw9IiNENjc3ODEiLz48dGV4dCB4PSIyODAiIHk9IjEzNSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjRkZGRkZGIj5BPC90ZXh0PjxyZWN0IHg9IjY5IiB5PSIxNjAiIHdpZHRoPSI0MjIiIGhlaWdodD0iMzgiIHJ4PSI0IiBmaWxsPSIjNkI5NUM5Ii8+PHRleHQgeD0iMjgwIiB5PSIxODYiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI0ZGRkZGRiI+QjwvdGV4dD48cmVjdCB4PSIzMiIgeT0iMjE0IiB3aWR0aD0iNDk2IiBoZWlnaHQ9IjQ0IiByeD0iNCIgZmlsbD0iIzgyQjI3NCIvPjx0ZXh0IHg9IjI4MCIgeT0iMjQ1LjgiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyOCIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI0ZGRkZGRiI+QzwvdGV4dD48L3N2Zz4="
+    },
+    "available_languages": [
+      "de_DE",
+      "en_GB",
+      "es_ES",
+      "fr_FR",
+      "it_IT"
+    ],
+    "updated_at": "2026-12-04T09:06:48.654763+00:00",
+    "status": "published"
+  },
+  "cancellation_policy": {
+    "hours_before_session": 48,
+    "minutes_before_session": 0
+  },
+  "exchange_policy": {
+    "allowed_times": 5
+  }
+}

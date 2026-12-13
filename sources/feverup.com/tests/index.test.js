@@ -23,13 +23,13 @@ const isRecording = false;
 // fetches replay from the cache files a real run wrote rather than from HTTP
 // recordings of every one of them.
 jest.mock("../../../common/cache");
-setupCacheMock(__dirname, "2026-08-17");
+setupCacheMock(__dirname, "2026-12-13");
 
 silenceConsoleLog();
 
 describe(attributes.name, () => {
   setupPolly(isRecording, __dirname);
-  jest.useFakeTimers().setSystemTime(new Date("2026-08-17"));
+  jest.useFakeTimers().setSystemTime(new Date("2026-12-13"));
 
   describe.each([
     {
@@ -61,8 +61,8 @@ describe(attributes.name, () => {
 
         // Make sure the input looks roughly correct
         expect(movieListPage).toBeTruthy();
-        expect(Object.keys(planDetails)).toHaveLength(258);
-        expect(Object.keys(sessionPages)).toHaveLength(23);
+        expect(Object.keys(planDetails)).toHaveLength(255);
+        expect(Object.keys(sessionPages)).toHaveLength(17);
 
         readJSON.mockImplementation(() => ({
           movieListPage,

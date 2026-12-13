@@ -1,0 +1,247 @@
+{
+  "a_b_testing": null,
+  "access_rules": [],
+  "available_locales": [
+    "de-DE",
+    "es-ES",
+    "fr-FR",
+    "it-IT"
+  ],
+  "base_locale": "en-GB",
+  "category": "theater",
+  "categories": [
+    "Entertainment",
+    "Musical",
+    "Play",
+    "Theatre Performance"
+  ],
+  "taxonomy_term_ids": [
+    104002,
+    200001,
+    300003,
+    400001,
+    400017,
+    500006,
+    600007,
+    600008,
+    700005,
+    850301,
+    850302
+  ],
+  "taxonomy_term_uids": [
+    "104002",
+    "200001",
+    "300003",
+    "400001",
+    "400017",
+    "500006",
+    "600007",
+    "600008",
+    "700005",
+    "850301",
+    "850302"
+  ],
+  "city_available_locales": [
+    "de-DE",
+    "fr-FR",
+    "it-IT",
+    "es-ES",
+    "en-GB"
+  ],
+  "city_code": "LON",
+  "city_country_iso_code": "UK",
+  "city_slug": "london",
+  "city_slug_lang": "en",
+  "city_standard_id": 1006886,
+  "custom_label": null,
+  "custom_labels": [],
+  "default_level_display": "disabled",
+  "default_session": {
+    "id": 496013215,
+    "uid": "496013215",
+    "attend_text": "Join in!",
+    "available_tickets": 1,
+    "has_available_tickets": true,
+    "currency": "GBP",
+    "ends_at_iso": "2026-12-15T22:00:00+00:00",
+    "expiration_iso": "2026-12-15T18:30:00+00:00",
+    "purchasable_from_iso": null,
+    "label": "Royal Circle for £43.00",
+    "last_tickets": true,
+    "max_num_tickets": 1,
+    "min_num_tickets": 1,
+    "place_id": 25457,
+    "place_uid": "25457",
+    "price": 43,
+    "starts_at_iso": "2026-12-15T19:30:00+00:00",
+    "surcharge_per_ticket": 0,
+    "surcharge_per_transaction": 0,
+    "timezone": "Europe/London"
+  },
+  "session_recommendation": {
+    "recommended_by": "proximity",
+    "is_fallback": null,
+    "fallback_reason": null,
+    "computed_at": null
+  },
+  "date_promoter": null,
+  "description": "<style type=\"text/css\">* { box-sizing: border-box; }\r\nimg { max-width: 100%; }\r\n\r\n.tje-wrap { max-width: 100%; overflow-x: hidden; }\r\n\r\n.tje-section-title {\r\n  font-size: 1rem;\r\n  font-weight: 700;\r\n  letter-spacing: -0.01em;\r\n  color: #0f0f0f;\r\n  margin: 0 0 0.875rem 0;\r\n  position: relative;\r\n  padding-bottom: 0.5rem;\r\n}\r\n\r\n.tje-section-title::after {\r\n  display: none;\r\n}\r\n\r\n.tje-label-small {\r\n  font-size: 0.65rem;\r\n  font-weight: 700;\r\n  letter-spacing: 0.14em;\r\n  text-transform: uppercase;\r\n  color: #8a8a8a;\r\n  margin: 0 0 0.625rem 0;\r\n  display: block;\r\n}\r\n\r\n.tje-intro {\r\n  font-size: 1rem;\r\n  line-height: 1.7;\r\n  color: #444;\r\n  margin: 0 0 1.5rem 0;\r\n}\r\n\r\n.tje-hero-quote {\r\n  position: relative;\r\n  padding: 0.75rem 0 0.75rem 1.25rem;\r\n  margin: 1.5rem 0 1.75rem 0;\r\n  border-left: 4px solid #555555;\r\n}\r\n\r\n.tje-hero-quote p {\r\n  margin: 0;\r\n  font-family: Georgia, 'Times New Roman', serif;\r\n  font-size: 1.35rem;\r\n  line-height: 1.3;\r\n  font-weight: 500;\r\n  font-style: italic;\r\n  color: #0f0f0f;\r\n  letter-spacing: -0.01em;\r\n}\r\n\r\n.tje-hero-quote .quote-accent {\r\n  color: #555555;\r\n  font-style: italic;\r\n  font-weight: 700;\r\n}\r\n\r\n.tje-mobile-break { display: none; }\r\n\r\n@media (max-width: 48rem) {\r\n  .tje-mobile-break { display: inline; }\r\n}\r\n\r\n.tje-divider {\r\n  border: none;\r\n  border-top: 1px solid #ece9e3;\r\n  margin: 1.75rem 0;\r\n  height: 0;\r\n}\r\n\r\n.tje-badges {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  gap: 0.5rem;\r\n  margin-bottom: 1.5rem;\r\n}\r\n\r\n.tje-badge {\r\n  font-size: 0.7rem;\r\n  font-weight: 600;\r\n  letter-spacing: 0.02em;\r\n  padding: 0.3rem 0.7rem;\r\n  border-radius: 2rem;\r\n  white-space: nowrap;\r\n  display: inline-flex;\r\n  align-items: center;\r\n  gap: 0.3rem;\r\n}\r\n\r\n.tje-badge-dark {\r\n  background: transparent;\r\n  color: #0f0f0f;\r\n  border: 1px solid rgba(15, 15, 15, 0.45);\r\n}\r\n\r\n.tje-highlights {\r\n  list-style: none;\r\n  padding: 0;\r\n  margin: 0 0 0.5rem 0;\r\n  display: grid;\r\n  grid-template-columns: 1fr 1fr;\r\n  gap: 0.75rem;\r\n}\r\n\r\n@media (max-width: 48rem) {\r\n  .tje-highlights { grid-template-columns: 1fr; }\r\n}\r\n\r\n.tje-highlights li {\r\n  font-size: 0.95rem;\r\n  line-height: 1.55;\r\n  color: #222;\r\n  padding: 1rem 1.25rem;\r\n  background: #f5f5f5;\r\n  border-radius: 0.5rem;\r\n  border-left: 3px solid #555555;\r\n}\r\n\r\n.tje-editorial {\r\n  background: #f5f5f5;\r\n  border-radius: 0.875rem;\r\n  padding: 1.25rem 1.5rem;\r\n  margin: 1.5rem 0;\r\n}\r\n\r\n.tje-editorial .tje-section-title {\r\n  color: #0f0f0f;\r\n  margin: 0 0 1rem 0;\r\n  font-size: 1.1rem;\r\n  line-height: 1.3;\r\n  letter-spacing: -0.01em;\r\n}\r\n\r\n.tje-editorial .content-text {\r\n  font-size: 0.9rem;\r\n  line-height: 1.75;\r\n  color: #444;\r\n  margin: 0 0 0.375rem 0;\r\n}\r\n\r\n.tje-editorial .content-text:last-child { margin-bottom: 0; }\r\n\r\n.tje-editorial a {\r\n  color: #444444;\r\n  font-weight: 600;\r\n  text-decoration: underline;\r\n  text-underline-offset: 2px;\r\n}\r\n\r\n.tje-info-grid {\r\n  display: grid;\r\n  gap: 0.5rem;\r\n  grid-template-columns: repeat(2, 1fr);\r\n}\r\n\r\n.tje-info-card {\r\n  border: 1px solid #e0e0e0;\r\n  border-radius: 0.625rem;\r\n  padding: 0.625rem 0.75rem;\r\n  background: transparent;\r\n  display: grid;\r\n  grid-template-columns: auto 1fr;\r\n  column-gap: 0.625rem;\r\n  align-items: center;\r\n}\r\n\r\n.tje-info-card .card-icon {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  width: 1.75rem;\r\n  height: 1.75rem;\r\n  background: #f0f0f0;\r\n  border-radius: 50%;\r\n  font-size: 0.92rem;\r\n  line-height: 1;\r\n  grid-row: 1 / 3;\r\n  align-self: center;\r\n  margin: 0;\r\n}\r\n\r\n.tje-info-card .card-header {\r\n  display: flex;\r\n  align-items: baseline;\r\n  gap: 0.3em;\r\n  flex-wrap: wrap;\r\n  grid-column: 2;\r\n}\r\n\r\n.tje-info-card .card-label {\r\n  font-size: 0.78rem;\r\n  font-weight: 500;\r\n  color: #0f0f0f;\r\n  line-height: 1.3;\r\n}\r\n\r\n.tje-info-card .card-label::after {\r\n  content: \":\";\r\n  font-weight: 400;\r\n}\r\n\r\n.tje-info-card .card-title {\r\n  font-size: 0.78rem;\r\n  font-weight: 700;\r\n  color: #0f0f0f;\r\n  margin: 0;\r\n  line-height: 1.25;\r\n}\r\n\r\n.tje-info-card .card-description {\r\n  font-size: 0.78rem;\r\n  color: #0f0f0f;\r\n  margin: 0.1rem 0 0 0;\r\n  line-height: 1.35;\r\n  display: block;\r\n  grid-column: 2;\r\n}\r\n\r\n.tje-info-card a {\r\n  color: #444444;\r\n  font-weight: 600;\r\n  text-decoration: underline;\r\n  text-underline-offset: 2px;\r\n}\r\n\r\n@media (max-width: 48rem) {\r\n  .tje-info-grid { gap: 0.375rem; grid-template-columns: 1fr; }\r\n  .tje-info-card { padding: 0.5rem 0.6rem; }\r\n  .tje-info-card .card-icon { width: 1.5rem; height: 1.5rem; font-size: 0.8rem; }\r\n  .tje-info-card .card-title { font-size: 0.78rem; }\r\n  .tje-info-card .card-description { font-size: 0.78rem; }\r\n  .tje-info-card .card-label { font-size: 0.78rem; }\r\n}\r\n\r\n.tje-faq {\r\n  background: #f5f5f5;\r\n  color: #111;\r\n  border-radius: 0.875rem;\r\n  padding: 1.25rem 1.25rem 0.25rem;\r\n  margin: 1.5rem 0;\r\n}\r\n\r\n.tje-faq-header { margin-bottom: 0.25rem; }\r\n\r\n.tje-faq .tje-section-title {\r\n  color: #0f0f0f;\r\n  margin: 0 0 0.625rem 0;\r\n  padding-bottom: 0;\r\n}\r\n\r\n.tje-faq .tje-section-title::after { display: none; }\r\n\r\n.tje-faq-category { border-bottom: 1px solid rgba(0, 0, 0, 0.12); }\r\n.tje-faq-category:last-child { border-bottom: none; }\r\n\r\n.tje-faq-cat-summary {\r\n  list-style: none;\r\n  cursor: pointer;\r\n  display: flex;\r\n  justify-content: space-between;\r\n  align-items: center;\r\n  gap: 0.75rem;\r\n  padding: 0.8rem 0;\r\n  font-size: 0.92rem;\r\n  font-weight: 700;\r\n  color: #555;\r\n  transition: color 0.15s ease;\r\n}\r\n\r\n.tje-faq-cat-summary::-webkit-details-marker { display: none; }\r\n\r\n.tje-faq-cat-summary::after {\r\n  content: \"\";\r\n  flex-shrink: 0;\r\n  width: 1.5rem;\r\n  height: 1.5rem;\r\n  border-radius: 50%;\r\n  background: #555 url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M6 9l6 6 6-6' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") no-repeat center;\r\n  background-size: 0.85rem 0.85rem;\r\n  transition: transform 0.2s ease, background-color 0.15s ease;\r\n}\r\n\r\n.tje-faq-category[open] .tje-faq-cat-summary::after {\r\n  transform: rotate(180deg);\r\n  background-color: #888;\r\n}\r\n\r\n.tje-faq-cat-summary:hover { color: #444444; }\r\n\r\n.tje-faq-panel { padding: 0 0 0.5rem 0; }\r\n\r\n.tje-faq-item { border-bottom: 1px solid rgba(0, 0, 0, 0.06); }\r\n.tje-faq-item:last-child { border-bottom: none; }\r\n\r\n.tje-faq-summary {\r\n  list-style: none;\r\n  cursor: pointer;\r\n  display: flex;\r\n  justify-content: space-between;\r\n  align-items: center;\r\n  gap: 0.75rem;\r\n  padding: 0.625rem 0;\r\n  font-size: 0.86rem;\r\n  font-weight: 600;\r\n  color: #222;\r\n  transition: color 0.15s ease;\r\n}\r\n\r\n.tje-faq-summary::-webkit-details-marker { display: none; }\r\n\r\n.tje-faq-summary::after {\r\n  content: \"\";\r\n  flex-shrink: 0;\r\n  width: 1.4rem;\r\n  height: 1.4rem;\r\n  border-radius: 50%;\r\n  background: #aaa url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M6 9l6 6 6-6' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") no-repeat center;\r\n  background-size: 0.75rem 0.75rem;\r\n  transition: transform 0.2s ease, background-color 0.15s ease;\r\n}\r\n\r\n.tje-faq-item[open] .tje-faq-summary::after {\r\n  transform: rotate(180deg);\r\n  background-color: #c0c0c0;\r\n}\r\n\r\n.tje-faq-summary:hover { color: #444444; }\r\n\r\n.tje-faq-content {\r\n  padding: 0.15rem 2rem 0.75rem 0;\r\n  font-size: 0.82rem;\r\n  line-height: 1.6;\r\n  color: #555;\r\n}\r\n\r\n.tje-faq-content p { margin: 0 0 0.5rem 0; }\r\n.tje-faq-content p:last-child { margin-bottom: 0; }\r\n.tje-faq-content a {\r\n  color: #444444;\r\n  font-weight: 600;\r\n  text-decoration: underline;\r\n  text-underline-offset: 2px;\r\n}\r\n</style>\r\n<div bis_size=\"{&quot;x&quot;:20,&quot;y&quot;:20,&quot;w&quot;:755,&quot;h&quot;:1326,&quot;abs_x&quot;:485,&quot;abs_y&quot;:583}\" class=\"tje-wrap\">\r\n<div bis_size=\"{&quot;x&quot;:20,&quot;y&quot;:20,&quot;w&quot;:755,&quot;h&quot;:29,&quot;abs_x&quot;:485,&quot;abs_y&quot;:583}\" class=\"tje-badges\"><span bis_size=\"{&quot;x&quot;:20,&quot;y&quot;:20,&quot;w&quot;:149,&quot;h&quot;:29,&quot;abs_x&quot;:485,&quot;abs_y&quot;:583}\" class=\"tje-badge tje-badge-dark\">📱 Smartphone tickets</span> <span bis_size=\"{&quot;x&quot;:177,&quot;y&quot;:20,&quot;w&quot;:122,&quot;h&quot;:29,&quot;abs_x&quot;:642,&quot;abs_y&quot;:583}\" class=\"tje-badge tje-badge-dark\">⚡ Instant access</span></div>\r\n\r\n<p bis_size=\"{&quot;x&quot;:20,&quot;y&quot;:73,&quot;w&quot;:755,&quot;h&quot;:163,&quot;abs_x&quot;:485,&quot;abs_y&quot;:636}\" class=\"tje-intro\">Set against the majesty of the Serengeti Plains and to the evocative rhythms of Africa, Disney's multi-award-winning musical will redefine your expectations of theatre. Brilliantly reimagined by acclaimed director Julie Taymor, Disney's beloved film has been transformed into a spectacular theatrical experience that explodes with glorious colours, stunning effects and enchanting music. At its heart is Simba's powerful and moving story — the epic adventure of his journey from wide-eyed cub to his destined role as King of the Pridelands. Get your tickets now for The Lion King in London!</p>\r\n\r\n<blockquote bis_size=\"{&quot;x&quot;:20,&quot;y&quot;:260,&quot;w&quot;:755,&quot;h&quot;:52,&quot;abs_x&quot;:485,&quot;abs_y&quot;:823}\" class=\"tje-hero-quote\">\r\n<p bis_size=\"{&quot;x&quot;:45,&quot;y&quot;:272,&quot;w&quot;:722,&quot;h&quot;:28,&quot;abs_x&quot;:510,&quot;abs_y&quot;:835}\">It's not just a musical.<br bis_size=\"{&quot;x&quot;:0,&quot;y&quot;:0,&quot;w&quot;:0,&quot;h&quot;:0,&quot;abs_x&quot;:465,&quot;abs_y&quot;:563}\" class=\"tje-mobile-break\">\r\n<span bis_size=\"{&quot;x&quot;:251,&quot;y&quot;:273,&quot;w&quot;:215,&quot;h&quot;:25,&quot;abs_x&quot;:716,&quot;abs_y&quot;:836}\" class=\"quote-accent\">It's the circle of life.</span></p>\r\n</blockquote>\r\n\r\n<div bis_size=\"{&quot;x&quot;:20,&quot;y&quot;:340,&quot;w&quot;:755,&quot;h&quot;:1,&quot;abs_x&quot;:485,&quot;abs_y&quot;:903}\" class=\"tje-divider\"></div>\r\n\r\n<h3 bis_size=\"{&quot;x&quot;:20,&quot;y&quot;:369,&quot;w&quot;:755,&quot;h&quot;:27,&quot;abs_x&quot;:485,&quot;abs_y&quot;:932}\" class=\"tje-section-title\">Highlights</h3>\r\n\r\n<ul bis_size=\"{&quot;x&quot;:20,&quot;y&quot;:410,&quot;w&quot;:755,&quot;h&quot;:170,&quot;abs_x&quot;:485,&quot;abs_y&quot;:973}\" class=\"tje-highlights\">\r\n\t<li bis_size=\"{&quot;x&quot;:20,&quot;y&quot;:410,&quot;w&quot;:371,&quot;h&quot;:79,&quot;abs_x&quot;:485,&quot;abs_y&quot;:973}\">🦁 See one of the West End's most popular stage shows</li>\r\n\t<li bis_size=\"{&quot;x&quot;:403,&quot;y&quot;:410,&quot;w&quot;:371,&quot;h&quot;:79,&quot;abs_x&quot;:868,&quot;abs_y&quot;:973}\">🎭 Incredible production, set and score</li>\r\n\t<li bis_size=\"{&quot;x&quot;:20,&quot;y&quot;:502,&quot;w&quot;:371,&quot;h&quot;:79,&quot;abs_x&quot;:485,&quot;abs_y&quot;:1065}\">✨ Thousands of people thrilled over the last 20 years at the Lyceum Theatre</li>\r\n</ul>\r\n\r\n<main bis_size=\"{&quot;x&quot;:20,&quot;y&quot;:609,&quot;w&quot;:755,&quot;h&quot;:713,&quot;abs_x&quot;:485,&quot;abs_y&quot;:1172}\">\r\n<div bis_size=\"{&quot;x&quot;:20,&quot;y&quot;:609,&quot;w&quot;:755,&quot;h&quot;:1,&quot;abs_x&quot;:485,&quot;abs_y&quot;:1172}\" class=\"tje-divider\"></div>\r\n\r\n<h3 bis_size=\"{&quot;x&quot;:20,&quot;y&quot;:638,&quot;w&quot;:755,&quot;h&quot;:27,&quot;abs_x&quot;:485,&quot;abs_y&quot;:1201}\" class=\"tje-section-title\">Practical info</h3>\r\n\r\n<div bis_size=\"{&quot;x&quot;:20,&quot;y&quot;:679,&quot;w&quot;:755,&quot;h&quot;:121,&quot;abs_x&quot;:485,&quot;abs_y&quot;:1242}\" class=\"tje-info-grid\">\r\n<div bis_size=\"{&quot;x&quot;:20,&quot;y&quot;:679,&quot;w&quot;:373,&quot;h&quot;:56,&quot;abs_x&quot;:485,&quot;abs_y&quot;:1242}\" class=\"tje-info-card\"><span bis_size=\"{&quot;x&quot;:33,&quot;y&quot;:693,&quot;w&quot;:28,&quot;h&quot;:28,&quot;abs_x&quot;:498,&quot;abs_y&quot;:1256}\" class=\"card-icon\">⏳</span>\r\n\r\n<div bis_size=\"{&quot;x&quot;:71,&quot;y&quot;:690,&quot;w&quot;:309,&quot;h&quot;:16,&quot;abs_x&quot;:536,&quot;abs_y&quot;:1253}\" class=\"card-header\"><span bis_size=\"{&quot;x&quot;:71,&quot;y&quot;:690,&quot;w&quot;:50,&quot;h&quot;:16,&quot;abs_x&quot;:536,&quot;abs_y&quot;:1253}\" class=\"card-label\">Duration</span><span bis_size=\"{&quot;x&quot;:125,&quot;y&quot;:690,&quot;w&quot;:39,&quot;h&quot;:15,&quot;abs_x&quot;:590,&quot;abs_y&quot;:1253}\" class=\"card-title\">90 min</span></div>\r\n<span bis_size=\"{&quot;x&quot;:71,&quot;y&quot;:708,&quot;w&quot;:309,&quot;h&quot;:16,&quot;abs_x&quot;:536,&quot;abs_y&quot;:1271}\" class=\"card-description\">No interval</span></div>\r\n\r\n<div bis_size=\"{&quot;x&quot;:401,&quot;y&quot;:679,&quot;w&quot;:373,&quot;h&quot;:56,&quot;abs_x&quot;:866,&quot;abs_y&quot;:1242}\" class=\"tje-info-card\"><span bis_size=\"{&quot;x&quot;:414,&quot;y&quot;:693,&quot;w&quot;:28,&quot;h&quot;:28,&quot;abs_x&quot;:879,&quot;abs_y&quot;:1256}\" class=\"card-icon\">📍</span>\r\n\r\n<div bis_size=\"{&quot;x&quot;:452,&quot;y&quot;:690,&quot;w&quot;:309,&quot;h&quot;:16,&quot;abs_x&quot;:917,&quot;abs_y&quot;:1253}\" class=\"card-header\"><span bis_size=\"{&quot;x&quot;:452,&quot;y&quot;:690,&quot;w&quot;:38,&quot;h&quot;:16,&quot;abs_x&quot;:917,&quot;abs_y&quot;:1253}\" class=\"card-label\">Venue</span><span bis_size=\"{&quot;x&quot;:495,&quot;y&quot;:690,&quot;w&quot;:95,&quot;h&quot;:15,&quot;abs_x&quot;:960,&quot;abs_y&quot;:1253}\" class=\"card-title\">Lyceum Theatre</span></div>\r\n<span bis_size=\"{&quot;x&quot;:452,&quot;y&quot;:708,&quot;w&quot;:309,&quot;h&quot;:16,&quot;abs_x&quot;:917,&quot;abs_y&quot;:1271}\" class=\"card-description\">21 Wellington Street, London WC2E 7RQ</span></div>\r\n\r\n<div bis_size=\"{&quot;x&quot;:20,&quot;y&quot;:743,&quot;w&quot;:373,&quot;h&quot;:56,&quot;abs_x&quot;:485,&quot;abs_y&quot;:1306}\" class=\"tje-info-card\"><span bis_size=\"{&quot;x&quot;:33,&quot;y&quot;:758,&quot;w&quot;:28,&quot;h&quot;:28,&quot;abs_x&quot;:498,&quot;abs_y&quot;:1321}\" class=\"card-icon\">📅</span>\r\n\r\n<div bis_size=\"{&quot;x&quot;:71,&quot;y&quot;:754,&quot;w&quot;:309,&quot;h&quot;:16,&quot;abs_x&quot;:536,&quot;abs_y&quot;:1317}\" class=\"card-header\"><span bis_size=\"{&quot;x&quot;:71,&quot;y&quot;:754,&quot;w&quot;:46,&quot;h&quot;:16,&quot;abs_x&quot;:536,&quot;abs_y&quot;:1317}\" class=\"card-label\">Timings</span><span bis_size=\"{&quot;x&quot;:121,&quot;y&quot;:754,&quot;w&quot;:98,&quot;h&quot;:15,&quot;abs_x&quot;:586,&quot;abs_y&quot;:1317}\" class=\"card-title\">Tue–Sat 7:30 PM</span></div>\r\n<span bis_size=\"{&quot;x&quot;:71,&quot;y&quot;:772,&quot;w&quot;:309,&quot;h&quot;:16,&quot;abs_x&quot;:536,&quot;abs_y&quot;:1335}\" class=\"card-description\">Wed, Thu, Sat &amp; Sun: 2:30 PM matinee</span></div>\r\n\r\n<div bis_size=\"{&quot;x&quot;:401,&quot;y&quot;:743,&quot;w&quot;:373,&quot;h&quot;:56,&quot;abs_x&quot;:866,&quot;abs_y&quot;:1306}\" class=\"tje-info-card\"><span bis_size=\"{&quot;x&quot;:414,&quot;y&quot;:758,&quot;w&quot;:28,&quot;h&quot;:28,&quot;abs_x&quot;:879,&quot;abs_y&quot;:1321}\" class=\"card-icon\">👤</span>\r\n\r\n<div bis_size=\"{&quot;x&quot;:452,&quot;y&quot;:754,&quot;w&quot;:309,&quot;h&quot;:16,&quot;abs_x&quot;:917,&quot;abs_y&quot;:1317}\" class=\"card-header\"><span bis_size=\"{&quot;x&quot;:452,&quot;y&quot;:754,&quot;w&quot;:25,&quot;h&quot;:16,&quot;abs_x&quot;:917,&quot;abs_y&quot;:1317}\" class=\"card-label\">Age</span><span bis_size=\"{&quot;x&quot;:482,&quot;y&quot;:754,&quot;w&quot;:86,&quot;h&quot;:15,&quot;abs_x&quot;:947,&quot;abs_y&quot;:1317}\" class=\"card-title\">Suitable for 3+</span></div>\r\n<span bis_size=\"{&quot;x&quot;:452,&quot;y&quot;:772,&quot;w&quot;:309,&quot;h&quot;:16,&quot;abs_x&quot;:917,&quot;abs_y&quot;:1335}\" class=\"card-description\">&nbsp;</span></div>\r\n</div>\r\n\r\n<div bis_size=\"{&quot;x&quot;:20,&quot;y&quot;:828,&quot;w&quot;:755,&quot;h&quot;:1,&quot;abs_x&quot;:485,&quot;abs_y&quot;:1391}\" class=\"tje-divider\"></div>\r\n\r\n<div bis_size=\"{&quot;x&quot;:20,&quot;y&quot;:857,&quot;w&quot;:755,&quot;h&quot;:236,&quot;abs_x&quot;:485,&quot;abs_y&quot;:1420}\" class=\"tje-editorial\">\r\n<h3 bis_size=\"{&quot;x&quot;:44,&quot;y&quot;:877,&quot;w&quot;:707,&quot;h&quot;:30,&quot;abs_x&quot;:509,&quot;abs_y&quot;:1440}\" class=\"tje-section-title\">Why choose Fever?</h3>\r\n\r\n<p bis_size=\"{&quot;x&quot;:44,&quot;y&quot;:924,&quot;w&quot;:707,&quot;h&quot;:25,&quot;abs_x&quot;:509,&quot;abs_y&quot;:1487}\" class=\"content-text\">✔️ Millions of users book every month.</p>\r\n\r\n<p bis_size=\"{&quot;x&quot;:44,&quot;y&quot;:955,&quot;w&quot;:707,&quot;h&quot;:25,&quot;abs_x&quot;:509,&quot;abs_y&quot;:1518}\" class=\"content-text\">✔️ The best prices and availability at all times.</p>\r\n\r\n<p bis_size=\"{&quot;x&quot;:44,&quot;y&quot;:986,&quot;w&quot;:707,&quot;h&quot;:25,&quot;abs_x&quot;:509,&quot;abs_y&quot;:1549}\" class=\"content-text\">✔️ Thousands of unique experiences.</p>\r\n\r\n<p bis_size=\"{&quot;x&quot;:44,&quot;y&quot;:1018,&quot;w&quot;:707,&quot;h&quot;:25,&quot;abs_x&quot;:509,&quot;abs_y&quot;:1581}\" class=\"content-text\">✔️ Verified user reviews.</p>\r\n\r\n<p bis_size=\"{&quot;x&quot;:44,&quot;y&quot;:1049,&quot;w&quot;:707,&quot;h&quot;:25,&quot;abs_x&quot;:509,&quot;abs_y&quot;:1612}\" class=\"content-text\">✔️ 24/7 customer service.</p>\r\n</div>\r\n\r\n<div bis_size=\"{&quot;x&quot;:20,&quot;y&quot;:1118,&quot;w&quot;:755,&quot;h&quot;:203,&quot;abs_x&quot;:485,&quot;abs_y&quot;:1681}\" class=\"tje-faq\">\r\n<div bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1138,&quot;w&quot;:715,&quot;h&quot;:19,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1701}\" class=\"tje-faq-header\">\r\n<h3 bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1138,&quot;w&quot;:715,&quot;h&quot;:19,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1701}\" class=\"tje-section-title\">Frequently asked questions</h3>\r\n</div>\r\n\r\n<details bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1167,&quot;w&quot;:715,&quot;h&quot;:50,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1730}\" class=\"tje-faq-category\" name=\"faq-cat\"><summary bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1167,&quot;w&quot;:715,&quot;h&quot;:49,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1730}\" class=\"tje-faq-cat-summary\">About the experience</summary>\r\n\r\n<div bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1217,&quot;w&quot;:715,&quot;h&quot;:180,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1780}\" class=\"tje-faq-panel\">\r\n<details bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1217,&quot;w&quot;:715,&quot;h&quot;:43,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1780}\" class=\"tje-faq-item\"><summary bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1217,&quot;w&quot;:715,&quot;h&quot;:42,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1780}\" class=\"tje-faq-summary\">Is there an interval?</summary>\r\n\r\n<div bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1259,&quot;w&quot;:715,&quot;h&quot;:35,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1822}\" class=\"tje-faq-content\">\r\n<p bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1262,&quot;w&quot;:683,&quot;h&quot;:21,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1825}\">No. The show runs for approximately 90 minutes with no interval.</p>\r\n</div>\r\n</details>\r\n\r\n<details bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1260,&quot;w&quot;:715,&quot;h&quot;:43,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1823}\" class=\"tje-faq-item\"><summary bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1260,&quot;w&quot;:715,&quot;h&quot;:42,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1823}\" class=\"tje-faq-summary\">What language is the show performed in?</summary>\r\n\r\n<div bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1303,&quot;w&quot;:715,&quot;h&quot;:35,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1866}\" class=\"tje-faq-content\">\r\n<p bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1305,&quot;w&quot;:683,&quot;h&quot;:21,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1868}\">The show is performed in English.</p>\r\n</div>\r\n</details>\r\n\r\n<details bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1304,&quot;w&quot;:715,&quot;h&quot;:43,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1867}\" class=\"tje-faq-item\"><summary bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1304,&quot;w&quot;:715,&quot;h&quot;:42,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1867}\" class=\"tje-faq-summary\">Can I take photos or videos during the show?</summary>\r\n\r\n<div bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1346,&quot;w&quot;:715,&quot;h&quot;:56,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1909}\" class=\"tje-faq-content\">\r\n<p bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1348,&quot;w&quot;:683,&quot;h&quot;:42,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1911}\">Photography and filming are not permitted during the performance. You are welcome to take photos in the foyer before the show.</p>\r\n</div>\r\n</details>\r\n\r\n<details bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1347,&quot;w&quot;:715,&quot;h&quot;:42,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1910}\" class=\"tje-faq-item\"><summary bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1347,&quot;w&quot;:715,&quot;h&quot;:42,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1910}\" class=\"tje-faq-summary\">Is food and drink available at the venue?</summary>\r\n\r\n<div bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1389,&quot;w&quot;:715,&quot;h&quot;:35,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1952}\" class=\"tje-faq-content\">\r\n<p bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1392,&quot;w&quot;:683,&quot;h&quot;:21,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1955}\">Yes. The Lyceum Theatre has a bar with light refreshments available before the show.</p>\r\n</div>\r\n</details>\r\n</div>\r\n</details>\r\n\r\n<details bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1218,&quot;w&quot;:715,&quot;h&quot;:50,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1781}\" class=\"tje-faq-category\" name=\"faq-cat\"><summary bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1218,&quot;w&quot;:715,&quot;h&quot;:49,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1781}\" class=\"tje-faq-cat-summary\">About your tickets</summary>\r\n\r\n<div bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1267,&quot;w&quot;:715,&quot;h&quot;:137,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1830}\" class=\"tje-faq-panel\">\r\n<details bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1267,&quot;w&quot;:715,&quot;h&quot;:43,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1830}\" class=\"tje-faq-item\"><summary bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1267,&quot;w&quot;:715,&quot;h&quot;:42,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1830}\" class=\"tje-faq-summary\">How will I receive my tickets?</summary>\r\n\r\n<div bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1310,&quot;w&quot;:715,&quot;h&quot;:56,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1873}\" class=\"tje-faq-content\">\r\n<p bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1312,&quot;w&quot;:683,&quot;h&quot;:42,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1875}\">You'll receive an email confirmation instantly after booking, with your The Lion King ticket attached. Simply display the e-ticket on your mobile phone when arriving at the venue — no printing required.</p>\r\n</div>\r\n</details>\r\n\r\n<details bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1311,&quot;w&quot;:715,&quot;h&quot;:43,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1874}\" class=\"tje-faq-item\"><summary bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1311,&quot;w&quot;:715,&quot;h&quot;:42,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1874}\" class=\"tje-faq-summary\">Can I get a refund or exchange my tickets?</summary>\r\n\r\n<div bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1353,&quot;w&quot;:715,&quot;h&quot;:56,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1916}\" class=\"tje-faq-content\">\r\n<p bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1356,&quot;w&quot;:683,&quot;h&quot;:42,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1919}\">All ticket sales are final and cannot be refunded, exchanged, or otherwise modified. Please check all details carefully before completing your purchase. See the <a bis_size=\"{&quot;x&quot;:287,&quot;y&quot;:1380,&quot;w&quot;:57,&quot;h&quot;:15,&quot;abs_x&quot;:752,&quot;abs_y&quot;:1943}\" href=\"https://docs.google.com/document/d/e/2PACX-1vSVRJ1Z5-8gFm17oKLfc1rcA_HQk0tfJdZ8J4EOwBjPOBrfX-AvXaaGoq7vPNos-r2V4U4PxCfXUyar/pub\" rel=\"noopener\" target=\"_blank\">full T&amp;Cs</a> for more details.</p>\r\n</div>\r\n</details>\r\n\r\n<details bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1354,&quot;w&quot;:715,&quot;h&quot;:42,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1917}\" class=\"tje-faq-item\"><summary bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1354,&quot;w&quot;:715,&quot;h&quot;:42,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1917}\" class=\"tje-faq-summary\">What happens if the show is cancelled or rescheduled?</summary>\r\n\r\n<div bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1397,&quot;w&quot;:715,&quot;h&quot;:56,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1960}\" class=\"tje-faq-content\">\r\n<p bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1399,&quot;w&quot;:683,&quot;h&quot;:42,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1962}\">In the unlikely event of a cancellation or rescheduling, you will be contacted by Fever with further information and options.</p>\r\n</div>\r\n</details>\r\n</div>\r\n</details>\r\n\r\n<details bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1268,&quot;w&quot;:715,&quot;h&quot;:49,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1831}\" class=\"tje-faq-category\" name=\"faq-cat\"><summary bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1268,&quot;w&quot;:715,&quot;h&quot;:49,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1831}\" class=\"tje-faq-cat-summary\">Access &amp; venue</summary>\r\n\r\n<div bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1318,&quot;w&quot;:715,&quot;h&quot;:180,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1881}\" class=\"tje-faq-panel\">\r\n<details bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1318,&quot;w&quot;:715,&quot;h&quot;:43,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1881}\" class=\"tje-faq-item\"><summary bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1318,&quot;w&quot;:715,&quot;h&quot;:42,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1881}\" class=\"tje-faq-summary\">Where is the Lyceum Theatre?</summary>\r\n\r\n<div bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1360,&quot;w&quot;:715,&quot;h&quot;:77,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1923}\" class=\"tje-faq-content\">\r\n<p bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1363,&quot;w&quot;:683,&quot;h&quot;:63,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1926}\">The Lyceum Theatre is located at 21 Wellington Street, London WC2E 7RQ. The nearest tube station is Covent Garden (Piccadilly line), about a 5-minute walk. Charing Cross (Bakerloo &amp; Northern lines) is also close, around a 7-minute walk.</p>\r\n</div>\r\n</details>\r\n\r\n<details bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1361,&quot;w&quot;:715,&quot;h&quot;:43,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1924}\" class=\"tje-faq-item\"><summary bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1361,&quot;w&quot;:715,&quot;h&quot;:42,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1924}\" class=\"tje-faq-summary\">What time should I arrive?</summary>\r\n\r\n<div bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1404,&quot;w&quot;:715,&quot;h&quot;:56,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1967}\" class=\"tje-faq-content\">\r\n<p bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1406,&quot;w&quot;:683,&quot;h&quot;:42,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1969}\">We recommend arriving at least 20–30 minutes before the show starts to allow time for entry, bag checks, and finding your seat. As there is no interval, latecomers may not be admitted until a suitable break in the performance.</p>\r\n</div>\r\n</details>\r\n\r\n<details bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1405,&quot;w&quot;:715,&quot;h&quot;:43,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1968}\" class=\"tje-faq-item\"><summary bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1405,&quot;w&quot;:715,&quot;h&quot;:42,&quot;abs_x&quot;:505,&quot;abs_y&quot;:1968}\" class=\"tje-faq-summary\">Is the venue wheelchair accessible?</summary>\r\n\r\n<div bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1447,&quot;w&quot;:715,&quot;h&quot;:56,&quot;abs_x&quot;:505,&quot;abs_y&quot;:2010}\" class=\"tje-faq-content\">\r\n<p bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1450,&quot;w&quot;:683,&quot;h&quot;:42,&quot;abs_x&quot;:505,&quot;abs_y&quot;:2013}\">Yes. The Lyceum Theatre offers wheelchair-accessible spaces in the Stalls. Please contact the venue directly when booking to arrange any specific accessibility requirements.</p>\r\n</div>\r\n</details>\r\n\r\n<details bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1448,&quot;w&quot;:715,&quot;h&quot;:42,&quot;abs_x&quot;:505,&quot;abs_y&quot;:2011}\" class=\"tje-faq-item\"><summary bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1448,&quot;w&quot;:715,&quot;h&quot;:42,&quot;abs_x&quot;:505,&quot;abs_y&quot;:2011}\" class=\"tje-faq-summary\">Is there parking nearby?</summary>\r\n\r\n<div bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1491,&quot;w&quot;:715,&quot;h&quot;:56,&quot;abs_x&quot;:505,&quot;abs_y&quot;:2054}\" class=\"tje-faq-content\">\r\n<p bis_size=\"{&quot;x&quot;:40,&quot;y&quot;:1493,&quot;w&quot;:683,&quot;h&quot;:42,&quot;abs_x&quot;:505,&quot;abs_y&quot;:2056}\">There is no dedicated parking at the theatre. Nearby car parks include Q-Park Chinatown and Q-Park Trafalgar. We recommend travelling by public transport, as the venue is well served by Covent Garden and Charing Cross.</p>\r\n</div>\r\n</details>\r\n</div>\r\n</details>\r\n</div>\r\n</main>\r\n</div>",
+  "enable_image_test_experiment": false,
+  "first_active_session_date": "2026-12-15T19:30:00+00:00",
+  "first_session_date": "2026-12-15T19:30:00+00:00",
+  "gallery": [
+    "https://applications-media.feverup.com/image/upload/f_auto,w_720,h_720/fever2/plan/photo/efd988da-ec19-11ee-a983-0eaae6dd41d5.jpg"
+  ],
+  "gallery_layout": null,
+  "media_gallery": [
+    {
+      "media_type": "photo",
+      "url": "https://applications-media.feverup.com/image/upload/f_auto,w_720,h_720/fever2/plan/photo/efd988da-ec19-11ee-a983-0eaae6dd41d5.jpg",
+      "playback_rate": null,
+      "poster": null,
+      "g_auto_enabled": true,
+      "category": {
+        "role": "cover_image"
+      }
+    }
+  ],
+  "has_add_ons": false,
+  "has_seasons": false,
+  "id": 125940,
+  "uid": "125940",
+  "is_3ds_required": true,
+  "is_calendar_selector": true,
+  "is_multiple_sessions": true,
+  "is_timeless": false,
+  "is_urgent": true,
+  "last_active_session_date": "2027-07-25T14:30:00+01:00",
+  "last_session_date": "2027-07-25T14:30:00+01:00",
+  "logo_url": null,
+  "meta": {
+    "description": "🦁 Get your tickets now for Disney's The Lion King on the West End!",
+    "disallow_indexing": false,
+    "json_ld_overrides": [
+      {
+        "type": "Product"
+      },
+      {
+        "type": "Event"
+      }
+    ],
+    "title": "The Lion King - London Tickets"
+  },
+  "name": "The Lion King",
+  "partner_id": 2743,
+  "partner_uid": "2743",
+  "presentation_settings": {
+    "enable_redeem_vouchers_web": true,
+    "has_affiliate_link": false,
+    "hide_coupon_loyalty": false,
+    "hide_help": false,
+    "hide_similar_plans": false,
+    "hide_recommender_items": false,
+    "is_streaming": false,
+    "show_bsa_toggle": false,
+    "show_important_information": false,
+    "show_place_preview": true,
+    "banners": [
+      {
+        "type": "info",
+        "message": "No booking fees",
+        "position": "top_selector"
+      },
+      {
+        "type": "urgency",
+        "message": "Tickets selling fast",
+        "position": "bottom_selector"
+      }
+    ],
+    "reviews_from_plan_id": null,
+    "reviews_from_plan_uid": null,
+    "show_reviews_from_main_plan_info": false,
+    "hide_rating": false,
+    "show_loyalty_points_disclaimer": true,
+    "display_calendar_price": true,
+    "display_best_price_indicator": true,
+    "hide_place_selector": false,
+    "show_multimedia_gallery": false,
+    "show_optimized_seating_map": false,
+    "ticket_selector": null,
+    "session_type_presentation_position": null,
+    "infoview_enabled": false,
+    "short_titles_enabled": false,
+    "session_type_presentation_available": false,
+    "show_sessions_grouped_on_ticket_selector": false,
+    "is_real_time": false,
+    "is_onebox_real_time": false,
+    "show_time_slot_best_price": false,
+    "continuous_time_selector": false,
+    "hide_artists": false,
+    "should_hide_time_selector_for_single_time": false,
+    "mobile_webview": {
+      "url": "https://feverup.com/m/125940",
+      "ios_max_version": null,
+      "android_max_version": null
+    }
+  },
+  "price_info": {
+    "type": "from",
+    "currency": "GBP",
+    "amount": 25,
+    "strikethrough": null,
+    "strikethrough_discount": null
+  },
+  "rating": {
+    "is_hidden": false,
+    "num_ratings": 237,
+    "average": 4.87
+  },
+  "redirect_to": null,
+  "link_out_info": null,
+  "selector_settings": {
+    "type": "single",
+    "view_configuration": "vertical"
+  },
+  "session_selector_type": "ticket-number-free-selection-map",
+  "places": [
+    {
+      "id": 25457,
+      "uid": "25457",
+      "address": "21 Wellington Street, London, WC2E 7RQ",
+      "has_place_page": true,
+      "is_hidden": false,
+      "latitude": 51.5115402,
+      "locale": "en",
+      "longitude": -0.1200807,
+      "metro_stations": [],
+      "name": "Lyceum Theatre London",
+      "signed_map_url": "https://applications-media.feverup.com/image/upload/f_auto/fever2/place/maps/25457__51.5115402_-0.1200807.png",
+      "slug": "lyceum-theatre-london",
+      "displayed_venue_id": 25457,
+      "display_settings": {
+        "display_calendar_price": false
+      }
+    }
+  ],
+  "should_display_featured_review_answers": true,
+  "slug": "the-lion-king-125940",
+  "translation_languages": [
+    "de",
+    "es",
+    "fr",
+    "it"
+  ],
+  "type": "standard",
+  "youtube_id": null,
+  "queue": null,
+  "timeless_validity_message": null,
+  "has_shop_products": false,
+  "is_purchaseable_as_guest": false,
+  "displayed_min_price_session_type_id": 25068652,
+  "displayed_min_price_session_type_uid": "25068652",
+  "season_pass_plan_id": null,
+  "season_pass_plan_uid": null,
+  "plan_metadata": null,
+  "immersive_url": null,
+  "immersive": null
+}
