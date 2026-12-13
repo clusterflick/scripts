@@ -23,35 +23,35 @@ const isRecording = false;
 // fetches replay from the cache files a real run wrote rather than from HTTP
 // recordings of every one of them.
 jest.mock("../../../common/cache");
-setupCacheMock(__dirname, "2026-08-17");
+setupCacheMock(__dirname, "2026-12-13");
 
 silenceConsoleLog();
 
 describe(attributes.name, () => {
   setupPolly(isRecording, __dirname);
-  jest.useFakeTimers().setSystemTime(new Date("2026-08-17"));
+  jest.useFakeTimers().setSystemTime(new Date("2026-12-13"));
 
   describe.each([
     {
-      name: "The Refinery Citypoint",
-      alternativeNames: ["The Refinery City Point"],
-      address: "1 Ropemaker Street, London, EC2Y 9HT, UK",
-      geo: { lat: 51.519140879706114, lon: -0.09002136809499772 },
-      expectedMatches: 3,
+      name: "Bloomsbury Central Baptist Church",
+      alternativeNames: ["Bloomsbury Central", "Bloomsbury Church"],
+      address: "235 Shaftesbury Avenue, London, WC2H 8EP, UK",
+      geo: { lat: 51.51660374833877, lon: -0.12683130544795276 },
+      expectedMatches: 8,
     },
     {
-      name: "The Moniker",
+      name: "Firmdale Charlotte Street Hotel",
+      alternativeNames: ["Charlotte Street Hotel"],
+      address: "15-17 Charlotte Street, London, W1T 1RJ, UK",
+      geo: { lat: 51.518512632609216, lon: -0.13488382829581588 },
+      expectedMatches: 1,
+    },
+    {
+      name: "Eventim Apollo",
       alternativeNames: [],
-      address: "25 Fenchurch Avenue, London, EC3M 5AD, UK",
-      geo: { lat: 51.51277895188951, lon: -0.08078508800736149 },
-      expectedMatches: 3,
-    },
-    {
-      name: "Parlour",
-      alternativeNames: ["Parlour Kensal", "The Parlour"],
-      address: "5 Regent Street, London, NW10 5LG, UK",
-      geo: { lat: 51.52876791379925, lon: -0.2166160120141102 },
-      expectedMatches: 4,
+      address: "45 Queen Caroline Street, London, W6 9QH, UK",
+      geo: { lat: 51.491011513823956, lon: -0.22460827691143148 },
+      expectedMatches: 1,
     },
   ])("$name", ({ name, alternativeNames, address, geo, expectedMatches }) => {
     it(
@@ -61,8 +61,8 @@ describe(attributes.name, () => {
 
         // Make sure the input looks roughly correct
         expect(movieListPage).toBeTruthy();
-        expect(Object.keys(planDetails)).toHaveLength(258);
-        expect(Object.keys(sessionPages)).toHaveLength(23);
+        expect(Object.keys(planDetails)).toHaveLength(255);
+        expect(Object.keys(sessionPages)).toHaveLength(17);
 
         readJSON.mockImplementation(() => ({
           movieListPage,

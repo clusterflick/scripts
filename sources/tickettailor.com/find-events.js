@@ -154,6 +154,7 @@ const SLUG_NOTES = {
   eastlondonexperimentalfilmclub:
     "Presented by East London Experimental Film Club",
   fridayknights: "Presented by Friday Knights",
+  idealcinemaclub: "Presented by Ideal Cinema Club",
   koreanfilmclub: "Presented by Korean Film Club",
   maghrebcine: "Presented by Maghreb Ciné",
   midweekcinema: "Presented by Midweek Cinema",

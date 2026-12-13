@@ -449,12 +449,12 @@ reuse the group's LLM cache. Source-only venues go in a
 `transform_external_events_*` group and standalone venues in a
 `transform_remaining_*` group.
 
-Transform groups are few and large: since `transform-prepare` took on the
-shared work, a venue costs seconds while each group costs about a minute of
-setup, so a new group is rarely worth it. Choose the group with the least
-work by time, not by step count — a source-only venue typically takes a
-second, but a venue like Lumiere Romford can take a minute. Check a recent run
-of the Transform Data workflow for how long each group's venue steps took.
+Transform groups are few and large: since `transform-prepare` took on the shared
+work, a venue costs seconds while each group costs about a minute of setup, so a
+new group is rarely worth it. Choose the group with the least work by time, not
+by step count — a source-only venue typically takes a second, but a venue like
+Lumiere Romford can take a minute. Check a recent run of the Transform Data
+workflow for how long each group's venue steps took.
 
 ```yaml
 - name: <venue-id>
