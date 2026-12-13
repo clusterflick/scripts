@@ -2,7 +2,8 @@ module.exports = {
   id: "calderbookshop.com",
   name: "The Calder Bookshop & Theatre",
   alternativeNames: [
-    "Calder Bookshop & Theatre",
+    "The Calder Bookshop and Theatre",
+    "Calder Bookshop and Theatre",
     "The Calder Theatre Bookshop",
   ],
   domain: "https://calderbookshop.com",

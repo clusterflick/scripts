@@ -91,6 +91,18 @@ describe(attributes.name, () => {
     ).rejects.toThrow("found 0");
   });
 
+  it("ignores the site template's wrapper table", () => {
+    const page = pageWith(["05.Dec.2026", "Home Alone"]).replace(
+      "</div>",
+      '<table id="tbStyleWrapperTable" class="pagebox"><tbody><tr>' +
+        '<td class="body" id="tdStyleWrapperCell">&nbsp;</td>' +
+        "</tr></tbody></table></div>",
+    );
+    expect(parseShowings(page)).toEqual([
+      { date: new Date(2026, 11, 5), title: "Home Alone" },
+    ]);
+  });
+
   it("fails on a row with no readable date", () => {
     expect(() => parseShowings(pageWith(["TBC", "Elf"]))).toThrow(
       "no readable date",

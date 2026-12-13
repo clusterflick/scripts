@@ -34,7 +34,9 @@ function parseRowDate(text) {
 // Every screening, past ones included, newest first
 function parseShowings(html) {
   const $ = cheerio.load(html);
-  const rows = $(".ArticleBody table tr");
+  // The page can also carry the site template's wrapper table, a single empty
+  // cell, which is layout rather than a row of the programme
+  const rows = $(".ArticleBody table:not(#tbStyleWrapperTable) tr");
   if (rows.length === 0) {
     throw new Error("No Community Cinema table found");
   }

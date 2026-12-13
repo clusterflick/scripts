@@ -1,7 +1,11 @@
 module.exports = {
   id: "arts.ac.uk-chelsea-college-of-arts",
   name: "Chelsea College of Arts",
-  alternativeNames: ["Chelsea College of Arts, Lecture Theatre"],
+  alternativeNames: [
+    "Chelsea College of Arts, Lecture Theatre",
+    "Chelsea College of Art & Design",
+    "Chelsea College of Art and Design",
+  ],
   domain: "https://www.arts.ac.uk",
   socials: {
     letterboxd: null,
