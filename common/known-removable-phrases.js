@@ -1883,6 +1883,8 @@ const knownRemovablePhrases = [
   "Premieres",
   // Ahead of "premiere", which would otherwise leave "and Networking" behind.
   "Premiere and Networking",
+  // Ahead of "premiere", which would otherwise leave "Film Theatrical" behind.
+  "Film Theatrical Premiere",
   "premiere",
   "IMAX Preview",
   "IMAX exclusive previews",
@@ -2079,6 +2081,8 @@ const knownRemovablePhrases = [
   "Event Paused",
   "Docs Night:",
   "Museum Lates presents...",
+  "Fellowship Inn Cinema, Bellingham",
+  "The Exhibit Cinema, Balham",
 ];
 
 module.exports = knownRemovablePhrases;

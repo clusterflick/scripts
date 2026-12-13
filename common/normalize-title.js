@@ -2352,6 +2352,7 @@ function normalizeTitle(title, options) {
       "Christopher Nolan in Conversation & ",
     ],
     ["Docs Night - ", "Docs Night: "],
+    [/Touche Film\s*:\s+/i, "Touche "],
   ];
 
   corrections.forEach(([phrase, replacement]) => {
