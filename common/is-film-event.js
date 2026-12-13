@@ -45,6 +45,11 @@ const FILM_KEYWORDS = [
   // Bill: Lady Bird (2017) + The Souvenir (2019)" was dropped for it.
   "double bill",
   "double-bill",
+  // Singular, so it covers "silent films" too. A silent programme with a live
+  // accompanist is billed by its performers and the era rather than as a
+  // "screening" - RepCinema listed The Well Walk Theatre's Chaplin shorts with
+  // live score (14-15 November 2026) and none reached us.
+  "silent film",
 ];
 
 /**
