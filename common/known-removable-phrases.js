@@ -2083,6 +2083,9 @@ const knownRemovablePhrases = [
   "Museum Lates presents...",
   "Fellowship Inn Cinema, Bellingham",
   "The Exhibit Cinema, Balham",
+  "Chelsea College of Arts",
+  "Margery Street Hall",
+  "Oxford House",
 ];
 
 module.exports = knownRemovablePhrases;

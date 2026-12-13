@@ -2353,6 +2353,9 @@ function normalizeTitle(title, options) {
     ],
     ["Docs Night - ", "Docs Night: "],
     [/Touche Film\s*:\s+/i, "Touche "],
+    // The date the Gunnersbury Museum billing ends on ("... Festive Films at
+    // Gunnersbury Museum 20 Dec")
+    [/(?<=at Gunnersbury Museum)\s+\d{1,2}\s+[a-z]{3}$/i, ""],
   ];
 
   corrections.forEach(([phrase, replacement]) => {
