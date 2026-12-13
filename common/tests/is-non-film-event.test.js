@@ -343,6 +343,7 @@ describe("isNonFilmEvent", () => {
     ["PASCOL — A WINTER GATHERING"],
     ["#IamRemarkable & #ShowMeYouCare Awards"],
     ["Word Space Poetry Workshop"],
+    ["Slow Flow Yoga and Sound with Fatima | Tottenham Hale"],
     ["Holocaust Memorial Day Event – Staging Holocaust-Era Stories"],
     [
       "Tuesday eve - Traditional Sanskrit Mantra: Chanting, Listening & Meditation",

@@ -2078,6 +2078,7 @@ const knownRemovablePhrases = [
   "Plus Live Broadcast Interview",
   "Event Paused",
   "Docs Night:",
+  "Museum Lates presents...",
 ];
 
 module.exports = knownRemovablePhrases;
