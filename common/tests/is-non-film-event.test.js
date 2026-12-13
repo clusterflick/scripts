@@ -344,6 +344,8 @@ describe("isNonFilmEvent", () => {
     ["#IamRemarkable & #ShowMeYouCare Awards"],
     ["Word Space Poetry Workshop"],
     ["Slow Flow Yoga and Sound with Fatima | Tottenham Hale"],
+    ["THE KIDS' TABLE - CHRISTMAS EDITION"],
+    ["Living It Up - New Year's Day Old Skool vs New School"],
     ["Holocaust Memorial Day Event – Staging Holocaust-Era Stories"],
     [
       "Tuesday eve - Traditional Sanskrit Mantra: Chanting, Listening & Meditation",

@@ -635,6 +635,10 @@ const nonFilmEvents = [
   /^Cash Out: An Evening with Nick Hornby$/i,
   // A yoga and sound class, not a screening
   /^Slow Flow Yoga and Sound with\b/i,
+  // A Christmas party and a New Year's Day club night, neither of them
+  // screenings
+  /^THE KIDS' TABLE - CHRISTMAS EDITION$/i,
+  /^Living It Up - New Year's Day\b/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>
