@@ -10,7 +10,8 @@ const { fetchWithRetry } = require("./utils");
 //   refusal. Close-Up and JW3.
 // - `retryThroughCamoufox`, for a retrieve built on a transport: the whole
 //   retrieve is retried with its calls made from inside a site page. Cineworld,
-//   Curzon and Stanley Arts.
+//   Curzon and Stanley Arts - and Backyard Cinema, whose Playwright retrieve
+//   runs again in Camoufox.
 //
 // Either way the venue still has to say what its real page looks like - a
 // selector, or a `settle` - since that is the only thing that tells an

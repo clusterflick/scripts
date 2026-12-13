@@ -341,7 +341,8 @@ us. Use `common/camoufox-escalation.js` rather than writing the try/catch again:
   first refusal, the browser from then on (Close-Up, JW3).
 - `retryThroughCamoufox`, for a retrieve built on a transport: the whole
   retrieve again, with its calls made from inside a site page (Cineworld,
-  Curzon, Stanley Arts).
+  Curzon, Stanley Arts), or a Playwright retrieve run again in Camoufox
+  (Backyard Cinema).
 
 Either way the venue supplies a selector or `settle` that only its real page
 satisfies. An interstitial served with a 200 can only be told apart from the

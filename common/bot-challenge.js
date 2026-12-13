@@ -57,6 +57,20 @@ const BOT_BLOCK_TEXT =
 
 const isBotBlockText = (html) => Boolean(html) && BOT_BLOCK_TEXT.test(html);
 
+// Akamai's edge refusal: "Access Denied ... You don't have permission to access
+// ... on this server", with a reference linking to errors.edgesuite.net. It is
+// served by the edge before the request reaches the site, so it says nothing
+// about the page asked for. Ticketek answered Backyard Cinema's show page with
+// it in December 2026, and without this the retrieve read as a selector that
+// timed out after 90 seconds. Matched on the reference link, which only
+// Akamai's stock page carries, rather than "Access Denied", which a site's own
+// error page could say too.
+//
+// Filed as a block - it offers no puzzle - but it is Akamai's bot scoring
+// talking, and the score includes the browser's fingerprint, so unlike a
+// network block a different browser on the same IP may not get it.
+const AKAMAI_BLOCK_TEXT = /errors\.edgesuite\.net/i;
+
 // The vendor headers above, in the order they are trusted. Each is definitive
 // for its vendor, so the first to match names the refusal.
 const CHALLENGE_HEADERS = [
@@ -91,6 +105,9 @@ const classifyRefusal = ({ status, getHeader, body, failed = false }) => {
   }
   const ok = status >= 200 && status < 300;
   if ((ok && !failed) || !body) return null;
+  if (AKAMAI_BLOCK_TEXT.test(body)) {
+    return { kind: "block", vendor: "akamai", via: "response-text", status };
+  }
   if (isBotBlockText(body)) {
     return { kind: "block", vendor: null, via: "response-text", status };
   }
