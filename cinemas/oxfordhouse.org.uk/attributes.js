@@ -1,7 +1,10 @@
 module.exports = {
   id: "oxfordhouse.org.uk",
   name: "Oxford House",
-  alternativeNames: ["Oxford House in Bethnal Green"],
+  alternativeNames: [
+    "Oxford House in Bethnal Green",
+    "Oxford House Bethnal Green",
+  ],
   domain: "https://www.oxfordhouse.org.uk",
   socials: {
     letterboxd: null,
