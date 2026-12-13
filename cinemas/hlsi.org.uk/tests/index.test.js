@@ -7,11 +7,11 @@ const {
 } = require("../../../common/utils");
 const { retrieve, transform, attributes } = require("..");
 
-const isRecording = true;
+const isRecording = false;
 
 describe(attributes.name, () => {
   setupPolly(isRecording, __dirname);
-  jest.useFakeTimers().setSystemTime(new Date("2026-12-03"));
+  jest.useFakeTimers().setSystemTime(new Date("2026-12-13"));
 
   it(
     "retrieve and transform",
@@ -20,7 +20,7 @@ describe(attributes.name, () => {
 
       // Make sure the input looks roughly correct: the season's films and a
       // course about film, which shares their category
-      expect(events).toHaveLength(8);
+      expect(events).toHaveLength(17);
 
       const output = sortAndFilterMovies(await transform({ events }, {}));
       expect(
@@ -41,7 +41,6 @@ describe(attributes.name, () => {
         "In The Mood For Love",
         "La Grazia",
         "My Father’s Shadow",
-        "Sentimental Value",
       ]);
 
       expect(schemaValidate(data)).toBe(true);
