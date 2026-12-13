@@ -5,6 +5,7 @@ const {
 const {
   classifyPlaywrightResponse,
   describeClassification,
+  logRefusal,
 } = require("../../common/bot-challenge");
 const { generateShowingId, getListingLinks } = require("../../common/utils");
 
@@ -17,9 +18,14 @@ const CONTENT_SELECTOR = "#contentShell";
 // one, marked `botRefusal`, for a venue to escalate on - see
 // `retryThroughCamoufox` in `common/camoufox-escalation.js`.
 //
-// The page is judged as soon as it has loaded, which only reads the text of a
-// non-2xx response, and again if the selector never shows - by then the page is
-// known not to be the one asked for, so its text is judged whatever the status.
+// Akamai serves its "Access Denied" page with a 200 (13 December 2026), so a
+// check that only reads the text of an error response lets it through. Once the
+// page has loaded without the selector it is known not to be the page asked
+// for, so its text is judged whatever the status - first straight away, and
+// again if the selector never shows, for a page that settles into a refusal
+// later. A real page still rendering its content is safe to judge early: only
+// the Akamai reference link and the classifier's block and challenge copy
+// count, none of which a Ticketek page carries.
 const refusalError = (refusal, url) => {
   const error = new Error(
     `Ticketek refused ${url}: ${describeClassification(refusal)}`,
@@ -28,18 +34,31 @@ const refusalError = (refusal, url) => {
   return error;
 };
 
+// The browser sessions log a refusal they can see - a vendor header, or the
+// text of an error response - so one served with a 2xx is logged here, keeping
+// to one `🤖 Bot` line per refusal.
+const throwIfRefused = async (page, response) => {
+  const refusal = classifyPlaywrightResponse(response, await page.content(), {
+    failed: true,
+  });
+  if (!refusal) return;
+  const ok = refusal.status >= 200 && refusal.status < 300;
+  if (refusal.via === "response-text" && ok) {
+    logRefusal(refusal, page.url());
+  }
+  throw refusalError(refusal, page.url());
+};
+
 const readPage = async (page, response) => {
   await page.waitForLoadState();
-  const loaded = classifyPlaywrightResponse(response, await page.content());
-  if (loaded) throw refusalError(loaded, page.url());
+  if ((await page.locator(CONTENT_SELECTOR).count()) === 0) {
+    await throwIfRefused(page, response);
+  }
 
   try {
     await page.locator(CONTENT_SELECTOR).waitFor({ strict: false });
   } catch (error) {
-    const refusal = classifyPlaywrightResponse(response, await page.content(), {
-      failed: true,
-    });
-    if (refusal) throw refusalError(refusal, page.url());
+    await throwIfRefused(page, response);
     throw error;
   }
   return await page.content();
@@ -77,3 +96,4 @@ async function retrieve(
 }
 
 module.exports = retrieve;
+module.exports.readPage = readPage;
