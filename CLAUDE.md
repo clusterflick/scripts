@@ -179,10 +179,10 @@ never had a performance gets no entry; its absence is the record. Nothing in
 this repo consumes it: the website merges it onto its venues at build time, the
 same way it merges the ratings out of `data-matched`.
 
-It publishes `showing-registry.json` too: every showing listed in the last
-year, with the fields the website's film club and festival matchers read - the
-venue's own title, category, URL, venue - and the latest performance under each
-note it carried. A club is a set of those matchers, defined on the website in
+It publishes `showing-registry.json` too: every showing listed in the last year,
+with the fields the website's film club and festival matchers read - the venue's
+own title, category, URL, venue - and the latest performance under each note it
+carried. A club is a set of those matchers, defined on the website in
 `@clusterflick/catalogue`, so once its last screening passes nothing in the
 listings remembers it; the website runs its matchers over this to say "Last
 screening was ...", as a venue page does. It holds showings rather than an
