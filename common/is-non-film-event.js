@@ -633,6 +633,8 @@ const nonFilmEvents = [
   // A book talk and an evening with an author, neither of them screenings
   /^Book talk: The Vanishing Girl of Kabul$/i,
   /^Cash Out: An Evening with Nick Hornby$/i,
+  // A yoga and sound class, not a screening
+  /^Slow Flow Yoga and Sound with\b/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>
