@@ -9,6 +9,7 @@ module.exports = {
     "KIN 205 (Nash Lecture Theatre, formerly K2.31)",
     "King's Building KIN 204",
     "The Great Hall, Strand Campus, King's College London",
+    "Somerset House - East Wing",
   ],
   domain: "https://www.kcl.ac.uk",
   socials: {
