@@ -33,16 +33,28 @@ const priscillaAvailability = {
   },
 };
 
-const transformPriscilla = (availability = priscillaAvailability) =>
+const transformPriscilla = ({
+  availability = priscillaAvailability,
+  moviePage = priscillaPage,
+} = {}) =>
   transform(
     {
       hits: [],
-      moviePages: {
-        [priscillaUrl]: { moviePage: priscillaPage, availability },
-      },
+      moviePages: { [priscillaUrl]: { moviePage, availability } },
     },
     {},
   );
+
+// The venue's override on the page itself, as its script reads it
+const withManualOverride = (override) =>
+  priscillaPage.replaceAll(
+    `:manual-override="'syncValue'"`,
+    `:manual-override="'${override}'"`,
+  );
+
+const withAvailability = (change) => ({
+  3727089: { ...priscillaAvailability[3727089], ...change },
+});
 
 describe(attributes.name, () => {
   setupPolly(isRecording, __dirname);
@@ -94,24 +106,46 @@ describe(attributes.name, () => {
     expect(data).toMatchSnapshot();
   });
 
-  // No sold-out performance has been seen yet, so these are the two ways the
-  // venue's own script says one presents: no seats of any kind left, or the
-  // venue setting the override
+  // No sold-out or cancelled performance has been seen yet, so these are the
+  // ways the venue's own script says one presents: no seats of any kind left,
+  // or the venue setting an override in the availability response or on the
+  // page
   it.each([
     [
       "no seats of any kind are left",
-      { available: 0, wheelchairAvailable: 0, specialAvailable: 0 },
+      {
+        availability: withAvailability({
+          available: 0,
+          wheelchairAvailable: 0,
+          specialAvailable: 0,
+        }),
+      },
     ],
-    ["the venue marks it sold out", { availabilityOverride: "soldOut" }],
-  ])("marks a performance sold out when %s", async (_, change) => {
-    const [movie] = await transformPriscilla({
-      3727089: { ...priscillaAvailability[3727089], ...change },
-    });
+    [
+      "the venue's availability marks it sold out",
+      { availability: withAvailability({ availabilityOverride: "soldOut" }) },
+    ],
+    [
+      "the venue's page marks it sold out",
+      { moviePage: withManualOverride("soldOut") },
+    ],
+  ])("marks a performance sold out when %s", async (_, input) => {
+    const [movie] = await transformPriscilla(input);
     expect(movie.performances[0].status).toEqual({ soldOut: true });
   });
 
+  it.each([
+    [
+      "the venue's availability",
+      { availability: withAvailability({ availabilityOverride: "cancelled" }) },
+    ],
+    ["the venue's page", { moviePage: withManualOverride("cancelled") }],
+  ])("leaves out a screening %s marks cancelled", async (_, input) => {
+    expect(await transformPriscilla(input)).toEqual([]);
+  });
+
   it("throws on a performance without its availability", async () => {
-    await expect(transformPriscilla({})).rejects.toThrow(
+    await expect(transformPriscilla({ availability: {} })).rejects.toThrow(
       `No availability for instance 3727089 on ${priscillaUrl}`,
     );
   });

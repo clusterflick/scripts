@@ -42,20 +42,31 @@ const getMetaValue = ($, key) =>
       .find(".c-meta__value"),
   );
 
-// The venue's own script means to show "Sold Out" when no seat of any kind is
-// left, but it adds up fields the response doesn't have (`totalAvailable` and
-// so on, against `available`), so on the site only the venue setting the
-// override does it. Both are read here: the counts as the script intends
-// them, and the override.
-const isSoldOut = ({
-  available,
-  wheelchairAvailable,
-  specialAvailable,
-  availabilityOverride,
-}) =>
-  availabilityOverride === "soldOut" ||
+// The venue can mark a performance sold out or cancelled by hand, in either of
+// two places its own script reads: the availability response's
+// `availabilityOverride`, or the performance's `:manual-override` on the page
+// (a JS string, "'syncValue'"). "syncValue" in both means no override.
+const getOverrides = ($instance, { availabilityOverride }) => {
+  const manualOverride = $instance
+    .find("v-instance")
+    .attr(":manual-override")
+    ?.match(/^'(.*)'$/)?.[1];
+  return [availabilityOverride, manualOverride];
+};
+
+// The script also means to show "Sold Out" when no seat of any kind is left,
+// but it adds up fields the response doesn't have (`totalAvailable` and so on,
+// against `available`), so on the site only an override does it. Both are
+// read here: the counts as the script intends them, and the overrides.
+const isSoldOut = (
+  { available, wheelchairAvailable, specialAvailable },
+  overrides,
+) =>
+  overrides.includes("soldOut") ||
   available + wheelchairAvailable + specialAvailable < 1;
 
+// Every performance the page lists, with `null` for one the venue has
+// cancelled.
 function getPerformances($, url, title, description, availability) {
   return $("#dates-and-times li")
     .toArray()
@@ -67,6 +78,9 @@ function getPerformances($, url, title, description, availability) {
       if (!instanceAvailability) {
         throw new Error(`No availability for instance ${instanceId} on ${url}`);
       }
+
+      const overrides = getOverrides($instance, instanceAvailability);
+      if (overrides.includes("cancelled")) return null;
 
       const startDate = $instance
         .find('script[type="application/ld+json"]')
@@ -89,7 +103,7 @@ function getPerformances($, url, title, description, availability) {
         date,
         url: bookingUrl,
         notesList: [getText($instance.find(".c-instance__meta"))],
-        status: { soldOut: isSoldOut(instanceAvailability) },
+        status: { soldOut: isSoldOut(instanceAvailability, overrides) },
         accessibility: createAccessibility(title, {}, description),
         format: createFormat(title, {}, description),
         occasions: createOccasions(title, {}, description, { date }),
@@ -98,8 +112,8 @@ function getPerformances($, url, title, description, availability) {
 }
 
 async function transform({ moviePages }, sourcedEvents) {
-  const movies = Object.entries(moviePages).map(
-    ([url, { moviePage, availability }]) => {
+  const movies = Object.entries(moviePages)
+    .map(([url, { moviePage, availability }]) => {
       const $ = cheerio.load(moviePage);
 
       const title = getText($("h1.c-page-header__title"));
@@ -115,16 +129,14 @@ async function transform({ moviePages }, sourcedEvents) {
 
       // Every event the search returns is still to come, so its page lists the
       // performances it has on sale. A page without them has changed shape.
-      const performances = getPerformances(
-        $,
-        url,
-        title,
-        description,
-        availability,
-      );
-      if (performances.length === 0) {
+      const listed = getPerformances($, url, title, description, availability);
+      if (listed.length === 0) {
         throw new Error(`No performances listed on ${url}`);
       }
+
+      // A screening the venue has cancelled outright is left out.
+      const performances = listed.filter(Boolean);
+      if (performances.length === 0) return null;
 
       return {
         showingId: generateShowingId(attributes, getEventSlug(url)),
@@ -138,8 +150,8 @@ async function transform({ moviePages }, sourcedEvents) {
         performances,
         matchingHints: { overview: description },
       };
-    },
-  );
+    })
+    .filter(Boolean);
 
   // Nothing at all is a believable answer here - the venue has gone months
   // without a screening - and the retrieve has already checked the index
