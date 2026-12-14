@@ -38,6 +38,7 @@ const VENUE_SLUGS = [
   "fridayknights", // Friday Knights
   "cinreal", // Ciné-Real
   "idealcinemaclub", // Ideal Cinema Club
+  "belovedfilms", // Beloved Film Club
 ];
 
 function retrieveVenuePage(getPage, slug) {

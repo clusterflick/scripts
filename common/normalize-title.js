@@ -2400,7 +2400,11 @@ function normalizeTitle(title, options) {
     return "community movie night";
   }
 
-  const hasPresents = title.match(/\s+presents?:?(?:\s|…)+(.*?)$/i);
+  // A one-off label can sit in brackets between "presents" and the colon -
+  // "Beloved Film Club Presents [Christmas Edition]: ..." - and goes with it.
+  const hasPresents = title.match(
+    /\s+presents?(?:\s+\[[^\]]*\])?:?(?:\s|…)+(.*?)$/i,
+  );
   // A company billing "<company> presents: <work>" is naming its own
   // production rather than wrapping a strand around a film, and the work's
   // name on its own collides with the film of it - "Sleeping Beauty" with the
