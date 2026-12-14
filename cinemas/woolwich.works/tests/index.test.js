@@ -22,6 +22,28 @@ const priscillaPage = fs.readFileSync(
   "utf8",
 );
 
+// What the venue's availability endpoint answered for Priscilla's one
+// performance (instance 3727089) on 14 December 2026, after it had played
+const priscillaAvailability = {
+  3727089: {
+    available: 61,
+    wheelchairAvailable: 0,
+    specialAvailable: 0,
+    availabilityOverride: "syncValue",
+  },
+};
+
+const transformPriscilla = (availability = priscillaAvailability) =>
+  transform(
+    {
+      hits: [],
+      moviePages: {
+        [priscillaUrl]: { moviePage: priscillaPage, availability },
+      },
+    },
+    {},
+  );
+
 describe(attributes.name, () => {
   setupPolly(isRecording, __dirname);
   jest.useFakeTimers().setSystemTime(new Date("2026-12-14"));
@@ -54,15 +76,7 @@ describe(attributes.name, () => {
     // The day the page was captured, so its screening is still to come
     jest.setSystemTime(new Date("2026-11-13"));
 
-    const output = sortAndFilterMovies(
-      await transform(
-        {
-          hits: [],
-          moviePages: { [priscillaUrl]: priscillaPage },
-        },
-        {},
-      ),
-    );
+    const output = sortAndFilterMovies(await transformPriscilla());
     expect(
       output.every((movie) =>
         Object.prototype.hasOwnProperty.call(movie, "matchingHints"),
@@ -75,15 +89,44 @@ describe(attributes.name, () => {
 
     expect(data).toHaveLength(1);
     expect(data[0].performances).toHaveLength(1);
+    expect(data[0].performances[0].status).toEqual({ soldOut: false });
     expect(schemaValidate(data)).toBe(true);
     expect(data).toMatchSnapshot();
+  });
+
+  // No sold-out performance has been seen yet, so these are the two ways the
+  // venue's own script says one presents: no seats of any kind left, or the
+  // venue setting the override
+  it.each([
+    [
+      "no seats of any kind are left",
+      { available: 0, wheelchairAvailable: 0, specialAvailable: 0 },
+    ],
+    ["the venue marks it sold out", { availabilityOverride: "soldOut" }],
+  ])("marks a performance sold out when %s", async (_, change) => {
+    const [movie] = await transformPriscilla({
+      3727089: { ...priscillaAvailability[3727089], ...change },
+    });
+    expect(movie.performances[0].status).toEqual({ soldOut: true });
+  });
+
+  it("throws on a performance without its availability", async () => {
+    await expect(transformPriscilla({})).rejects.toThrow(
+      `No availability for instance 3727089 on ${priscillaUrl}`,
+    );
   });
 
   it("throws on an event page without its performances", async () => {
     const moviePage = `<h1 class="c-page-header__title">Some Film</h1>`;
 
     await expect(
-      transform({ hits: [], moviePages: { [priscillaUrl]: moviePage } }, {}),
+      transform(
+        {
+          hits: [],
+          moviePages: { [priscillaUrl]: { moviePage, availability: {} } },
+        },
+        {},
+      ),
     ).rejects.toThrow(`No performances listed on ${priscillaUrl}`);
   });
 });

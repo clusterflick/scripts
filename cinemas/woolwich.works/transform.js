@@ -42,11 +42,31 @@ const getMetaValue = ($, key) =>
       .find(".c-meta__value"),
   );
 
-function getPerformances($, url, title, description) {
+// The venue's own script means to show "Sold Out" when no seat of any kind is
+// left, but it adds up fields the response doesn't have (`totalAvailable` and
+// so on, against `available`), so on the site only the venue setting the
+// override does it. Both are read here: the counts as the script intends
+// them, and the override.
+const isSoldOut = ({
+  available,
+  wheelchairAvailable,
+  specialAvailable,
+  availabilityOverride,
+}) =>
+  availabilityOverride === "soldOut" ||
+  available + wheelchairAvailable + specialAvailable < 1;
+
+function getPerformances($, url, title, description, availability) {
   return $("#dates-and-times li")
     .toArray()
     .map((instance) => {
       const $instance = $(instance);
+
+      const instanceId = $instance.find("v-instance").attr(":instance-id");
+      const instanceAvailability = availability[instanceId];
+      if (!instanceAvailability) {
+        throw new Error(`No availability for instance ${instanceId} on ${url}`);
+      }
 
       const startDate = $instance
         .find('script[type="application/ld+json"]')
@@ -69,6 +89,7 @@ function getPerformances($, url, title, description) {
         date,
         url: bookingUrl,
         notesList: [getText($instance.find(".c-instance__meta"))],
+        status: { soldOut: isSoldOut(instanceAvailability) },
         accessibility: createAccessibility(title, {}, description),
         format: createFormat(title, {}, description),
         occasions: createOccasions(title, {}, description, { date }),
@@ -77,40 +98,48 @@ function getPerformances($, url, title, description) {
 }
 
 async function transform({ moviePages }, sourcedEvents) {
-  const movies = Object.entries(moviePages).map(([url, moviePage]) => {
-    const $ = cheerio.load(moviePage);
+  const movies = Object.entries(moviePages).map(
+    ([url, { moviePage, availability }]) => {
+      const $ = cheerio.load(moviePage);
 
-    const title = getText($("h1.c-page-header__title"));
-    if (!title) throw new Error(`No title found on ${url}`);
+      const title = getText($("h1.c-page-header__title"));
+      if (!title) throw new Error(`No title found on ${url}`);
 
-    // A paragraph at a time, so one paragraph's last sentence doesn't run
-    // into the next one's first.
-    const description = $('[slot="content-blocks"] .o-text-block p')
-      .toArray()
-      .map((paragraph) => getText($(paragraph)))
-      .filter(Boolean)
-      .join("\n");
+      // A paragraph at a time, so one paragraph's last sentence doesn't run
+      // into the next one's first.
+      const description = $('[slot="content-blocks"] .o-text-block p')
+        .toArray()
+        .map((paragraph) => getText($(paragraph)))
+        .filter(Boolean)
+        .join("\n");
 
-    // Every event the search returns is still to come, so its page lists the
-    // performances it has on sale. A page without them has changed shape.
-    const performances = getPerformances($, url, title, description);
-    if (performances.length === 0) {
-      throw new Error(`No performances listed on ${url}`);
-    }
+      // Every event the search returns is still to come, so its page lists the
+      // performances it has on sale. A page without them has changed shape.
+      const performances = getPerformances(
+        $,
+        url,
+        title,
+        description,
+        availability,
+      );
+      if (performances.length === 0) {
+        throw new Error(`No performances listed on ${url}`);
+      }
 
-    return {
-      showingId: generateShowingId(attributes, getEventSlug(url)),
-      title,
-      url,
-      overview: createOverview({
-        classification: getMetaValue($, "Age Guidance:").match(
-          CLASSIFICATION,
-        )?.[1],
-      }),
-      performances,
-      matchingHints: { overview: description },
-    };
-  });
+      return {
+        showingId: generateShowingId(attributes, getEventSlug(url)),
+        title,
+        url,
+        overview: createOverview({
+          classification: getMetaValue($, "Age Guidance:").match(
+            CLASSIFICATION,
+          )?.[1],
+        }),
+        performances,
+        matchingHints: { overview: description },
+      };
+    },
+  );
 
   // Nothing at all is a believable answer here - the venue has gone months
   // without a screening - and the retrieve has already checked the index

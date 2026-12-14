@@ -1,3 +1,4 @@
+const cheerio = require("cheerio");
 const { fetchJson, fetchText } = require("../../common/utils");
 const { domain } = require("./attributes");
 
@@ -71,13 +72,41 @@ async function assertIndexAnswers() {
   }
 }
 
+// Each performance's "Book" button asks the venue for its availability once
+// the page has loaded, by the instance id on the performance. Only the fields
+// read downstream are kept - the rest are seat counts by kind.
+const getInstanceIds = (moviePage) => {
+  const $ = cheerio.load(moviePage);
+  return $("#dates-and-times v-instance")
+    .toArray()
+    .map((instance) => $(instance).attr(":instance-id"));
+};
+
+const fetchAvailability = async (instanceId) => {
+  const url = `${domain}/actions/event-manager/availability/instance?id=${instanceId}`;
+  const { availability } = await fetchJson(url);
+  if (!availability) throw new Error(`No availability in ${url}`);
+  const {
+    available,
+    wheelchairAvailable,
+    specialAvailable,
+    availabilityOverride,
+  } = availability;
+  return {
+    available,
+    wheelchairAvailable,
+    specialAvailable,
+    availabilityOverride,
+  };
+};
+
 async function retrieve() {
   await assertIndexAnswers();
   const screenings = await fetchScreenings();
 
   // Only the fields read downstream are kept. A hit's description is cut
-  // short, and it has no booking link or per-performance times, so each
-  // event's own page is fetched for those.
+  // short, and it has no booking link, per-performance times or
+  // availability, so each event's own page is fetched for those.
   const hits = screenings.map(({ objectID, title, uri }) => ({
     objectID,
     title,
@@ -87,7 +116,14 @@ async function retrieve() {
   const moviePages = {};
   for (const { uri } of hits) {
     const url = `${domain}${uri}`;
-    moviePages[url] = await fetchText(url);
+    const moviePage = await fetchText(url);
+
+    const availability = {};
+    for (const instanceId of getInstanceIds(moviePage)) {
+      availability[instanceId] = await fetchAvailability(instanceId);
+    }
+
+    moviePages[url] = { moviePage, availability };
   }
 
   return { hits, moviePages };
