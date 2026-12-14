@@ -9,7 +9,7 @@ module.exports = {
   },
   url: "http://hopscotchtap.com",
   address: "54 Westow Hill, London, SE19 1RX, UK",
-  geo: { lat: 51.4195681, lon: -0.08071289999999999 },
+  geo: { lat: 51.41957559876909, lon: -0.08070418463016069 },
   structure: "solo",
   type: "Pub & Bar",
   programming: "host",

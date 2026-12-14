@@ -9,7 +9,7 @@ module.exports = {
   },
   url: "https://www.marestreetmarket.com",
   address: "2 Lewis Cubitt Square, London, N1C 4DY, UK",
-  geo: { lat: 51.5388774, lon: -0.1250077 },
+  geo: { lat: 51.53699234779258, lon: -0.1262754018126766 },
   structure: "solo",
   type: "Food Hall & Market",
   programming: "host",

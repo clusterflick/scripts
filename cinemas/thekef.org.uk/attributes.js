@@ -11,7 +11,7 @@ module.exports = {
   },
   url: "https://www.thekef.org.uk",
   address: "108-110 Coombe Lane, Raynes Park, London, SW20 0AY, UK",
-  geo: { lat: 51.409986, lon: -0.234257 },
+  geo: { lat: 51.409871285524666, lon: -0.23426415280184376 },
   structure: "solo",
   type: "Cultural Centre",
   programming: "host",

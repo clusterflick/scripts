@@ -9,7 +9,7 @@ module.exports = {
   },
   url: "https://www.camden.gov.uk/highgate-library",
   address: "59 Chester Road, London, N19 5DH, UK",
-  geo: { lat: 51.56377114050483, lon: -0.14409395998394461 },
+  geo: { lat: 51.563888990709586, lon: -0.14402878070800154 },
   structure: "solo",
   type: "Library & Archive",
   programming: "host",
