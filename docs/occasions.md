@@ -52,6 +52,14 @@ career", "joined by ... for an evening of conversation". On its own "joined by"
 is a singer's band, a synopsis's cast ("is joined by Minami Hamabe as Noriko
 Oishi") or a second film on the bill. The guests are who joins, not the host.
 
+A screening "hosted by" someone is an `intro` only when the screening itself is
+what's hosted and the words after it describe a person by a role: "the evening
+will be hosted by the amazing drag star, Loren". A Q&A or conversation "hosted
+by" someone is chaired by them ("a post screening Q&A hosted by filmmaker Martyn
+Hone"), event cinema's "Hosted by star soprano Renée Fleming, this special
+presentation" is a presenter on screen, and on its own "Hosted by" is how a
+ticketing platform names the organiser ("Hosted by REDEYE").
+
 Someone appearing by video, online or in a recording isn't in the room, so a
 description saying so ("followed by a video Q&A with ...", "a (video) discussion
 with Harmony Korine") takes that form off what the title bills as well - a title

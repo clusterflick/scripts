@@ -1,0 +1,35 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Woolwich Works retrieve and transform 1`] = `[]`;
+
+exports[`Woolwich Works transforms an event page 1`] = `
+[
+  {
+    "category": "event",
+    "overview": {
+      "actors": [],
+      "categories": [],
+      "classification": "15",
+      "directors": [],
+    },
+    "performances": [
+      {
+        "accessibility": {},
+        "bookingUrl": "https://www.woolwich.works/book/instance/428801",
+        "format": {},
+        "notes": "",
+        "occasions": {
+          "intro": true,
+        },
+        "status": {
+          "soldOut": false,
+        },
+        "time": 1794769200000,
+      },
+    ],
+    "showingId": "woolwich.works-priscilla-queen-of-the-desert",
+    "title": "Priscilla, Queen of the Desert - Community Screening",
+    "url": "https://www.woolwich.works/events/priscilla-queen-of-the-desert",
+  },
+]
+`;

@@ -949,6 +949,8 @@ const knownRemovablePhrases = [
   "£5 Christmas Family Films:",
   "Faith Walk Film Premiere:",
   "Family Cinema:",
+  // Woolwich Works, "Enchanted Cinema: My Neighbour Totoro"
+  "Enchanted Cinema:",
   "Family Film Club x The Old Ways:",
   "Young Barbican Pick & Mix:",
   "FAMILY FILM CLUB",

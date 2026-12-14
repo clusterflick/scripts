@@ -10,6 +10,8 @@ describe("isFilmEvent", () => {
     ["Friday Knights Presents: Movie Club - Horror Marathon"],
     ["Double Bill: Lady Bird (2017) + The Souvenir (2019)"],
     ["Join us for a brilliant double-bill exploring coming of age"],
+    ["Silent films with live music for kids and grown-ups"],
+    ["A silent film double programme, accompanied live on piano"],
   ])("flags '%s' as a film event", (text) => {
     expect(isFilmEvent(text)).toBe(true);
   });
