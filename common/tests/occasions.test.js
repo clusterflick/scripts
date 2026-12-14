@@ -323,6 +323,40 @@ describe("createOccasions", () => {
       ).toEqual({ inConversation: { guests: ["Chris Petit"] } });
     });
 
+    test("reads someone hosting the screening as an intro (Woolwich Works, Priscilla)", () => {
+      const description =
+        "Get ready for a night of glitter, camp and unapologetic queer laughs as LGBTQ+ Greenwich presents a special screening of The Adventures of Priscilla, Queen of the Desert — the iconic, glitter drenched classic that defined a generation of drag, friendship and fabulousness.\n" +
+        "And we’re turning the volume all the way up, because the evening will be hosted by the amazing drag star, Loren (@lorendellarco). Expect camp commentary, big laughs and the kind of warm, chaotic energy only Loren can deliver.";
+      // A single word is never taken as a name, so Loren isn't listed
+      expect(
+        createOccasions(
+          "Priscilla, Queen of the Desert - Community Screening",
+          {},
+          description,
+          at("2026-11-15T19:00Z"),
+        ),
+      ).toEqual({ intro: true });
+    });
+
+    test.each([
+      [
+        "a Q&A's chair (ArtHouse Crouch End)",
+        "We are delighted to be joined by Iranian director, Taghi Amirani for a post screening Q&A hosted by filmmaker Martyn Hone.",
+      ],
+      [
+        'a Q&A\'s chair, as "it" (the Garden, Life Support + Q&A)',
+        "The screening on 14 September will be followed by a Q&A with director Daniele Rugo, Dr Victoria Rose, Luca Salice (PSC Westminster). It will be hosted by the UK Director of Human Rights Watch, Yasmine Ahmed.",
+      ],
+      [
+        "event cinema's presenter on screen (Phoenix, the Met Opera)",
+        "Hosted by star soprano Renée Fleming, this special presentation will showcase unforgettable moments from some of opera’s greatest stars.",
+      ],
+    ])("doesn't read hosting by %s as an intro", (_, description) => {
+      expect(
+        createOccasions("Film", {}, description, at("2026-09-14T19:00Z")),
+      ).not.toHaveProperty("intro");
+    });
+
     describe("someone joined by a guest to talk", () => {
       test("names who joins the host, not the host (Everyman, Soundtracking Film Club)", () => {
         const description =
@@ -626,6 +660,23 @@ describe("createPerformance occasions", () => {
       occasions: { intro: true },
     });
     expect(performance.occasions).toEqual({ intro: true, qAndA: true });
+  });
+
+  // How a ticketing platform names an event's organiser, as it reaches the
+  // notes at QMUL Bloc, Imperial, Artotel Hoxton and the RCA - not someone
+  // introducing the film
+  test.each([
+    "Hosted by Doc Jam",
+    "Hosted by 1soul.ai",
+    "Hosted by REDEYE",
+    "Hosted by John V Willshire",
+  ])("doesn't read the organiser line %p as an intro", (note) => {
+    const performance = createPerformance({
+      ...base,
+      notesList: [note],
+      occasions: {},
+    });
+    expect(performance.occasions).toEqual({});
   });
 
   test("reads each note on its own", () => {

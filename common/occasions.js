@@ -78,6 +78,24 @@ const namePreposition = /^(?:of|for|at|from|with|in|on|to)$/;
 const roleWord =
   /^(?:co-)?(?:directors?|writers?|producers?|filmmakers?|film-makers?|curators?|composers?|actors?|actress(?:es)?|authors?|artists?|editors?|cinematographers?|programmers?|hosts?|stars?|presenters?|critics?|lecturers?|managers?|chair(?:man|woman|person)?|founders?|presidents?|journalists?|historians?|academics?|researchers?|scholars?|organi[sz]ers?|creators?|ceo|dop|dops)$/i;
 
+// A screening "hosted by" someone has them in the room to front it - "the
+// evening will be hosted by the amazing drag star, Loren" (Woolwich Works).
+// Most "hosted by" is something else, so it counts only when:
+//
+// - the screening itself is what's hosted. A Q&A or a conversation hosted by
+//   someone is chaired by them - "a post screening Q&A hosted by filmmaker
+//   Martyn Hone" (ArtHouse Crouch End), "It [the Q&A] will be hosted by ...
+//   Yasmine Ahmed" (the Garden) - and event cinema's "Hosted by star soprano
+//   Renée Fleming, this special presentation ..." is a presenter on screen.
+// - what follows describes a person, by one of the roles above. "Hosted by" is
+//   also how a ticketing platform names the organiser - "Hosted by REDEYE",
+//   "Hosted by John V Willshire" - and an organisation hosting a screening
+//   isn't anyone introducing it.
+const hostedByAPerson = new RegExp(
+  String.raw`\b(?:screening|evening|night|event)\s+(?:will be|is)\s+hosted by\s+(?:[\p{L}'’-]+\s+){0,3}?${roleWord.source.slice(1, -1)}(?![\p{L}])[,\s]*`,
+  "iu",
+);
+
 const isRole = (word) =>
   word.split("/").some((part) => roleWord.test(part.replace(/[,'’]+$/, "")));
 
@@ -402,6 +420,17 @@ const rules = [
   },
   {
     key: "intro",
+    pattern: hostedByAPerson,
+    names: "guests",
+    unless: notInTheRoom,
+  },
+  {
+    key: "intro",
+    pattern: hostedByAPerson,
+    unless: notInTheRoom,
+  },
+  {
+    key: "intro",
     // "introduce" only with the film or the screening as its object -
     // "Charmaine Simpson ... will introduce the films" (the Lexi) - since
     // programme copy introduces audiences to things ("This season introduces
@@ -456,7 +485,7 @@ const rules = [
 // One cheap test every rule implies, so text that says nothing but a film's
 // name costs one pass rather than a dozen.
 const anySignal =
-  /q\s*&\s*a|q\s*\+\s*a|q\s*and\s*a|screen\s?talk|intro|live|premi[eè]re|preview|conversation|discussion|in person|attendance|panel|masterclass|special guest|joined/i;
+  /q\s*&\s*a|q\s*\+\s*a|q\s*and\s*a|screen\s?talk|intro|live|premi[eè]re|preview|conversation|discussion|in person|attendance|panel|masterclass|special guest|joined|hosted by/i;
 
 // The occasions one piece of text describes, as an occasions object. A
 // sentence of a description is read with `fromDescription`, which leaves out
