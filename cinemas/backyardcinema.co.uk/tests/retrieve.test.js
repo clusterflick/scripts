@@ -1,4 +1,9 @@
 const { silenceConsoleLog } = require("../../../common/test-utils");
+
+// Once for the file: a second call hands back the same spy, and the first
+// describe's afterAll would restore console.log before the second runs.
+const consoleLog = silenceConsoleLog();
+
 const { expectedClosures } = require("../../../common/expected-closures");
 const attributes = require("../attributes");
 
@@ -23,8 +28,6 @@ const refusal = Object.assign(
 const retrieved = { movieListPage: "<html></html>", moviePages: {} };
 
 describe("backyard cinema retrieve when Ticketek refuses the show", () => {
-  const consoleLog = silenceConsoleLog();
-
   beforeEach(() => {
     ticketekRetrieve.mockReset();
   });
@@ -72,8 +75,6 @@ describe("backyard cinema retrieve when Ticketek refuses the show", () => {
 });
 
 describe("backyard cinema retrieve escalating to Camoufox", () => {
-  silenceConsoleLog();
-
   beforeEach(() => {
     ticketekRetrieve.mockReset();
   });

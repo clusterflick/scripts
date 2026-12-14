@@ -1,3 +1,7 @@
+const { silenceConsoleLog } = require("../../../common/test-utils");
+
+silenceConsoleLog();
+
 const transform = require("../transform");
 
 const BOOK_LINK =

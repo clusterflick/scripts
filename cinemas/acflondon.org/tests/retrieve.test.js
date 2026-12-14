@@ -1,3 +1,7 @@
+const { silenceConsoleLog } = require("../../../common/test-utils");
+
+silenceConsoleLog();
+
 jest.mock("../../../common/utils", () => ({
   ...jest.requireActual("../../../common/utils"),
   fetchText: jest.fn(),
