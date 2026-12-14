@@ -597,6 +597,7 @@ const knownRemovablePhrases = [
   "Halloween Outdoor Cinema at Osterley Park and House, London",
   "at Canada Water Library",
   "at Una Marson Library",
+  "at Kensington Central Library",
   "An evening of film & conversation",
   "...The movie",
   // The screening series' name, billed after the venue's own "~" separator.
