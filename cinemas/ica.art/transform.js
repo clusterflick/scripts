@@ -63,10 +63,27 @@ async function transform({ moviePages }, sourcedEvents) {
       .trim()
       .replace(/\s+/g, " ");
     const details = getText($("#colophon"));
-    const id = moviePageUrl.replace(`${attributes.domain}/films/`, "");
+    const isExhibitionPage = moviePageUrl.startsWith(
+      `${attributes.domain}/exhibitions/`,
+    );
+    // Film ids stay as they were; an exhibition's keeps its section so a slug
+    // shared with a film can't collide with it
+    const id = isExhibitionPage
+      ? moviePageUrl.replace(`${attributes.domain}/`, "")
+      : moviePageUrl.replace(`${attributes.domain}/films/`, "");
     const trailer = $("#films-trailer iframe").attr("src");
     const bookingRow = $("#detail-body .row.select").attr("onclick");
-    const hasPerformances = $(".performance-list .performance").length > 0;
+    // An exhibition page lists the exhibition's own events too - a
+    // performance in the gallery is not a screening - so only its cinema
+    // dates count, and an exhibition with none is not a film listing
+    const $performances = $(".performance-list .performance").filter(
+      function () {
+        if (!isExhibitionPage) return true;
+        return /^cinema\b/i.test(getText($(this).find(".venue")));
+      },
+    );
+    if (isExhibitionPage && $performances.length === 0) continue;
+    const hasPerformances = $performances.length > 0;
     // Season landing pages (e.g. a festival's introduction) are listed under
     // /films/ too, but carry neither performances nor a booking row
     if (!bookingRow && !hasPerformances) continue;
@@ -106,7 +123,7 @@ async function transform({ moviePages }, sourcedEvents) {
       title,
       url: moviePageUrl,
       overview: getOverview(details, overview, trailer),
-      performances: Array.from($(".performance-list .performance"))
+      performances: Array.from($performances)
         .map((el) => {
           const screen = getText($(el).find(".venue"));
           const date = getText($(el).find(".date"));

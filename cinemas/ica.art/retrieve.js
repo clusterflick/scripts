@@ -26,11 +26,16 @@ async function retrieve() {
   const filmsListPage = await fetchText(`${domain}/films`);
   assertSelector(filmsListPage, ".item.films");
 
+  // A screening programmed alongside an exhibition is filed under it:
+  // "Artist's Film Picks: Persepolis" (Cinema 2, 11 November 2026) was an
+  // /exhibitions/ item on /upcoming and never a film one. The exhibition pages
+  // are read too, and the transform keeps only what they screen in a cinema.
   const moviePageUrls = new Set();
   for (const listPage of [movieListPage, filmsListPage]) {
     const $ = cheerio.load(listPage);
-    $(".item.films").each(function () {
+    $(".item.films, .item.exhibitions").each(function () {
       const url = $(this).children("a").attr("href");
+      if (!url) return;
       moviePageUrls.add(`${domain}${url}`);
     });
   }
