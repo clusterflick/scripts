@@ -4,14 +4,15 @@ const {
   getExpectedClosure,
 } = require("../expected-closures");
 const { getAllCinemaNames } = require("../../cinemas");
+const { getAllSourceNames } = require("../../sources");
 
 // Written as filters over the declared closures rather than as cases per
 // closure, so the file still runs once every entry has lapsed and been deleted
 // - which is the state this list should spend most of its life in.
 describe("expected closures", () => {
   describe("the declared closures", () => {
-    it("only name venues we track", () => {
-      const names = getAllCinemaNames();
+    it("only name venues and sources we track", () => {
+      const names = [...getAllCinemaNames(), ...getAllSourceNames()];
       expect(
         expectedClosures.filter(({ venue }) => !names.includes(venue)),
       ).toEqual([]);

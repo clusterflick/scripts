@@ -178,6 +178,26 @@ const expectedClosures = [
     // December: the site still announces no 2026 season.
     reason: "out of season, last season's Ticketek show refused",
   },
+  {
+    venue: "feministfightback.org.uk",
+    from: "2026-12-14",
+    until: "2026-12-14",
+    // Not a closure, and like Fulham Pier's entry the evidence is our own
+    // observation. This is a source, not a venue: its retrieve has no venue of
+    // its own to carry forward, so standing down saves no events. Since the
+    // afternoon of 14 December every request to www.feministfightback.org.uk
+    // hangs for about a minute and the connection is then closed with no
+    // response (UND_ERR_SOCKET) - on two GitHub-hosted runners, on a
+    // self-hosted runner, and in an ordinary browser on a home connection. It
+    // retrieved at 05:00 the same day.
+    //
+    // Nothing is lost by standing down: the film club had no upcoming
+    // screenings in any release since 12 December, the morning's included.
+    //
+    // One day, for the same reason as Fulham Pier's: nothing observed says when
+    // the site comes back, and this buys the run that is blocked now.
+    reason: "website not responding, listings unreachable",
+  },
 ];
 
 // The closure covering this venue today, or undefined if it has none - so a
