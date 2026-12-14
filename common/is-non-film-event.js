@@ -639,6 +639,11 @@ const nonFilmEvents = [
   // screenings
   /^THE KIDS' TABLE - CHRISTMAS EDITION$/i,
   /^Living It Up - New Year's Day\b/i,
+  // A Christmas Pride gathering, a backgammon night and a library's English
+  // conversation group, none of them screenings
+  /^Christmas Pride$/i,
+  /^The Hackney Tawlah \(backgammon\) Night\b/i,
+  /^English Conversation Group\b/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>
