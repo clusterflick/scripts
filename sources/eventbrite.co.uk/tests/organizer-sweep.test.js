@@ -182,6 +182,69 @@ describe("eventbrite organiser sweep", () => {
     expect(value.organizerEvents).toHaveLength(TOTAL);
   }, 15000);
 
+  // Perivale Library runs two series. The date-anchored endpoint lists every
+  // session and reports more; the offset endpoint lists each series once, a
+  // total of 2, and by 2026-12-15 answered a page past that with a 503 rather
+  // than an empty list - which failed every attempt of that night's retrieve.
+  const seriesOrganizerFetch = (offsetTotal, requests) =>
+    jest.fn(async (url) => {
+      if (SEARCH_URL_PATTERN.test(url))
+        return response(200, searchPage([searchEvent("1")]));
+
+      if (/events-from-date/.test(url))
+        return response(
+          200,
+          JSON.stringify({
+            events: Array.from({ length: 12 }, (_, i) =>
+              organizerEvent(`${200 + i}`),
+            ),
+            has_more: true,
+          }),
+        );
+
+      if (ORGANIZER_URL_PATTERN.test(url)) {
+        const page = Number(url.match(/[?&]page=(\d+)/)[1]);
+        requests.push(page);
+        if (page > 1) return response(503, "<title>Whoops!</title>");
+        return response(
+          200,
+          JSON.stringify({
+            events: [organizerEvent("300"), organizerEvent("301")],
+            hasMore: offsetTotal > 2,
+            total: offsetTotal,
+          }),
+        );
+      }
+
+      return response(200, eventPage(url.split("event-")[1]));
+    });
+
+  it("ends an organiser's calendar on a 503 past their reported total", async () => {
+    const offsetPagesFetched = [];
+    global.fetch = seriesOrganizerFetch(2, offsetPagesFetched);
+
+    const { value, error } = await runRetrieve();
+
+    expect(error).toBeUndefined();
+    // Page 2 failed once, unretried, then page 1 was asked for the total that
+    // excuses it.
+    expect(offsetPagesFetched).toEqual([2, 1]);
+    // The sessions from the date-anchored page, as before the 503 began.
+    expect(value.organizerEvents).toHaveLength(12);
+  }, 15000);
+
+  it("still fails on a 503 when the total says events are missing", async () => {
+    const offsetPagesFetched = [];
+    global.fetch = seriesOrganizerFetch(30, offsetPagesFetched);
+
+    const { error } = await runRetrieve();
+
+    expect(error?.message).toMatch(/503/);
+    // Once to find it failing, once for the total, then the page again with
+    // the usual retries.
+    expect(offsetPagesFetched).toEqual([2, 1, 2, 2, 2, 2]);
+  }, 15000);
+
   // An organiser's calendar is everything they run, not just their films, so
   // the whole programme arrives here - concerts at Union Chapel, life drawing
   // at a meeting house. 429 of 507 recovered events were not films.
