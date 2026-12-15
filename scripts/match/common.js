@@ -21,42 +21,61 @@ const getDirectors = (credits) =>
     .filter(({ job }) => basicNormalize(job) === "director")
     .flatMap(({ name }) => getNameOptions(name));
 
+// A source can list a film under a title TheMovieDB only has as an
+// alternative: Rotten Tomatoes calls Star Wars "Star Wars: Episode IV - A New
+// Hope" and Mad Max 2 "Mad Max 2: The Road Warrior". So a result is a candidate
+// if it matches any of the film's titles. That is loose, and it's the year and
+// director checks that keep it safe, so every candidate is checked in turn
+// rather than only the first: with dozens of alternative titles, a film of the
+// same name from the same years is more likely to come first.
+const getMovieTitles = (movie) =>
+  new Set(
+    [
+      movie.title,
+      movie.originalTitle,
+      movie.americanTitle,
+      ...(movie.alternativeTitles ?? []),
+    ]
+      .filter(Boolean)
+      .map(normalizeTitle)
+      .filter(Boolean),
+  );
+
 const getMatchFromSearchResults = async (
   movie,
   searchResults,
   matcher,
   getDirectorsForMatch,
 ) => {
-  const match = searchResults.find(
+  const movieTitles = getMovieTitles(movie);
+  const candidates = searchResults.filter(
     ({ title, year }) =>
-      (normalizeTitle(title) === normalizeTitle(movie.title) ||
-        normalizeTitle(title) === normalizeTitle(movie.originalTitle) ||
-        normalizeTitle(title) === normalizeTitle(movie.americanTitle)) &&
-      matcher({ title, year }, movie),
+      movieTitles.has(normalizeTitle(title)) && matcher({ title, year }, movie),
   );
-  if (!match) return;
+  if (candidates.length === 0) return;
 
   // Don't try to check director for theatre recordings
   if (
     normalizeTitle(movie.title).startsWith("metropolitan opera ") ||
     normalizeTitle(movie.title).startsWith("national theatre ")
   ) {
-    return match;
+    return candidates[0];
   }
 
-  const directorsForMatch = await getDirectorsForMatch(match);
-  if (directorsForMatch.length === 0) return;
-
-  const directorsForMatchOptions = directorsForMatch.flatMap(getNameOptions);
-  const matchingDirector = getDirectors(movie.credits).find((movieDirector) =>
-    directorsForMatchOptions.some((directorForMatchOption) =>
-      compareAsSimilar(
-        normalizeName(movieDirector),
-        normalizeName(directorForMatchOption),
+  const movieDirectors = getDirectors(movie.credits);
+  for (const candidate of candidates) {
+    const directorsForMatch = await getDirectorsForMatch(candidate);
+    const directorsForMatchOptions = directorsForMatch.flatMap(getNameOptions);
+    const matchingDirector = movieDirectors.find((movieDirector) =>
+      directorsForMatchOptions.some((directorForMatchOption) =>
+        compareAsSimilar(
+          normalizeName(movieDirector),
+          normalizeName(directorForMatchOption),
+        ),
       ),
-    ),
-  );
-  if (matchingDirector) return match;
+    );
+    if (matchingDirector) return candidate;
+  }
 };
 
 const narrowYearRangeMatcher = (searchResult, movie) => {
@@ -154,6 +173,9 @@ async function findSourceMatch(
       title,
       originalTitle,
       americanTitle,
+      alternativeTitles: alternativeTitles?.titles?.map(
+        ({ title: alternativeTitle }) => alternativeTitle,
+      ),
       year,
       credits,
     },
