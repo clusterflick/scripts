@@ -377,6 +377,13 @@ describe("isNonFilmEvent", () => {
     [
       "The Songs That Bring Us Home ~Christmas at The Bedford's Iconic Club Room",
     ],
+    ["Beyond Games: Transmedia Summit London 2027"],
+    ["Reggae Bingo - London - Fri 18th Dec"],
+    [
+      "SOLD OUT: FULHAM Big Fish Little Fish NYE Family Rave FULHAM 31st Dec 1-3pm",
+    ],
+    ["Christmas Pub Choir with Crazy Little Sing Called Pub- Balham"],
+    ["New Years Eve: Icons Party"],
   ])("flags '%s' as a non-film event", (title) => {
     expect(isNonFilmEvent({ title })).toBe(true);
   });

@@ -104,6 +104,7 @@ function normalizeTitle(title, options) {
     // Same again: the film is billed as "Dance Craze screening: Q&A with ...",
     // so the "screening:" prefix rule would keep the Q&A as the title.
     ["Dance Craze screening: ", "Dance Craze "],
+    ["Take It Or Leave It screening: ", "Take It Or Leave It "],
     // One venue bills the tour without the dash before the subtitle, so the
     // suffix-stripping that leaves every other listing as "neo city seoul"
     // never fires and the same show arrives under a second name.
@@ -2359,6 +2360,9 @@ function normalizeTitle(title, options) {
     // The date the Gunnersbury Museum billing ends on ("... Festive Films at
     // Gunnersbury Museum 20 Dec")
     [/(?<=at Gunnersbury Museum)\s+\d{1,2}\s+[a-z]{3}$/i, ""],
+    ["Garde-à-vous + ", "Garde-à-vous & "],
+    ["L'Abondance + ", "L'Abondance & "],
+    ["Nearly a Century + ", "Nearly a Century & "],
   ];
 
   corrections.forEach(([phrase, replacement]) => {

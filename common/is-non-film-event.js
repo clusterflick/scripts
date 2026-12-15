@@ -652,6 +652,13 @@ const nonFilmEvents = [
   /Tribalheart .*Ecstatic dance/i,
   /^SoundSkool Christmas Live\b/i,
   /^The Songs That Bring Us Home ~Christmas\b/i,
+  // A games summit, a bingo night, a family rave, a pub choir and a New
+  // Year's Eve party, none of them screenings
+  /^Beyond Games: Transmedia Summit\b/i,
+  /^Reggae Bingo\b/i,
+  /Big Fish Little Fish .*Family Rave/i,
+  /^Christmas Pub Choir\b/i,
+  /^New Years Eve: Icons Party$/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>

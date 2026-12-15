@@ -636,6 +636,8 @@ const knownRemovablePhrases = [
   "地道星期日影院｜",
   "1956:",
   "1940s Noir Heroines: Talk, Film",
+  // Before "A24:", which would otherwise leave "Feeld x" behind
+  "Feeld x A24:",
   "A24:",
   "a bruce lee special",
   "A Celebration of Jason Molina",
@@ -2095,6 +2097,9 @@ const knownRemovablePhrases = [
   "with Rhoda Dakar",
   "with John Wilson Live Extended Intro",
   "Sagome:",
+  "Crowdfunder Launch",
+  "SOLD OUT: ",
+  "Q&A with Lee Thompson (Madness) & Dave Robinson",
 ];
 
 module.exports = knownRemovablePhrases;
