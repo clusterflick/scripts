@@ -6,10 +6,24 @@ const attributes = require("./attributes");
 // container. Past shows used to follow it on the same page under a "Past
 // Shows" heading, but now live on their own page (/past-shows/), so everything
 // in this container is current.
+//
+// When the club has nothing on, the site leaves the "Now Showing" container
+// out altogether and marks the "All Films" back catalogue that follows it
+// with "nothing_showing" (first seen 15 December 2026, when none of its 17
+// film pages listed a screening). That marker is the site saying so, and is
+// read as no films. Without it, a missing container is still a page we no
+// longer recognise, and throws. The back catalogue is never read: its films
+// are not on.
 function getNowShowingMoviePageUrls(movieListPage) {
   const $ = cheerio.load(movieListPage);
 
   const nowShowing = $(".event_list.now_showing");
+  if (
+    nowShowing.length === 0 &&
+    $(".recent_feed.all_films.nothing_showing").length === 1
+  ) {
+    return [];
+  }
   if (nowShowing.length !== 1) {
     throw new Error(
       `Unable to locate the "Now Showing" section on ${attributes.url} — the page structure may have changed`,
