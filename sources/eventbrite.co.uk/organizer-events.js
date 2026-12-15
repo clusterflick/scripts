@@ -38,10 +38,51 @@ const MAX_PAGES = 500;
 const ORGANIZER_RETRY_CONFIG = { retries: 3, delayMs: 5_000, backoffFactor: 2 };
 const ORGANIZER_REQUEST_DELAY_MS = 2_000;
 
+const getOffsetUrl = (organizerId, page) =>
+  `${API_BASE}/${organizerId}/events/?page=${page}&pageSize=${PAGE_SIZE}`;
+
 const getPageUrl = (organizerId, page, fromDate) =>
   page === 1
     ? `${API_BASE}/${organizerId}/events-from-date/?from_date=${fromDate}&page=1&page_size=${PAGE_SIZE}&order_by=start_asc`
-    : `${API_BASE}/${organizerId}/events/?page=${page}&pageSize=${PAGE_SIZE}`;
+    : getOffsetUrl(organizerId, page);
+
+const fetchOrganizerPage = (
+  cacheKey,
+  url,
+  retryConfig = ORGANIZER_RETRY_CONFIG,
+) =>
+  dailyCache(cacheKey, async () => {
+    await sleep(withJitter(ORGANIZER_REQUEST_DELAY_MS));
+    return fetchJson(url, undefined, retryConfig);
+  });
+
+// The offset endpoint used to answer a page past its total with an empty list;
+// by the 2026-12-15 retrieve it answered with a 503 "Whoops!" page instead. Page
+// two is asked for before any total is known, because only the offset endpoint
+// reports one, and an organiser running a series reaches it with nothing left
+// to collect: the date-anchored first page lists each session and says there
+// is more, while the offset endpoint lists each series once. Perivale Library's
+// two series came back as twelve sessions with has_more against an offset total
+// of 2, and its page 2 failed every attempt of that night's retrieve.
+//
+// So page two is asked for once, without retries, and a 503 is checked against
+// the total from the offset endpoint's own first page. It is only let go when
+// that total shows every event is already collected; otherwise page two is
+// asked for again with the usual retries, and fails the retrieve if it still
+// can't be read. Retrying first would spend most of a minute on every such
+// organiser before learning the page could never exist.
+async function isPastOffsetTotal(organizerId, collected) {
+  const data = await fetchOrganizerPage(
+    `eventbrite-organizer-${organizerId}-offset-1`,
+    getOffsetUrl(organizerId, 1),
+  );
+  if (typeof data.total !== "number") {
+    throw new Error(
+      `Organiser ${organizerId} reported no total on its first offset page`,
+    );
+  }
+  return collected >= data.total;
+}
 
 /**
  * Every event an organiser has on from `fromDate`, in their own listing shape.
@@ -52,17 +93,21 @@ async function fetchOrganizerEvents(organizerId, fromDate) {
   let reportedTotal = null;
 
   while (page <= MAX_PAGES) {
-    const data = await dailyCache(
-      `eventbrite-organizer-${organizerId}-${page}`,
-      async () => {
-        await sleep(withJitter(ORGANIZER_REQUEST_DELAY_MS));
-        return fetchJson(
-          getPageUrl(organizerId, page, fromDate),
-          undefined,
-          ORGANIZER_RETRY_CONFIG,
-        );
-      },
-    );
+    const cacheKey = `eventbrite-organizer-${organizerId}-${page}`;
+    const url = getPageUrl(organizerId, page, fromDate);
+    const totalUnknown = page > 1 && reportedTotal === null;
+    let data;
+    try {
+      data = await fetchOrganizerPage(
+        cacheKey,
+        url,
+        totalUnknown ? { ...ORGANIZER_RETRY_CONFIG, retries: 0 } : undefined,
+      );
+    } catch (error) {
+      if (!totalUnknown || error.status !== 503) throw error;
+      if (await isPastOffsetTotal(organizerId, events.length)) return events;
+      data = await fetchOrganizerPage(cacheKey, url);
+    }
 
     events.push(...(data.events || []));
 
