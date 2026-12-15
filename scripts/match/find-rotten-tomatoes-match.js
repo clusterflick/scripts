@@ -44,6 +44,32 @@ const getMoviePage = async (match) => {
   return await dailyCache(cacheKey, async () => fetchText(match.url));
 };
 
+// The director is read from the Movie Info section, which lists every director
+// under one "Director" label. In December 2026 RT redesigned its film pages
+// and the Cast & Crew strip stopped naming the director on most of them, so
+// reading only the strip turned ~85% of matches into "No match found". The
+// strip is still read too: it credits a documentary's narrator, which Movie
+// Info doesn't.
+const parseDirectors = (moviePage) => {
+  const $ = cheerio.load(moviePage);
+  const fromMovieInfo = $("[data-qa='section:media-info'] [data-qa='item']")
+    .filter(
+      (i, el) => getText($(el).find("[data-qa='item-label']")) === "Director",
+    )
+    .find("[data-qa='item-value']")
+    .map((i, el) => getText($(el)))
+    .get();
+  const fromCastAndCrew = $(
+    [
+      ".cast-and-crew p[class='role']:contains('Director')",
+      ".cast-and-crew p[class='role']:contains('Narrator')",
+    ].join(","),
+  )
+    .map((i, el) => getText($(el).prev()))
+    .get();
+  return [...new Set([...fromMovieInfo, ...fromCastAndCrew])];
+};
+
 const getDirectorsForMatch = async (match) => {
   let matchPage;
   try {
@@ -51,14 +77,7 @@ const getDirectorsForMatch = async (match) => {
   } catch {
     return [];
   }
-  const $matchPage = cheerio.load(matchPage);
-  const $directorRoles = $matchPage(
-    [
-      ".cast-and-crew p[class='role']:contains('Director')",
-      ".cast-and-crew p[class='role']:contains('Narrator')",
-    ].join(","),
-  );
-  return $directorRoles.map((i, el) => getText($matchPage(el).prev())).get();
+  return parseDirectors(matchPage);
 };
 
 const getRottenTomatoesMatch = async (movie) => {
@@ -143,3 +162,4 @@ async function findRottenTomatoesMatch(movie) {
 
 module.exports = findRottenTomatoesMatch;
 module.exports.parseMoviePage = parseMoviePage;
+module.exports.parseDirectors = parseDirectors;
