@@ -2089,6 +2089,12 @@ const knownRemovablePhrases = [
   "Chelsea College of Arts",
   "Margery Street Hall",
   "Oxford House",
+  "Plus Live Interview & Performance",
+  "PJ Party",
+  "The London Int'l Ska Festival Film Club:",
+  "with Rhoda Dakar",
+  "with John Wilson Live Extended Intro",
+  "Sagome:",
 ];
 
 module.exports = knownRemovablePhrases;
