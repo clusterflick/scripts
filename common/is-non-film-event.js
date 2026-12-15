@@ -644,6 +644,14 @@ const nonFilmEvents = [
   /^Christmas Pride$/i,
   /^The Hackney Tawlah \(backgammon\) Night\b/i,
   /^English Conversation Group\b/i,
+  // A Christmas party band, a construction industry event, an ecstatic dance
+  // night, a children's Christmas concert and an evening of songs, none of
+  // them screenings
+  /^THE FUNCTION BAND PRESENTS: BIG XMAS PARTY$/i,
+  /^Constructech Presents: Automating Construction$/i,
+  /Tribalheart .*Ecstatic dance/i,
+  /^SoundSkool Christmas Live\b/i,
+  /^The Songs That Bring Us Home ~Christmas\b/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>

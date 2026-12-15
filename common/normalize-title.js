@@ -101,6 +101,9 @@ function normalizeTitle(title, options) {
     // the "screening:" prefix rule reads as a label and keeps the cause as the
     // title. It runs before the phrase list, so the billing comes off here.
     [" screening: Lambeth Larder fundraiser", ""],
+    // Same again: the film is billed as "Dance Craze screening: Q&A with ...",
+    // so the "screening:" prefix rule would keep the Q&A as the title.
+    ["Dance Craze screening: ", "Dance Craze "],
     // One venue bills the tour without the dash before the subtitle, so the
     // suffix-stripping that leaves every other listing as "neo city seoul"
     // never fires and the same show arrives under a second name.

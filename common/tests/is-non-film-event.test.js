@@ -370,6 +370,13 @@ describe("isNonFilmEvent", () => {
     ["Members only: Christmas Origami workshop"],
     ["Grads: Industry Networking Event -  Design, Media and Technology"],
     ["Book Presentation – “Trauma Bonds” by Joshua Nelken-Zitser."],
+    ["THE FUNCTION BAND PRESENTS: BIG XMAS PARTY"],
+    ["Constructech Presents: Automating Construction"],
+    ["❤️ Tribalheart ❤️  Ecstatic dance in London since 2007!"],
+    ["SoundSkool Christmas Live 2026"],
+    [
+      "The Songs That Bring Us Home ~Christmas at The Bedford's Iconic Club Room",
+    ],
   ])("flags '%s' as a non-film event", (title) => {
     expect(isNonFilmEvent({ title })).toBe(true);
   });
