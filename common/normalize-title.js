@@ -1185,6 +1185,16 @@ function normalizeTitle(title, options) {
     ["Movie Night with Hot Chocolate", "mystery movie"],
     ["National Tree Week - ", "National Tree Week: "],
     [/^.* \+ mystery movie/i, "mystery movie"],
+    // The strand is billed by the month it runs in ("Secret Film Screenings:
+    // Jan 2027"), which is when the unnamed film shows rather than part of its
+    // name. A dash already reads as a subtitle separator; a colon doesn't, so
+    // the month would otherwise split each month's screenings apart. Not
+    // anchored to the start, so a strand ahead of it ("Parent and Baby") is
+    // left for its own rule.
+    [
+      /\bmystery movie:?\s+(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?(?:\s+\d{4})?$/i,
+      "mystery movie",
+    ],
     ["vhs film", "movie"],
     [/The Bill Reunion \d+/i, "The Bill Reunion"],
     ["R.E.M. Buster", "R.E.M. X Buster"],
@@ -2233,6 +2243,7 @@ function normalizeTitle(title, options) {
     ["FREE Kids Movie Club: Anyone Can Be Anything", "zootopia"],
     ["FREE Kids Movie Club: Santa Week", "santa clause"],
     ["FREE Kids Movie Club: Winter Has Arrived", "frozen"],
+    ["Kids Movie Club + Fruit Shoot: New Year, New Feelings", "inside out 2"],
     [
       "London's Burning 40th Anniversary Celebration",
       "London's Burning Pilot 40th Anniversary",

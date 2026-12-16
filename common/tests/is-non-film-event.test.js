@@ -384,6 +384,11 @@ describe("isNonFilmEvent", () => {
     ],
     ["Christmas Pub Choir with Crazy Little Sing Called Pub- Balham"],
     ["New Years Eve: Icons Party"],
+    ["Herlands: Megha Mohan in conversation with Lyse Doucet"],
+    [
+      "'Listening Glossary' with Hannah Kemp-Welch, Anouchka Grose and Angie Voela",
+    ],
+    ["Bojangles New Years Eve Party"],
   ])("flags '%s' as a non-film event", (title) => {
     expect(isNonFilmEvent({ title })).toBe(true);
   });
