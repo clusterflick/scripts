@@ -659,6 +659,11 @@ const nonFilmEvents = [
   /Big Fish Little Fish .*Family Rave/i,
   /^Christmas Pub Choir\b/i,
   /^New Years Eve: Icons Party$/i,
+  // A book talk, a reading-group event and a New Year's Eve party, none of
+  // them screenings
+  /^Herlands: Megha Mohan in conversation with Lyse Doucet$/i,
+  /^'Listening Glossary' with Hannah Kemp-Welch\b/i,
+  /^Bojangles New Years Eve Party$/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>

@@ -2100,6 +2100,7 @@ const knownRemovablePhrases = [
   "Crowdfunder Launch",
   "SOLD OUT: ",
   "Q&A with Lee Thompson (Madness) & Dave Robinson",
+  "with Ian McKellen Live",
 ];
 
 module.exports = knownRemovablePhrases;
