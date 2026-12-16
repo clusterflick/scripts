@@ -17,6 +17,7 @@ const { extractPeopleNames } = require("../../common/extract-people");
 const getDirectors = require("./get-directors");
 const attributes = require("./attributes");
 const { venueMatchesCinema } = require("../../common/source-utils");
+const startFromDoorsTime = require("../../common/doors-time");
 
 // Some TicketSource promoters aren't the venue but film clubs or other organisers
 // who put screenings on at venues they don't run, such as Deptford Cinema's
@@ -38,13 +39,18 @@ function createPerformanceFromHit(
 ) {
   const note = PROMOTER_NOTES[promoterNameURL];
 
-  const date = parse(
+  const listedDate = parse(
     dateTimeString,
     "EEEE do MMMM yyyy hh:mm:ss aa",
     new Date(),
     {
       locale: enGB,
     },
+  );
+  // Some organisers list the doors time - see common/doors-time.js
+  const { date, notesList: doorsNotes } = startFromDoorsTime(
+    listedDate,
+    overview,
   );
   return createPerformance({
     // `timestamp` is also available on the hit, but TicketSource encodes local
@@ -62,7 +68,7 @@ function createPerformanceFromHit(
     ),
     format: createFormat(title, {}, overview),
     occasions: createOccasions(title, {}, overview, { date }),
-    notesList: note ? [note] : [],
+    notesList: [...(note ? [note] : []), ...doorsNotes],
   });
 }
 

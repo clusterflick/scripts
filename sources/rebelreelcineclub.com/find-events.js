@@ -15,6 +15,7 @@ const {
   extractPostcode,
 } = require("../../common/source-utils");
 const attributes = require("./attributes");
+const startFromDoorsTime = require("../../common/doors-time");
 
 // Every screening is a shop product whose title is free text, and the date,
 // time and venue are only ever written into it, in whatever order and spelling
@@ -298,9 +299,16 @@ function parseProduct(product) {
   // shouldn't fail every venue's run. One that does match is thrown on there.
   const startTime = findStartTime(titleAfter, lines);
   let date = null;
+  let doorsNotes = [];
   if (startTime) {
-    date = new Date(day);
-    date.setHours(startTime.hours, startTime.minutes);
+    const listedDate = new Date(day);
+    listedDate.setHours(startTime.hours, startTime.minutes);
+    // Where that was the doors time and the running order gives the film's,
+    // the film's is used - see common/doors-time.js
+    ({ date, notesList: doorsNotes } = startFromDoorsTime(
+      listedDate,
+      description,
+    ));
   }
 
   const [filmTitle, ...beforeSegments] = titleBefore
@@ -320,6 +328,7 @@ function parseProduct(product) {
     title: cleanTitle(filmTitle || title),
     url: `${attributes.domain}${product.fullUrl}`,
     date,
+    doorsNotes,
     description,
     soldOut: isSoldOut(product.variants),
     overview: parseOverview(lines),
@@ -373,7 +382,10 @@ async function findEvents(cinema) {
         createPerformance({
           date: screening.date,
           url: screening.url,
-          notesList: [`Presented by ${attributes.name}`],
+          notesList: [
+            `Presented by ${attributes.name}`,
+            ...screening.doorsNotes,
+          ],
           status: { soldOut: screening.soldOut },
           accessibility: createAccessibility(
             screening.title,

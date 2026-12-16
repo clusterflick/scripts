@@ -18,6 +18,7 @@ const {
 } = require("./utils");
 const attributes = require("./attributes");
 const { venueMatchesCinema } = require("../../common/source-utils");
+const startFromDoorsTime = require("../../common/doors-time");
 const normalizeVenueName = require("../../common/normalize-venue-name");
 
 // An organiser writes the credit wherever it suits them - the Witch Of Popcorn
@@ -108,18 +109,23 @@ function convertOutsavvyEvent(event, cinema) {
     title: event.title,
     url: event.url,
     overview: createOverview({}),
-    performances: event.dates.map((date) =>
-      createPerformance({
+    performances: event.dates.map((listedDate) => {
+      // Some organisers list the doors time - see common/doors-time.js
+      const { date, notesList: doorsNotes } = startFromDoorsTime(
+        listedDate,
+        event.description,
+      );
+      return createPerformance({
         date,
-        notesList: [getPresentedByNote(event, cinema)],
+        notesList: [getPresentedByNote(event, cinema), ...doorsNotes],
         url: event.url,
         accessibility: createAccessibility(event.title, {}, event.description),
         format: createFormat(event.title, {}, event.description),
         occasions: createOccasions(event.title, {}, event.description, {
           date,
         }),
-      }),
-    ),
+      });
+    }),
     matchingHints: { overview: event.description },
   };
 }

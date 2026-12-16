@@ -11,6 +11,7 @@ const {
   getText,
 } = require("../../common/utils");
 const attributes = require("./attributes");
+const startFromDoorsTime = require("../../common/doors-time");
 
 const parseDateTime = (dateString, timeString) => {
   const startTime = timeString.split("–")[0].trim();
@@ -70,9 +71,14 @@ async function transform({ movieListPage, moviePages }, sourcedEvents) {
         .filter((t) => t.length > 0);
 
       for (const timeslot of timeslots) {
-        const date = parseDateTime(dateString, timeslot);
+        // A timeslot can be the doors time - see common/doors-time.js
+        const { date, notesList: doorsNotes } = startFromDoorsTime(
+          parseDateTime(dateString, timeslot),
+          description,
+        );
         const notesList = [];
         if (facilitatedBy) notesList.push(facilitatedBy);
+        notesList.push(...doorsNotes);
 
         performances.push(
           createPerformance({

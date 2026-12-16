@@ -12,6 +12,7 @@ const {
 } = require("../../common/utils");
 const attributes = require("./attributes");
 const { venueMatchesCinema } = require("../../common/source-utils");
+const startFromDoorsTime = require("../../common/doors-time");
 const normalizeVenueName = require("../../common/normalize-venue-name");
 
 const eventUrl = (slug) => `https://clyx.com/feed/${slug}`;
@@ -69,15 +70,21 @@ function convertClyxEvent(event, cinema) {
   // Only the padding goes - the title itself is displayed data.
   const name = event.name.trim();
 
-  const start = parseEventDate(startDate, { slug, timeZone });
+  const listedStart = parseEventDate(startDate, { slug, timeZone });
   const end = endDate ? parseEventDate(endDate, { slug, timeZone }) : null;
+  // Some organisers list the doors time - see common/doors-time.js. The
+  // duration stays measured from the listed start, as the organiser entered it.
+  const { date: start, notesList: doorsNotes } = startFromDoorsTime(
+    listedStart,
+    overview,
+  );
 
   return {
     showingId: generateShowingId(attributes, id),
     title: name,
     url,
     overview: createOverview({
-      duration: end ? differenceInMinutes(end, start) : undefined,
+      duration: end ? differenceInMinutes(end, listedStart) : undefined,
     }),
     performances: [
       createPerformance({
@@ -89,7 +96,7 @@ function convertClyxEvent(event, cinema) {
         occasions: createOccasions(name, {}, overview, {
           date: start,
         }),
-        notesList: [getPresentedByNote(event.company, cinema)],
+        notesList: [getPresentedByNote(event.company, cinema), ...doorsNotes],
       }),
     ],
     // Fall back to the title when an organiser left the description empty - an
