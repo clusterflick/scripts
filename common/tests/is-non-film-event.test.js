@@ -389,6 +389,8 @@ describe("isNonFilmEvent", () => {
       "'Listening Glossary' with Hannah Kemp-Welch, Anouchka Grose and Angie Voela",
     ],
     ["Bojangles New Years Eve Party"],
+    ["NYE: Final Fete London"],
+    ["New Year's Day Concert"],
   ])("flags '%s' as a non-film event", (title) => {
     expect(isNonFilmEvent({ title })).toBe(true);
   });

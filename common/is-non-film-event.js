@@ -664,6 +664,9 @@ const nonFilmEvents = [
   /^Herlands: Megha Mohan in conversation with Lyse Doucet$/i,
   /^'Listening Glossary' with Hannah Kemp-Welch\b/i,
   /^Bojangles New Years Eve Party$/i,
+  // A New Year's Eve party and a New Year's Day concert, neither a screening
+  /^NYE: Final Fete London$/i,
+  /^New Year.?s Day Concert$/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>
