@@ -13,6 +13,7 @@ const {
   basicNormalize,
 } = require("../../common/utils");
 const { venueMatchesCinema } = require("../../common/source-utils");
+const startFromDoorsTime = require("../../common/doors-time");
 const attributes = require("./attributes");
 
 // Event pages are rendered by The Events Calendar, which publishes each
@@ -143,7 +144,13 @@ function parseEvent(html, url, festival) {
   const meta = getMeta($);
   const description = getDescription($);
 
-  const date = new Date(eventData.startDate);
+  // The event's start is what the organiser entered, which is sometimes when
+  // the doors open; the description then says when the film starts ("Doors:
+  // 20:00pm Start: 20:30pm").
+  const { date, notesList: doorsNotes } = startFromDoorsTime(
+    new Date(eventData.startDate),
+    description,
+  );
   return {
     venueName,
     venueAddress,
@@ -165,7 +172,7 @@ function parseEvent(html, url, festival) {
         createPerformance({
           date,
           url,
-          notesList: [getFestivalNote(festival)],
+          notesList: [getFestivalNote(festival), ...doorsNotes],
           accessibility: createAccessibility(title, {}, description),
           format: createFormat(title, {}, description),
           occasions: createOccasions(title, {}, description, { date }),
