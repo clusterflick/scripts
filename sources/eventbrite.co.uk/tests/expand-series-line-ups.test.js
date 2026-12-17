@@ -9,6 +9,7 @@ const {
 } = require("../expand-series-line-ups");
 const griffin = require("./fixtures/griffin-halloween.json");
 const diasporic = require("./fixtures/ual-diasporic-films.json");
+const westbourne = require("./fixtures/westbourne-grove-film-club.json");
 
 // As with expand-line-up-events.test.js, the parser is exercised directly
 // against a captured event page and the series' sessions rather than through
@@ -46,6 +47,10 @@ describe("expand-series-line-ups", () => {
 
     it("recognises a session of UAL's Diasporic Films series", () => {
       expect(getLineUpSeriesId(diasporic.details)).toBe("2002518087506");
+    });
+
+    it("recognises a session of Westbourne Grove Film Club", () => {
+      expect(getLineUpSeriesId(westbourne.details)).toBe("2003352795139");
     });
 
     it("copes with an event whose page could not be read", () => {
@@ -314,6 +319,103 @@ describe("expand-series-line-ups", () => {
       expect(() => expand(details)).toThrow(
         /Expected one line-up entry for the Wed Nov 18 2026 session/,
       );
+    });
+  });
+
+  describe("expandSeriesLineUp with the dates written out", () => {
+    const expand = (
+      details = westbourne.details,
+      sessions = westbourne.sessions,
+    ) => expandSeriesLineUp(westbourne.event, details, sessions);
+
+    // Fifteen sessions run from 19 December to 17 July, but the description
+    // names the films only as far as 19 December.
+    it("expands Westbourne Grove Film Club's announced night", () => {
+      expect(westbourne.sessions).toHaveLength(15);
+
+      const output = expand();
+
+      expect(output).toHaveLength(1);
+      expect(output.map(({ title }) => title)).toEqual(["The King of Kings"]);
+      expect(
+        output.map(({ showingId, performances: [performance] }) => ({
+          showingId,
+          time: new Date(performance.time).toISOString(),
+        })),
+      ).toEqual([
+        {
+          showingId: "eventbrite.co.uk-2003353189318",
+          time: "2026-12-19T18:30:00.000Z",
+        },
+      ]);
+
+      const data = clone(output).map(removeMatchingHints).map(addTestCategory);
+      expect(schemaValidate(data)).toBe(true);
+      expect(data).toMatchSnapshot();
+    });
+
+    it("keeps billing ahead of the date as the night's note", () => {
+      const [kingOfKings] = expand();
+
+      expect(kingOfKings.title).toBe("The King of Kings");
+      expect(kingOfKings.performances[0].notes).toBe(
+        "Film Club Christmas Special!",
+      );
+    });
+
+    it("picks up a night once the organiser names its film", () => {
+      const details = withDescription(
+        (text) =>
+          text.replace(
+            "</em></em></li></ul><p>",
+            "</em></em></li></ul><ul><li>Saturday, 16 January - <em><em>Paddington</em></em></li></ul><p>",
+          ),
+        westbourne,
+      );
+
+      expect(expand(details).map(({ title }) => title)).toEqual([
+        "The King of Kings",
+        "Paddington",
+      ]);
+    });
+
+    it("throws when a session among the announced nights has no entry", () => {
+      const details = withDescription(
+        (text) =>
+          text.replace(
+            "</em></em></li></ul><p>",
+            "</em></em></li></ul><ul><li>Saturday, 30 January - <em><em>Paddington</em></em></li></ul><p>",
+          ),
+        westbourne,
+      );
+
+      expect(() => expand(details)).toThrow(
+        /Expected one line-up entry for the Sat Jan 16 2027 session/,
+      );
+    });
+
+    it("throws when a written-out date names the wrong day of the week", () => {
+      const details = withDescription(
+        (text) => text.replace("Saturday, 19 December", "Friday, 19 December"),
+        westbourne,
+      );
+
+      expect(() => expand(details)).toThrow(/says friday but/);
+    });
+
+    it("still throws on an unannounced session for a line-up without months", () => {
+      const sessions = clone(griffin.sessions);
+      const extra = clone(sessions.at(-1));
+      extra.id = "1";
+      extra.start.local = "2026-11-06T19:00:00";
+      extra.end.local = "2026-11-06T21:00:00";
+
+      expect(() =>
+        expandSeriesLineUp(griffin.event, griffin.details, [
+          ...sessions,
+          extra,
+        ]),
+      ).toThrow(/Expected one line-up entry for the Fri Nov 06 2026 session/);
     });
   });
 });

@@ -42,6 +42,11 @@ const LINE_UP_SERIES_IDS = [
   // (Year) - synopsis".
   // https://www.eventbrite.co.uk/e/diasporic-films-tickets-2002518246983
   "2002518087506",
+  // Westbourne Grove Church - Westbourne Grove Film Club, every other Saturday,
+  // listed as "Saturday, 19 December - The King of Kings". Its sessions run
+  // months past the films it has announced.
+  // https://www.eventbrite.co.uk/e/westbourne-grove-film-club-tickets-2003353189318
+  "2003352795139",
 ];
 
 const DAY_NAMES = [
@@ -69,6 +74,28 @@ const TITLE_WITH_NOTE = /^(.+?)\s*\(([^()]+)\)\s*$/;
 // flattened to text, so they are read from the list markup itself.
 const LIST_ITEM = /<li>(.*?)<\/li>/gis;
 const LIST_LINE_UP_ITEM = /^(\d{1,2})\/(\d{1,2}),\s*(.+)$/s;
+
+// "Saturday, 19 December - The King of Kings", the same list with the date
+// written out. Anything before the day name is billing for that night - "Film
+// Club Christmas Special! Saturday, 19 December - ..." - and is kept as its
+// note rather than taken for part of the date.
+const LIST_DAY_MONTH_ITEM =
+  /^(?:(.*?)\s+)?(\p{L}+day),?\s+(\d{1,2})(?:st|nd|rd|th)?\s+(\p{L}+)\s+[-–—]\s+(.+)$/su;
+
+const MONTH_NAMES = [
+  "january",
+  "february",
+  "march",
+  "april",
+  "may",
+  "june",
+  "july",
+  "august",
+  "september",
+  "october",
+  "november",
+  "december",
+];
 
 // "MISSISSIPPI MASALA (1991) - The vibrant cultures..." - the year and the
 // synopsis are optional, as a night whose film is still to be announced reads
@@ -118,15 +145,46 @@ function getDescriptionMarkup(details) {
   );
 }
 
+/**
+ * The date and the rest of a list item, in either of the forms a list is
+ * written in, or null for an item that isn't a night of the line-up.
+ */
+function readListItem(line) {
+  const numeric = line.match(LIST_LINE_UP_ITEM);
+  if (numeric) {
+    const [, day, month, remainder] = numeric;
+    return {
+      day: parseInt(day, 10),
+      month: parseInt(month, 10) - 1,
+      remainder,
+    };
+  }
+
+  const written = line.match(LIST_DAY_MONTH_ITEM);
+  if (!written) return null;
+  const [, note, dayName, day, monthName, remainder] = written;
+  const month = MONTH_NAMES.indexOf(basicNormalize(monthName));
+  if (month === -1 || !DAY_NAMES.includes(basicNormalize(dayName))) {
+    return null;
+  }
+  return {
+    day: parseInt(day, 10),
+    month,
+    dayName: basicNormalize(dayName),
+    note: note?.trim() || undefined,
+    remainder,
+  };
+}
+
 function parseListLineUp(markup) {
   return [...markup.matchAll(LIST_ITEM)].reduce((lineUp, [, item]) => {
     const line = sanitizeRichText(item.replace(/<[^>]+>/g, ""))
       .replace(/\s+/g, " ")
       .trim();
-    const match = line.match(LIST_LINE_UP_ITEM);
-    if (!match) return lineUp;
+    const entry = readListItem(line);
+    if (!entry) return lineUp;
 
-    const [, day, month, remainder] = match;
+    const { day, month, dayName, note, remainder } = entry;
     const withYear = remainder.match(TITLE_WITH_YEAR);
     const withSynopsis = remainder.match(TITLE_WITH_SYNOPSIS);
     const [title, year, synopsis] = withYear
@@ -137,8 +195,10 @@ function parseListLineUp(markup) {
 
     return lineUp.concat({
       line,
-      day: parseInt(day, 10),
-      month: parseInt(month, 10) - 1,
+      day,
+      month,
+      dayName,
+      note,
       // Asterisks are the organiser's emphasis, not part of what the night is
       // called.
       title: title.replace(/^\*+|\*+$/g, "").trim(),
@@ -166,15 +226,30 @@ function parseLineUp(details) {
  * unclaimed only if it comes before every claimed one: the series lists its
  * current and future sessions, so a night that has been and gone drops out of
  * it while the description still names it.
+ *
+ * The one session that may go unclaimed is one later than every night the
+ * line-up dates: an organiser can put a run of dates on sale before choosing
+ * their films, and a night whose film isn't named yet has nothing to publish.
+ * That needs the line-up's months to place its nights, so it applies only to
+ * a dated list; a session among the dated nights with no entry still throws,
+ * since that is the line-up and the sessions disagreeing.
  */
 function pairSessions(seriesId, lineUp, sessions) {
-  const pairs = sessions.map((session) => {
-    const date = parseDate(session.start.local.slice(0, 16));
+  const sessionDates = sessions.map((session) =>
+    parseDate(session.start.local.slice(0, 16)),
+  );
+  const lastAnnounced = getLastAnnouncedNight(lineUp, sessionDates);
+
+  const pairs = sessions.map((session, index) => {
+    const date = sessionDates[index];
     const entries = lineUp.filter(
       ({ day, month }) =>
         day === date.getDate() &&
         (month === undefined || month === date.getMonth()),
     );
+    if (entries.length === 0 && lastAnnounced && date > lastAnnounced) {
+      return null;
+    }
     if (entries.length !== 1) {
       throw new Error(
         `Expected one line-up entry for the ${date.toDateString()} session ` +
@@ -194,7 +269,8 @@ function pairSessions(seriesId, lineUp, sessions) {
     return { session, date, entry };
   });
 
-  const claimed = pairs.map(({ entry }) => lineUp.indexOf(entry));
+  const announced = pairs.filter(Boolean);
+  const claimed = announced.map(({ entry }) => lineUp.indexOf(entry));
   if (new Set(claimed).size !== claimed.length) {
     throw new Error(
       `More than one session of series ${seriesId} claims the same line-up entry`,
@@ -210,7 +286,37 @@ function pairSessions(seriesId, lineUp, sessions) {
     );
   }
 
-  return pairs;
+  return announced;
+}
+
+/**
+ * The latest night the line-up dates, or null if it doesn't date them all. A
+ * line-up gives a day and month but no year, so each night is placed in the
+ * year that puts it nearest the series' first session: a December line-up read
+ * against sessions running into the new year stays in December of the year
+ * before them.
+ */
+function getLastAnnouncedNight(lineUp, sessionDates) {
+  if (sessionDates.length === 0) return null;
+  if (lineUp.some(({ month }) => month === undefined)) return null;
+
+  const firstSession = new Date(
+    Math.min(...sessionDates.map((date) => date.getTime())),
+  );
+  const year = firstSession.getFullYear();
+  const nights = lineUp.map(({ day, month }) =>
+    [year - 1, year, year + 1]
+      .map((candidate) => new Date(candidate, month, day))
+      .reduce((nearest, candidate) =>
+        Math.abs(candidate - firstSession) < Math.abs(nearest - firstSession)
+          ? candidate
+          : nearest,
+      ),
+  );
+  // A session at any time that day is still that night
+  const last = new Date(Math.max(...nights.map((night) => night.getTime())));
+  last.setHours(23, 59, 59, 999);
+  return last;
 }
 
 /**
