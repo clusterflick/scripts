@@ -1,7 +1,7 @@
 const { readJSON } = require("../../../common/utils");
 const findEvents = require("../find-events");
-const studio004 = require("../../../cinemas/eventbrite.co.uk-yearnersnotfriends/attributes");
-const filmClub = require("./fixtures/studio-004-film-club.json");
+const timeAndSpace = require("../../../cinemas/timeand-space.co/attributes");
+const filmClub = require("./fixtures/time-and-space-film-club.json");
 
 jest.mock("../../../common/utils", () => ({
   ...jest.requireActual("../../../common/utils"),
@@ -17,13 +17,13 @@ const withEvent = (event) =>
     removedEvents: [],
   }));
 
-// Studio 004's film club titles each night "FILM CLUB #03" and names the film
-// only in the summary, as it was listed on 17 December 2026
+// The film club at Time & Space titles each night "FILM CLUB #03" and names
+// the film only in the summary, as it was listed on 17 December 2026
 describe("eventbrite strand titles", () => {
   it("joins the strand's title to the film its summary names", async () => {
     withEvent(filmClub.event);
 
-    const output = await findEvents(studio004);
+    const output = await findEvents(timeAndSpace);
 
     expect(output.map(({ title }) => title)).toEqual([
       "FILM CLUB #03: The Wood (1999)",
@@ -37,7 +37,7 @@ describe("eventbrite strand titles", () => {
       summary: "",
     });
 
-    const output = await findEvents(studio004);
+    const output = await findEvents(timeAndSpace);
 
     expect(output.map(({ title }) => title)).toEqual([
       "DAMILOLA THE UNTOLD STORY",
@@ -47,7 +47,7 @@ describe("eventbrite strand titles", () => {
   it("throws on a strand night whose summary names no film", async () => {
     withEvent({ ...filmClub.event, summary: "" });
 
-    await expect(findEvents(studio004)).rejects.toThrow(
+    await expect(findEvents(timeAndSpace)).rejects.toThrow(
       'is titled "FILM CLUB #03" and names no film in its summary',
     );
   });
@@ -55,7 +55,7 @@ describe("eventbrite strand titles", () => {
   it("leaves another organiser's numbered night alone", async () => {
     withEvent({ ...filmClub.event, primary_organizer_id: "1" });
 
-    const output = await findEvents(studio004);
+    const output = await findEvents(timeAndSpace);
 
     expect(output.map(({ title }) => title)).toEqual(["FILM CLUB #03"]);
   });

@@ -104,7 +104,7 @@ const ORGANIZER_NOTES = {
 // so the organiser's other events keep their own titles.
 const STRAND_TITLED_ORGANIZERS = {
   // https://www.eventbrite.co.uk/o/yearnersnotfriends-64667051703 - the film
-  // club at Studio 004, Deptford
+  // club at Time & Space, Deptford
   64667051703: /^FILM CLUB #\d+$/i,
 };
 
