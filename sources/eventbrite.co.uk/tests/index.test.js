@@ -96,7 +96,7 @@ const mockVenuesAddedSinceFixtures = [
   "calderbookshop.com",
   "boxpark.co.uk-croydon",
   "westbournegrovechurch.org",
-  "wilderlightcinema.com",
+  "theoldtimberstore.co.uk",
   "eventbrite.co.uk-yearnersnotfriends",
 ];
 // A name added to a venue we already held does the same thing to the events

@@ -1,17 +1,19 @@
 module.exports = {
-  id: "wilderlightcinema.com",
+  id: "theoldtimberstore.co.uk",
   name: "The Old Timber Store",
   // Wilderlight Cinema lists the same arch under both names on Eventbrite
   alternativeNames: [
     "The Old Timber Store (Wedding Venue)",
     "The Old Timber Store - Maltby Street Market",
   ],
-  domain: "https://www.wilderlightcinema.com",
+  domain: "https://www.theoldtimberstore.co.uk",
   socials: {
     letterboxd: null,
     twitter: null,
-    instagram: "wilderlightcinema",
+    instagram: "theoldtimberstore_se1",
   },
+  // The venue's own site is for hiring it; its screenings are Wilderlight
+  // Cinema's, whose site carries the programme
   url: "https://www.wilderlightcinema.com/",
   address: "Arch 52, Maltby Street, London, SE1 3PA, UK",
   geo: { lat: 51.4987359, lon: -0.0758788 },
