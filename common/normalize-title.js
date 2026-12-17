@@ -1835,6 +1835,13 @@ function normalizeTitle(title, options) {
     ["The Wrong Trousers + ", "The Wrong Trousers & "],
     [" - THE CALAMITY", ": THE CALAMITY"],
     [/Lolaki Video Club #\d{1,2} - /i, ""],
+    // Studio 004's film club numbers its nights and names the film after the
+    // number - "FILM CLUB #03: The Wood (1999)" - so the number goes, leaving
+    // the "club" prefix rule to take the rest
+    [/^FILM CLUB #\d+: /i, "Film Club: "],
+    // Wilderlight Cinema bills its film after a tilde rather than a colon -
+    // "Wilderlight Cinema Presents ~ Amélie" - which the presents rule keeps
+    [" Presents ~ ", " Presents: "],
     ["JLG/JLG + ", "JLG/JLG: Self-Portrait in December + "],
     [/^Classic - /i, ""],
     ["THE WICKER MAN + ", "THE WICKER MAN & "],
