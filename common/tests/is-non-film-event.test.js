@@ -391,6 +391,10 @@ describe("isNonFilmEvent", () => {
     ["Bojangles New Years Eve Party"],
     ["NYE: Final Fete London"],
     ["New Year's Day Concert"],
+    ["Knit + Cha"],
+    [
+      "The College Players Present: Sleeping Beauty Live Pantomime - Raising Funds for the Havering Museum",
+    ],
   ])("flags '%s' as a non-film event", (title) => {
     expect(isNonFilmEvent({ title })).toBe(true);
   });
