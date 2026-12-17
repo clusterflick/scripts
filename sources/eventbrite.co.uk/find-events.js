@@ -96,6 +96,31 @@ const ORGANIZER_NOTES = {
   121667174975: "Presented by Window Seat Cinema Club",
 };
 
+// A few organisers title each night by its place in their strand and name the
+// film only in the summary. The venue shows the two together, so the title is
+// put back together from them: "FILM CLUB #03" with "The Wood (1999)" is
+// "FILM CLUB #03: The Wood (1999)", and normalisation strips the strand for
+// matching. Keyed on the organiser id with the shape of the strand's titles,
+// so the organiser's other events keep their own titles.
+const STRAND_TITLED_ORGANIZERS = {
+  // https://www.eventbrite.co.uk/o/yearnersnotfriends-64667051703 - the film
+  // club at Time & Space, Deptford
+  64667051703: /^FILM CLUB #\d+$/i,
+};
+
+function getEventTitle(event) {
+  const strandTitle = STRAND_TITLED_ORGANIZERS[event.primary_organizer_id];
+  if (!strandTitle || !strandTitle.test(event.name.trim())) return event.name;
+
+  const film = (event.summary || "").trim();
+  if (!film) {
+    throw new Error(
+      `${event.url} is titled "${event.name}" and names no film in its summary`,
+    );
+  }
+  return `${event.name.trim()}: ${film}`;
+}
+
 function convertEventbriteEvent(
   event,
   details,
@@ -111,6 +136,7 @@ function convertEventbriteEvent(
   const overview =
     `Duration: ${duration}\n\n${event.summary}\n\n${eventDescription}`.trim();
   const note = ORGANIZER_NOTES[event.primary_organizer_id];
+  const title = getEventTitle(event);
   // Some organisers list the doors time - see common/doors-time.js
   const { date, notesList: doorsNotes } = startFromDoorsTime(
     startDate,
@@ -119,7 +145,7 @@ function convertEventbriteEvent(
 
   return {
     showingId: generateShowingId(attributes, event.id),
-    title: event.name,
+    title,
     url: event.url,
     overview: createOverview({ duration }),
     performances: [
@@ -127,14 +153,14 @@ function convertEventbriteEvent(
         date,
         notesList: [
           note,
-          ...getFestivalCollectionNotes(details, event.name),
+          ...getFestivalCollectionNotes(details, title),
           ...doorsNotes,
         ],
         url: event.tickets_url,
         status,
-        accessibility: createAccessibility(event.name, {}, overview),
-        format: createFormat(event.name, {}, overview),
-        occasions: createOccasions(event.name, {}, overview, { date }),
+        accessibility: createAccessibility(title, {}, overview),
+        format: createFormat(title, {}, overview),
+        occasions: createOccasions(title, {}, overview, { date }),
       }),
     ],
     matchingHints: {
