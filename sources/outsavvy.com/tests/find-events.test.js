@@ -90,8 +90,10 @@ describe("findEvents", () => {
     );
     expect(events[0].performances).toHaveLength(1);
     expect(events[0].performances[0].time).toBe(
-      new Date("2026-09-19T19:00:00Z").getTime(),
+      // Listed at "Doors at 8pm", while the page says "Film From 8:30pm"
+      new Date("2026-09-19T19:30:00Z").getTime(),
     );
+    expect(events[0].performances[0].notes).toBe("Doors 8:00pm");
   });
 
   it("fails at the venue the undateable event is listed at", async () => {
@@ -113,7 +115,9 @@ describe("findEvents", () => {
     const events = await findEvents(divine);
 
     expect(events).toHaveLength(1);
-    expect(events[0].performances[0].notes).toBe("Presented by CAMP CLASSICS");
+    expect(events[0].performances[0].notes).toBe(
+      "Presented by CAMP CLASSICS\nDoors 7:30pm",
+    );
   });
 
   it("notes the organiser the page is hosted by", async () => {
@@ -125,7 +129,7 @@ describe("findEvents", () => {
 
     expect(events).toHaveLength(1);
     expect(events[0].performances[0].notes).toBe(
-      "Presented by Fashion Film Club",
+      "Presented by Fashion Film Club\nDoors 6:00pm",
     );
   });
 
@@ -140,7 +144,8 @@ describe("findEvents", () => {
     });
 
     expect(events).toHaveLength(1);
-    expect(events[0].performances[0].notes).toBe("");
+    // Only the doors note is left once the host is dropped
+    expect(events[0].performances[0].notes).toBe("Doors 6:00pm");
   });
 
   // A venue promoting its own night tells a reader nothing by repeating itself
@@ -155,7 +160,8 @@ describe("findEvents", () => {
     });
 
     expect(events).toHaveLength(1);
-    expect(events[0].performances[0].notes).toBe("");
+    // Only the doors note is left once the credit is dropped
+    expect(events[0].performances[0].notes).toBe("Doors 7:30pm");
   });
 
   // OutSavvy is UK-wide, so a name we hold is not ours wherever it turns up -
@@ -187,7 +193,8 @@ describe("findEvents", () => {
     );
     expect(events[0].performances).toHaveLength(1);
     expect(events[0].performances[0].time).toBe(
-      new Date("2026-10-13T18:00:00Z").getTime(),
+      // Listed at "Doors open 7pm", while the page says "Film starts 7:30pm"
+      new Date("2026-10-13T18:30:00Z").getTime(),
     );
   });
 

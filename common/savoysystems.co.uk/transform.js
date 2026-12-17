@@ -17,6 +17,7 @@ const {
 const normalizeVenueName = require("../../common/normalize-venue-name");
 const { extractPeopleNames } = require("../../common/extract-people");
 const { parseDate } = require("./utils");
+const startFromDoorsTime = require("../doors-time");
 
 /**
  * Extract the description from application/ld+json on the movie page.
@@ -175,12 +176,18 @@ async function transform(attributes, config, movieData, sourcedEvents) {
         actors: namesJoinedByPlus(movie.Cast),
       }),
       performances: movie.Performances.map((performance) => {
-        const date = parseDate(performance);
+        // Some events are booked from their doors time - see
+        // common/doors-time.js
+        const { date, notesList: doorsNotes } = startFromDoorsTime(
+          parseDate(performance),
+          overview,
+        );
         return createPerformance({
           date,
           notesList: [
             ...getNotesList(performance, tags.notes),
             presentedNote,
+            ...doorsNotes,
           ].filter(Boolean),
           url: performance.URL.toLowerCase().startsWith("http")
             ? performance.URL

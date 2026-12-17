@@ -18,6 +18,7 @@ const {
 } = require("../extract-people");
 const { isNotSportShowing } = require("../is-sport-showing");
 const { parseDate } = require("./utils");
+const startFromDoorsTime = require("../doors-time");
 
 // Strand/marketing labels whose description is just blurb ("Screen Arts:
 // Bringing world-class arts productions to the big screen") - keep the strand
@@ -146,30 +147,38 @@ async function transform(
             ...(showing.SessionAttributesNames || []),
           ].reduce((acc, token) => ({ ...acc, ...getValidFormat(token) }), {});
 
-          const date = parseDate(showing.Showtime);
+          // Some events are sold from their doors time - see
+          // common/doors-time.js
+          const { date, notesList: doorsNotes } = startFromDoorsTime(
+            parseDate(showing.Showtime),
+            synopsis,
+          );
           return createPerformance({
             date,
             screen: showing.ScreenName,
-            notesList: stripNoteLabels(
-              showingAttributes
-                .filter(
-                  (attribute) =>
-                    ![
-                      "audio d",
-                      "relaxed",
-                      "autism fri",
-                      "hohsub",
-                      "sub cinema",
-                      "dogfriend",
-                      "dog fri",
-                    ].includes(attribute.attribute.toLowerCase()) &&
-                    !isFormatAttribute(attribute),
-                )
-                .map(({ attribute_full: title, description }) =>
-                  description ? `${title}: ${description}` : title,
-                ),
-              noteLabels,
-            ),
+            notesList: [
+              ...stripNoteLabels(
+                showingAttributes
+                  .filter(
+                    (attribute) =>
+                      ![
+                        "audio d",
+                        "relaxed",
+                        "autism fri",
+                        "hohsub",
+                        "sub cinema",
+                        "dogfriend",
+                        "dog fri",
+                      ].includes(attribute.attribute.toLowerCase()) &&
+                      !isFormatAttribute(attribute),
+                  )
+                  .map(({ attribute_full: title, description }) =>
+                    description ? `${title}: ${description}` : title,
+                  ),
+                noteLabels,
+              ),
+              ...doorsNotes,
+            ],
             url: `https://web.picturehouses.com/order/showtimes/${cinemaId}-${showing.SessionId}/seats`,
             status,
             accessibility,

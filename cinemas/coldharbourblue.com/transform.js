@@ -15,6 +15,7 @@ const { extractJsonLdEvents } = require("../../common/tribe-events/transform");
 const { isNotSportShowing } = require("../../common/is-sport-showing");
 const attributes = require("./attributes");
 const { decode } = require("html-entities");
+const startFromDoorsTime = require("../../common/doors-time");
 
 function parseDate(dateString) {
   // Ignore offset which is incorrect
@@ -73,6 +74,11 @@ async function transform({ monthPages, eventPages }, sourcedEvents) {
       const startDate = parseDate(event.startDate);
       const endDate = parseDate(event.endDate);
       const duration = differenceInMinutes(endDate, startDate);
+      // Listed from the doors time - see common/doors-time.js
+      const { date, notesList } = startFromDoorsTime(
+        startDate,
+        event.description,
+      );
 
       // Check offer availability for sold out status
       const availability = event.offers?.[0]?.availability || "";
@@ -89,14 +95,13 @@ async function transform({ monthPages, eventPages }, sourcedEvents) {
         overview: createOverview({ duration }),
         performances: [
           createPerformance({
-            date: startDate,
+            date,
+            notesList,
             url: extractExternalBookingUrl(eventPage) || event.url,
             status: { soldOut },
             accessibility: createAccessibility(title, {}, event.description),
             format: createFormat(title, {}, event.description),
-            occasions: createOccasions(title, {}, event.description, {
-              date: startDate,
-            }),
+            occasions: createOccasions(title, {}, event.description, { date }),
           }),
         ],
         matchingHints: {

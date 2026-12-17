@@ -10,6 +10,7 @@ const {
 } = require("../../common/utils");
 const { getExpectedClosure } = require("../../common/expected-closures");
 const attributes = require("./attributes");
+const startFromDoorsTime = require("../../common/doors-time");
 const { isFilmTitle, parseEventPage } = require("./utils");
 
 const getDurationMins = (startDate, endDate) =>
@@ -26,6 +27,8 @@ async function transform({ eventPages }, sourcedEvents) {
     if (!isFilmTitle(title)) continue;
 
     const eventNo = new URL(eventUrl).searchParams.get("event_no");
+    // Some events are listed at their doors time - see common/doors-time.js
+    const { date, notesList } = startFromDoorsTime(startDate, description);
     movies.push({
       showingId: generateShowingId(attributes, eventNo),
       title,
@@ -35,15 +38,14 @@ async function transform({ eventPages }, sourcedEvents) {
       }),
       performances: [
         createPerformance({
-          date: startDate,
+          date,
+          notesList,
           url: eventUrl,
           screen: location,
           status: isSoldOut ? { soldOut: true } : {},
           accessibility: createAccessibility(title, {}, description),
           format: createFormat(title, {}, description),
-          occasions: createOccasions(title, {}, description, {
-            date: startDate,
-          }),
+          occasions: createOccasions(title, {}, description, { date }),
         }),
       ],
       matchingHints: { overview: description },

@@ -15,6 +15,7 @@ const {
 } = require("../../common/utils");
 const attributes = require("./attributes");
 const { venueMatchesCinema } = require("../../common/source-utils");
+const startFromDoorsTime = require("../../common/doors-time");
 const {
   extractEventIdFromUrl,
   isAccessCodePage,
@@ -198,19 +199,22 @@ function convertTicketTailorEvent(event, occurrences, description) {
     overview: createOverview({
       duration: durations.size === 1 ? [...durations][0] : undefined,
     }),
-    performances: occurrences.map(({ start, url, status }) =>
-      createPerformance({
-        date: start,
+    performances: occurrences.map(({ start, url, status }) => {
+      // Some organisers list the doors time - see common/doors-time.js
+      const { date, notesList: doorsNotes } = startFromDoorsTime(
+        start,
+        description,
+      );
+      return createPerformance({
+        date,
         url,
         status,
         accessibility: createAccessibility(title, {}, description),
         format: createFormat(title, {}, description),
-        occasions: createOccasions(title, {}, description, {
-          date: start,
-        }),
-        notesList: note ? [note] : [],
-      }),
-    ),
+        occasions: createOccasions(title, {}, description, { date }),
+        notesList: [...(note ? [note] : []), ...doorsNotes],
+      });
+    }),
     // Fall back to the title when a promoter left the description empty - an
     // empty overview makes the matching LLM discard the event outright.
     matchingHints: {

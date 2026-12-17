@@ -27,6 +27,7 @@ const {
 } = require("./expand-series-line-ups");
 const { getSeriesId } = require("./series-sessions");
 const { buildTicketsUrl, splitLocalDateTime } = require("./organizer-events");
+const startFromDoorsTime = require("../../common/doors-time");
 
 // Eventbrite's own classification, as against the free-text tags an organiser
 // adds (prefixed OrganizerTag), which say whatever the organiser likes
@@ -110,6 +111,11 @@ function convertEventbriteEvent(
   const overview =
     `Duration: ${duration}\n\n${event.summary}\n\n${eventDescription}`.trim();
   const note = ORGANIZER_NOTES[event.primary_organizer_id];
+  // Some organisers list the doors time - see common/doors-time.js
+  const { date, notesList: doorsNotes } = startFromDoorsTime(
+    startDate,
+    overview,
+  );
 
   return {
     showingId: generateShowingId(attributes, event.id),
@@ -118,15 +124,17 @@ function convertEventbriteEvent(
     overview: createOverview({ duration }),
     performances: [
       createPerformance({
-        date: startDate,
-        notesList: [note, ...getFestivalCollectionNotes(details, event.name)],
+        date,
+        notesList: [
+          note,
+          ...getFestivalCollectionNotes(details, event.name),
+          ...doorsNotes,
+        ],
         url: event.tickets_url,
         status,
         accessibility: createAccessibility(event.name, {}, overview),
         format: createFormat(event.name, {}, overview),
-        occasions: createOccasions(event.name, {}, overview, {
-          date: startDate,
-        }),
+        occasions: createOccasions(event.name, {}, overview, { date }),
       }),
     ],
     matchingHints: {

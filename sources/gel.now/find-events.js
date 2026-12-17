@@ -9,6 +9,7 @@ const {
   createFormat,
 } = require("../../common/utils");
 const { venueMatchesCinema } = require("../../common/source-utils");
+const startFromDoorsTime = require("../../common/doors-time");
 const attributes = require("./attributes");
 
 function eventMatchesCinema(event, cinema, venuesById) {
@@ -38,7 +39,13 @@ function buildEvent(event) {
   const url = `${attributes.domain}/events/${event.id}`;
   const bookingUrl = event.external_url || url;
 
-  const performanceDate = parseStartTime(event.start_time);
+  // Some organisers list the event at its doors time and give the screening's
+  // own time in the description's running order ("18:30 - Doors open",
+  // "19:00 - Film screening").
+  const { date: performanceDate, notesList } = startFromDoorsTime(
+    parseStartTime(event.start_time),
+    event.description,
+  );
   return {
     showingId: generateShowingId(attributes, event.id),
     title: event.name,
@@ -48,7 +55,7 @@ function buildEvent(event) {
       createPerformance({
         date: performanceDate,
         url: bookingUrl,
-        notesList: [],
+        notesList,
         accessibility: createAccessibility(event.name, {}, event.description),
         format: createFormat(event.name, {}, event.description),
         occasions: createOccasions(event.name, {}, event.description, {
