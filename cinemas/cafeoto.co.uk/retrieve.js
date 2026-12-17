@@ -1,5 +1,10 @@
 const cheerio = require("cheerio");
-const { fetchText, getText, isPrivateHire } = require("../../common/utils");
+const {
+  basicNormalize,
+  fetchText,
+  getText,
+  isPrivateHire,
+} = require("../../common/utils");
 const { url, domain } = require("./attributes");
 const { isFilmEvent } = require("./utils");
 
@@ -11,6 +16,11 @@ const MAX_PAGES = 25;
 // is dated "29–31 October 2026" with no weekday, and its nights are only
 // linked from its own page.
 const isDateRange = (dateText) => /^\d/.test(dateText);
+
+// The venue shut altogether - over Christmas it lists "CLOSED", dated
+// "23–26 December 2026", with an empty link. Exact, so that only the bare
+// notice is let through without a link and anything else still fails.
+const isClosure = (title) => basicNormalize(title) === "closed";
 
 const getEventUrl = (href) => (href.startsWith("http") ? href : domain + href);
 
@@ -66,9 +76,13 @@ async function retrieve() {
       const href = $title.find("a[href]").attr("href");
       // A private hire is listed like any other night - "CLOSED FOR PRIVATE
       // FUNCTION" - but with an empty link, since there is no event to open.
-      // Only these are let through without a link: any other linkless event is
-      // the listing changing under us, and a film among them would go missing.
-      if (!href && isPrivateHire(getText($title))) {
+      // So is a closure. Only these are let through without a link: any other
+      // linkless event is the listing changing under us, and a film among them
+      // would go missing.
+      if (
+        !href &&
+        (isPrivateHire(getText($title)) || isClosure(getText($title)))
+      ) {
         console.log(`      - Skipping "${getText($title)}" - no event page`);
         return;
       }
