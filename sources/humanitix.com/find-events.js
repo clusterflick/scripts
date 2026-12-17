@@ -18,25 +18,40 @@ const attributes = require("./attributes");
  * Read the event's description off its page.
  *
  * The page carries a second block of the same rich text below it - the
- * organiser's bio - so the description is picked out by the heading of the
- * module it sits in rather than by the rich text's own markup.
+ * organiser's bio - so the description is picked out by the modules it sits
+ * in, under the heading "Description", rather than by the rich text's own
+ * markup.
  *
  * An organiser can add more than one module under that heading. One holding
  * only an embedded video has no text to read, so it is skipped. Several with
  * text are all description and are read in page order: on 19th November 2026
  * SABOTAGE carried its blurb in one and a Fringe review in a second, and
  * neither is the bio this heading exists to keep out.
+ *
+ * The heading is the organiser's to change. On 17th December 2026 Operation
+ * Recomply's screening at Genesis Cinema headed its only text module
+ * "Whitechapel screening of Operation Recomply", and the bio sat in the host
+ * section outside the modules as it always has. So with no "Description" module
+ * every module with text is read, except one headed "Accessibility" - the one
+ * other heading seen - which says what the venue offers rather than what the
+ * event is.
  */
 function getDescription(event, html) {
   const $ = cheerio.load(html);
-  const $modules = $(".EventModuleRichText").filter(
-    (i, el) =>
-      getText($(el).find("h2")) === "Description" &&
-      getText($(el).find(".RichContent")) !== "",
+  const getHeading = (el) => getText($(el).find("h2"));
+  const $withText = $(".EventModuleRichText").filter(
+    (i, el) => getText($(el).find(".RichContent")) !== "",
   );
+  const $described = $withText.filter(
+    (i, el) => getHeading(el) === "Description",
+  );
+  const $modules =
+    $described.length > 0
+      ? $described
+      : $withText.filter((i, el) => getHeading(el) !== "Accessibility");
   if ($modules.length === 0) {
     throw new Error(
-      `humanitix event ${event._id} has no "Description" module with text on its page`,
+      `humanitix event ${event._id} has no module with description text on its page`,
     );
   }
 
