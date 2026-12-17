@@ -1,7 +1,7 @@
 module.exports = {
   id: "bfi.org.uk-southbank",
   name: "BFI Southbank",
-  alternativeNames: ["BFI Riverfront"],
+  alternativeNames: ["BFI Riverfront", "NFT3"],
   domain: "https://whatson.bfi.org.uk/Online/",
   socials: {
     letterboxd: "bfi",

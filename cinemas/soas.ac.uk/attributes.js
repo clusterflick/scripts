@@ -7,6 +7,7 @@ module.exports = {
     "Room RG01",
     "Paul Webley Wing (Senate House)",
     "SOAS Centre For Taiwan Studies (SWLT)",
+    "DLT",
   ],
   domain: "https://www.soas.ac.uk",
   socials: {

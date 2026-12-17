@@ -1,6 +1,7 @@
 module.exports = {
   id: "cinemamuseum.org.uk",
   name: "The Cinema Museum",
+  alternativeNames: ["Museum of Cinema"],
   domain: "http://www.cinemamuseum.org.uk",
   socials: {
     letterboxd: null,

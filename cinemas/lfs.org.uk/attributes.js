@@ -7,7 +7,11 @@
 module.exports = {
   id: "lfs.org.uk",
   name: "London Film School",
-  alternativeNames: ["LFS", "The London Film School"],
+  alternativeNames: [
+    "LFS",
+    "The London Film School",
+    "London Film School (Shelton Street)",
+  ],
   domain: "https://lfs.org.uk",
   socials: {
     letterboxd: null,
