@@ -7,6 +7,7 @@ module.exports = {
     "Proposition Studios",
     "Proposition Studios Bethnal Green",
     "Proposition",
+    "Blue Room Cinema",
   ],
   domain: "https://www.propositionstudios.com",
   socials: {

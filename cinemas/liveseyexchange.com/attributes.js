@@ -1,7 +1,7 @@
 module.exports = {
   id: "liveseyexchange.com",
   name: "LEX2 Livesey Exchange",
-  alternativeNames: ["LEX2", "Livesey Exchange"],
+  alternativeNames: ["LEX2", "Livesey Exchange", "Livesey Exchange 2"],
   domain: "https://www.liveseyexchange.com",
   socials: {
     letterboxd: null,

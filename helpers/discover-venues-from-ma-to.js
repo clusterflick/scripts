@@ -131,6 +131,51 @@ async function findLoadMoreActionId(html) {
 }
 
 /**
+ * Split a server action's flight response into its rows' values. Most rows
+ * are `<id>:<json>` ended by a newline, but a long string - an event's
+ * description - is sent ahead of the JSON that points at it as a text row,
+ * `<id>:T<hex byte length>,<text>`, with no newline after it. Splitting on
+ * newlines alone glues the next row onto the text, which is how a page whose
+ * events carried one came back with no events at all.
+ * @param {string} response - The action's response body
+ * @returns {Array<string>} Each row's value, without its id
+ */
+function readFlightRows(response) {
+  const buffer = Buffer.from(response, "utf8");
+  const rows = [];
+  let position = 0;
+
+  while (position < buffer.length) {
+    const separator = buffer.indexOf(":", position);
+    if (separator === -1) break;
+    const start = separator + 1;
+
+    if (buffer[start] === 0x54 /* T */) {
+      const comma = buffer.indexOf(",", start);
+      const length = Number.parseInt(
+        buffer.toString("utf8", start + 1, comma),
+        16,
+      );
+      if (comma === -1 || !Number.isFinite(length)) {
+        throw new Error(
+          `Unreadable text row in the loadMoreEvents response - the response shape may have changed`,
+        );
+      }
+      rows.push(buffer.toString("utf8", comma + 1, comma + 1 + length));
+      position = comma + 1 + length;
+      continue;
+    }
+
+    const end = buffer.indexOf("\n", start);
+    const stop = end === -1 ? buffer.length : end;
+    rows.push(buffer.toString("utf8", start, stop));
+    position = stop + 1;
+  }
+
+  return rows;
+}
+
+/**
  * Ask for one page of events through the server action the listing itself uses
  * @param {string} actionId - The `loadMoreEvents` action id
  * @param {Object} query - The query read off the listing page
@@ -148,13 +193,10 @@ async function fetchEventsPage(actionId, query, page) {
     body: JSON.stringify([{ ...query, page }]),
   });
 
-  // The action replies in the flight format: one `<id>:<json>` per line
-  for (const line of response.split("\n")) {
-    const separator = line.indexOf(":");
-    if (separator === -1) continue;
+  for (const row of readFlightRows(response)) {
     let parsed;
     try {
-      parsed = JSON.parse(line.slice(separator + 1));
+      parsed = JSON.parse(row);
     } catch {
       continue;
     }
