@@ -949,6 +949,7 @@ function normalizeTitle(title, options) {
       "Little Eden: A Film About The Bevis Frond",
     ],
     ["Throwback - ", "Throwback: "],
+    ["New Irish Shorts - ", "New Irish Shorts: "],
     ["Toddler - ", "Toddler: "],
     ["Popcorn Nights - ", "Popcorn Nights: "],
     [

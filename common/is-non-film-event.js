@@ -667,6 +667,9 @@ const nonFilmEvents = [
   // A New Year's Eve party and a New Year's Day concert, neither a screening
   /^NYE: Final Fete London$/i,
   /^New Year.?s Day Concert$/i,
+  // A knitting social and a pantomime, neither a screening
+  /^Knit \+ Cha$/i,
+  /^The College Players Present: Sleeping Beauty Live Pantomime\b/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>

@@ -2101,6 +2101,9 @@ const knownRemovablePhrases = [
   "SOLD OUT: ",
   "Q&A with Lee Thompson (Madness) & Dave Robinson",
   "with Ian McKellen Live",
+  "IFFL:",
+  "Life's Better:",
+  "Babes-In-Arms",
 ];
 
 module.exports = knownRemovablePhrases;
