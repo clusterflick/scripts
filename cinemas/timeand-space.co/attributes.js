@@ -11,7 +11,7 @@ module.exports = {
   },
   url: "https://www.timeand-space.co/programming",
   address: "Studio 004, 25 Wharf Street, London, SE8 3GG, UK",
-  geo: { lat: 51.4852967, lon: -0.0242379 },
+  geo: { lat: 51.48532177120421, lon: -0.024072687722717343 },
   structure: "solo",
   type: "Gallery",
   programming: "host",

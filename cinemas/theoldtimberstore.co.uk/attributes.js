@@ -16,7 +16,7 @@ module.exports = {
   // Cinema's, whose site carries the programme
   url: "https://www.wilderlightcinema.com/",
   address: "Arch 52, Maltby Street, London, SE1 3PA, UK",
-  geo: { lat: 51.4987359, lon: -0.0758788 },
+  geo: { lat: 51.49909450660621, lon: -0.0754114664580959 },
   structure: "solo",
   type: "Other",
   programming: "host",
