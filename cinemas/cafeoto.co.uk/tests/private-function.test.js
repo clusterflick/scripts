@@ -61,6 +61,23 @@ describe("Café OTO events without a link", () => {
     expect(moviePages).toEqual({});
   });
 
+  it("skips a closure, which has no event page", async () => {
+    // As listed on 17th December 2026, page 1.
+    serveListing([
+      {
+        date: "23–26 December 2026, 0.01am–11.59pm",
+        title: "CLOSED",
+        href: "",
+      },
+      concert,
+    ]);
+
+    const { movieListPages, moviePages } = await retrieve();
+
+    expect(movieListPages).toHaveLength(1);
+    expect(moviePages).toEqual({});
+  });
+
   // A Private Function is a 1984 film - "private" alone must not be enough.
   it("fails on any other event without a link", async () => {
     serveListing([

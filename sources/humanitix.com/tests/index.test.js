@@ -142,6 +142,38 @@ describe(`${attributes.name} descriptions`, () => {
     expect(output[0].matchingHints.overview).toBe("One\n\nTwo");
   });
 
+  it("reads only the Description modules when there are any", async () => {
+    readJSON.mockImplementation(() => ({
+      events: [event],
+      eventPages: {
+        [url]:
+          module("About the night", "<p>Elsewhere</p>") +
+          module("Description", "<p>Steel pan</p>") +
+          module("Accessibility", "<p>Step-free</p>"),
+      },
+    }));
+
+    const output = await findEvents(cinema);
+    expect(output[0].matchingHints.overview).toBe("Steel pan");
+  });
+
+  it("reads modules under other headings when none is Description", async () => {
+    readJSON.mockImplementation(() => ({
+      events: [event],
+      eventPages: {
+        [url]:
+          module("About the night", "<p>Steel pan</p>") +
+          module("Accessibility", "<p>Step-free</p>") +
+          module("Q&amp;A", "<p>With the director</p>"),
+      },
+    }));
+
+    const output = await findEvents(cinema);
+    expect(output[0].matchingHints.overview).toBe(
+      "Steel pan\n\nWith the director",
+    );
+  });
+
   it("throws when no Description module carries text", async () => {
     readJSON.mockImplementation(() => ({
       events: [event],
@@ -149,7 +181,22 @@ describe(`${attributes.name} descriptions`, () => {
     }));
 
     await expect(findEvents(cinema)).rejects.toThrow(
-      'no "Description" module with text',
+      "no module with description text",
+    );
+  });
+
+  it("throws when the only text is under Accessibility", async () => {
+    readJSON.mockImplementation(() => ({
+      events: [event],
+      eventPages: {
+        [url]:
+          module("Description", video) +
+          module("Accessibility", "<p>Step-free</p>"),
+      },
+    }));
+
+    await expect(findEvents(cinema)).rejects.toThrow(
+      "no module with description text",
     );
   });
 });
