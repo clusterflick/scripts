@@ -14,4 +14,5 @@ module.exports = {
   structure: "solo",
   type: "Café & Restaurant",
   programming: "host",
+  sevenRoomsVenue: "hausulondon",
 };
