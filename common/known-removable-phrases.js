@@ -2085,7 +2085,6 @@ const knownRemovablePhrases = [
   "Plus Live Broadcast Interview",
   "Event Paused",
   "Docs Night:",
-  "Museum Lates presents...",
   "Fellowship Inn Cinema, Bellingham",
   "The Exhibit Cinema, Balham",
   "Chelsea College of Arts",
@@ -2104,6 +2103,7 @@ const knownRemovablePhrases = [
   "IFFL:",
   "Life's Better:",
   "Babes-In-Arms",
+  "Sophie Heldmann:",
 ];
 
 module.exports = knownRemovablePhrases;
