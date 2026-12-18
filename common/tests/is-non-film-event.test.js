@@ -116,6 +116,7 @@ describe("isNonFilmEvent", () => {
     ["An Evening of Slowing Down | Yoga, Travel Photography & Connection"],
     ["Grads: Graduate Mixer"],
     ["Between the bells: A Creative Writing Workshop"],
+    ["Creative Writing Group"],
     [
       "Evening Focus Group: Share Your Thoughts on Good Shepherd Studios & Beyond",
     ],

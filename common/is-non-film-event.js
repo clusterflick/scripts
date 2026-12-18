@@ -174,9 +174,10 @@ const nonFilmEvents = [
   // A college's social for its new graduates ("Grads: Graduate Mixer"), held
   // in the theatre it screens films in.
   /Graduate Mixer/i,
-  // A writing workshop held at the venue ("Between the bells: A Creative
-  // Writing Workshop"), never a screening.
-  /Creative Writing Workshop/i,
+  // A writing workshop or writing group held at the venue ("Between the
+  // bells: A Creative Writing Workshop", "Creative Writing Group"), never a
+  // screening.
+  /Creative Writing (?:Workshop|Group)/i,
   // A studio's audience research session, run at the evening and weekend
   // alike ("Evening Focus Group: Share Your Thoughts on Good Shepherd Studios
   // & Beyond"), so match the session rather than carrying a pattern per slot.
