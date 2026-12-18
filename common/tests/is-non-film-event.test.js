@@ -398,6 +398,7 @@ describe("isNonFilmEvent", () => {
     ["Bowie: Celebrating Brixton's iconic Starman"],
     ["canty's christmas"],
     ["El Naadi x Edami Supper Club"],
+    ["'Free Palestine, said the birds'"],
   ])("flags '%s' as a non-film event", (title) => {
     expect(isNonFilmEvent({ title })).toBe(true);
   });

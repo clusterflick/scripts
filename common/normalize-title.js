@@ -1746,6 +1746,12 @@ function normalizeTitle(title, options) {
       "The Day Innocence Died: Bloody Sunday + ",
       "The Day Innocence Died: Bloody Sunday and the Fight for Justice + ",
     ],
+    [
+      /^The Day Innocence Died(?:: Bloody Sunday)?(?= - |$)/i,
+      "The Day Innocence Died: Bloody Sunday and the Fight for Justice",
+    ],
+    ["Meet the Grinch Movie", "How the Grinch Stole Christmas (2000)"],
+    [' + "OFFLINE" Premiere', ' & "OFFLINE"'],
     ["Presentation & Screening - ", "Presentation & Screening: "],
     ["Hopper - ", "Hopper: "],
     ["Cezanne - ", "Cezanne: "],

@@ -34,6 +34,7 @@ describe("isSportShowing", () => {
     ["Bournemouth vs Liverpool Live Screening"],
     ["Man United vs Man City Live Screening"],
     ["Coventry v Brighton Live Screening"],
+    ["CRYSTAL PALACE V ARSENAL | FAN PARK & SCREENING"],
   ])("flags '%s' as a sport showing", (title) => {
     expect(isSportShowing({ title })).toBe(true);
   });
