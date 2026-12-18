@@ -399,6 +399,13 @@ describe("isNonFilmEvent", () => {
     ["canty's christmas"],
     ["El Naadi x Edami Supper Club"],
     ["'Free Palestine, said the birds'"],
+    ["Grace Under Fire"],
+    ["Yemeni Embroidery: Preserving Heritage, Empowering Lives [KQ Late]"],
+    [
+      'Book Launch: Max Long, "A Science for Everyday Life" at the Cinema Museum',
+    ],
+    ["World Briefing 2027 hosted by Anna Foster"],
+    ["Toybox Takeover: New Years Eve at The Griffin"],
   ])("flags '%s' as a non-film event", (title) => {
     expect(isNonFilmEvent({ title })).toBe(true);
   });

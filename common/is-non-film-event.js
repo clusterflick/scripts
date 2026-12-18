@@ -677,6 +677,13 @@ const nonFilmEvents = [
   /^El Naadi x Edami Supper Club$/i,
   // Not a screening
   /^.?free palestine said the birds.?$/i,
+  // A show, an embroidery talk, a book launch, a news briefing and a New
+  // Year's Eve party, none of them screenings
+  /^Grace Under Fire$/i,
+  /^Yemeni Embroidery: Preserving Heritage\b/i,
+  /^Book Launch: Max Long\b/i,
+  /^World Briefing \d{4} hosted by\b/i,
+  /^Toybox Takeover: New Years Eve\b/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>

@@ -2116,6 +2116,7 @@ const knownRemovablePhrases = [
   // After every longer "... Screening & Q&A ..." entry above, which would
   // otherwise lose these words and keep the rest of their phrase.
   "Screening & Q&A",
+  "– Girls will be Boys Season",
 ];
 
 module.exports = knownRemovablePhrases;
