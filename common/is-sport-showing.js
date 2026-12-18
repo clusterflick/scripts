@@ -55,6 +55,9 @@ const sportShowings = [
   // A boxing match, billed with the party around it ("- SCREENING & PARTY").
   /^Tyson Fury v\/?s?\.? Anthony Joshua\b/i,
   /World Darts Championship/i,
+  // A match shown at a fan park ("CRYSTAL PALACE V ARSENAL | FAN PARK &
+  // SCREENING").
+  /\|\s*FAN PARK & SCREENING$/i,
 ];
 
 const isSportShowing = ({ title }) =>

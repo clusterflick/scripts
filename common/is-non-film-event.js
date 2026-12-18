@@ -675,6 +675,8 @@ const nonFilmEvents = [
   /^Bowie: Celebrating Brixton.?s iconic Starman$/i,
   /^canty.?s christmas$/i,
   /^El Naadi x Edami Supper Club$/i,
+  // Not a screening
+  /^.?free palestine said the birds.?$/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>

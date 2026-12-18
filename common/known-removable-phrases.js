@@ -2108,6 +2108,14 @@ const knownRemovablePhrases = [
   "Babes-In-Arms",
   "Sophie Heldmann:",
   "Q&A with Pauline Black",
+  "introduced by Ranjit S. Ruprai",
+  "at AUTUMN THREE",
+  "90 Minutes or Less:",
+  "The Brixton Ritzy Picturehouse",
+  "A film by John Latham",
+  // After every longer "... Screening & Q&A ..." entry above, which would
+  // otherwise lose these words and keep the rest of their phrase.
+  "Screening & Q&A",
 ];
 
 module.exports = knownRemovablePhrases;
