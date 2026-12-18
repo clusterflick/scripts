@@ -670,6 +670,11 @@ const nonFilmEvents = [
   // A knitting social and a pantomime, neither a screening
   /^Knit \+ Cha$/i,
   /^The College Players Present: Sleeping Beauty Live Pantomime\b/i,
+  // A Bowie tribute, a Christmas show and a supper club, none of them
+  // screenings
+  /^Bowie: Celebrating Brixton.?s iconic Starman$/i,
+  /^canty.?s christmas$/i,
+  /^El Naadi x Edami Supper Club$/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>

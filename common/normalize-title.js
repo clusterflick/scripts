@@ -1716,13 +1716,10 @@ function normalizeTitle(title, options) {
       "Film: Goethe-Kino: Pawel Pawlikowski -",
       "Film: Goethe-Kino: Pawel Pawlikowski:",
     ],
+    ["Sophie Heldmann - ", "Sophie Heldmann: "],
     [
-      "Film: Goethe-Kino: Sophie Heldmann -",
-      "Film: Goethe-Kino: Sophie Heldmann:",
-    ],
-    [
-      "A 2 Tone Story screening: Q&A with Pauline Black",
-      "A 2 Tone Story + Q&A",
+      "Pauline Black: A 2 Tone Story screening:",
+      "Pauline Black: A 2-Tone Story",
     ],
     [
       "Vampire Ball: Live Violin, Cocktails +",
@@ -2754,11 +2751,6 @@ function normalizeTitle(title, options) {
   // and set off with a slash or a colon, spaced or not ("Godzilla Minus Zero/
   // Minus Color"), so one pattern rather than a phrase per spelling.
   title = title.replace(/\s*[:/]\s*minus colou?r\b/i, "");
-
-  // The Vagina Museum bills its Lates with and without its own name ("Vagina
-  // Museum Lates presents... Glitterbomb"), so one pattern rather than a
-  // string per spelling.
-  title = title.replace(/\b(?:vagina )?museum lates presents\.\.\.\s*/i, "");
 
   knownRemovablePhrases.forEach((phrase) => {
     title = title.replace(phrase.toLowerCase(), "");
