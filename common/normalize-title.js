@@ -1716,6 +1716,11 @@ function normalizeTitle(title, options) {
       "Film: Goethe-Kino: Pawel Pawlikowski -",
       "Film: Goethe-Kino: Pawel Pawlikowski:",
     ],
+    ["Sophie Heldmann - ", "Sophie Heldmann: "],
+    [
+      "Pauline Black: A 2 Tone Story screening:",
+      "Pauline Black: A 2-Tone Story",
+    ],
     [
       "Vampire Ball: Live Violin, Cocktails +",
       "Vampire Ball: Live Violin, Cocktails &",

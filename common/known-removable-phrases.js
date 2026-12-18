@@ -1563,6 +1563,7 @@ const knownRemovablePhrases = [
   "Community Cinema at UCL East ",
   // After every "<name> Community Cinema:" entry, which would otherwise lose
   // the series name and keep the name in front of it.
+  "LSFF x Nunhead Community Cinema:",
   "Community Cinema:",
   "The New Black Film Collective x Sky:",
   "Underseen David Lean:",
@@ -2085,6 +2086,7 @@ const knownRemovablePhrases = [
   "Plus Live Broadcast Interview",
   "Event Paused",
   "Docs Night:",
+  "Vagina Museum Lates presents",
   "Museum Lates presents...",
   "Fellowship Inn Cinema, Bellingham",
   "The Exhibit Cinema, Balham",
@@ -2104,6 +2106,8 @@ const knownRemovablePhrases = [
   "IFFL:",
   "Life's Better:",
   "Babes-In-Arms",
+  "Sophie Heldmann:",
+  "Q&A with Pauline Black",
 ];
 
 module.exports = knownRemovablePhrases;

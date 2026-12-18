@@ -395,6 +395,9 @@ describe("isNonFilmEvent", () => {
     [
       "The College Players Present: Sleeping Beauty Live Pantomime - Raising Funds for the Havering Museum",
     ],
+    ["Bowie: Celebrating Brixton's iconic Starman"],
+    ["canty's christmas"],
+    ["El Naadi x Edami Supper Club"],
   ])("flags '%s' as a non-film event", (title) => {
     expect(isNonFilmEvent({ title })).toBe(true);
   });
