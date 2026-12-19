@@ -325,6 +325,7 @@ describe("isNonFilmEvent", () => {
       "Social Disco for Adults with Learning Disabilities(18+)- Fun, Music & Games",
     ],
     ["Agave Masterclass at The Perception"],
+    ["The Perception Cocktail Masterclass"],
     ["Life painting at Newington Green Meeting House: May 2025 onwards"],
     ["Freedom Jazz Dance"],
     ["Introduction to Africanistic Movement"],
@@ -350,6 +351,7 @@ describe("isNonFilmEvent", () => {
     ["Christmas Pride"],
     ["The Hackney Tawlah (backgammon) Night - Dec. 17th"],
     ["English Conversation Group at Kensington Central Library (IN PERSON)"],
+    ["Free English Conversation Group at North Kensington Library (IN PERSON)"],
     ["Holocaust Memorial Day Event – Staging Holocaust-Era Stories"],
     [
       "Tuesday eve - Traditional Sanskrit Mantra: Chanting, Listening & Meditation",

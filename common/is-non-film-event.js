@@ -618,13 +618,14 @@ const nonFilmEvents = [
   /^RED LIPS Singles Night\b/i,
   /^LEARN FROM US & DEEP DIVE$/i,
   /^The Oracle Chamber: Hypnosound Bath$/i,
-  // A day party, a disco, a masterclass, a life drawing class, a dance class,
-  // a gallery tour, a quiz and karaoke night and a science lecture, none of
-  // them screenings
+  // A day party, a disco, a couple of masterclasses, a life drawing class, a
+  // dance class, a gallery tour, a quiz and karaoke night and a science
+  // lecture, none of them screenings
   /^AMAPIANO LAND\b/i,
   /^Shadobeni$/i,
   /^Social Disco for Adults with Learning Disabilities\b/i,
   /^Agave Masterclass at The Perception$/i,
+  /^The Perception Cocktail Masterclass$/i,
   /^Life painting at Newington Green Meeting House\b/i,
   /^Freedom Jazz Dance$/i,
   /^Introduction to Africanistic Movement$/i,
@@ -641,10 +642,10 @@ const nonFilmEvents = [
   /^THE KIDS' TABLE - CHRISTMAS EDITION$/i,
   /^Living It Up - New Year's Day\b/i,
   // A Christmas Pride gathering, a backgammon night and a library's English
-  // conversation group, none of them screenings
+  // conversation group (sometimes billed as free), none of them screenings
   /^Christmas Pride$/i,
   /^The Hackney Tawlah \(backgammon\) Night\b/i,
-  /^English Conversation Group\b/i,
+  /^(?:Free )?English Conversation Group\b/i,
   // A Christmas party band, a construction industry event, an ecstatic dance
   // night, a children's Christmas concert and an evening of songs, none of
   // them screenings
