@@ -686,6 +686,8 @@ const nonFilmEvents = [
   /^Book Launch: Max Long\b/i,
   /^World Briefing \d{4} hosted by\b/i,
   /^Toybox Takeover: New Years Eve\b/i,
+  // A training session held at the venue, not a screening
+  /^Visual Impairment Awareness Training$/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>

@@ -336,6 +336,7 @@ const knownRemovablePhrases = [
   "a special london screening",
   "Vagabond Special Screening",
   "Special Screening & Q&A",
+  "A Valentine's Weekend Film Screening & Author Q&A",
   "Special Screening in London!",
   "Special Screening Evening",
   // Ahead of "special screening", which would otherwise take the end of it
