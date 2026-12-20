@@ -307,6 +307,9 @@ function normalizeTitle(title, options) {
     ["FREE Screening - ", "Free Screening: "],
     ["Crafty Movie Night - ", "Crafty Movie Night: "],
     ["AIA UK Movie Night - ", "AIA UK Movie Night: "],
+    // St Mary-at-Finchley bills each night as "Silent Movie Night -<programme>",
+    // with no space after the dash, which otherwise cut the title to "silent"
+    [/^Silent Movie Night\s*-\s*/i, "Silent Movie Night: "],
     // The bracket is part of the title, not a note to cut it at
     ["Being [More Than] Human", "Being More Than Human"],
     ["Girlguiding Screening - ", "Girlguiding Screening: "],
