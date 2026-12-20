@@ -361,6 +361,7 @@ const knownRemovablePhrases = [
   "FILM NIGHTS at The Source",
   "Film Screening in London",
   "Film Screening in Tottenham",
+  "Leytonstone film screening",
   "screening in Tottenham",
   "Film Screening and Maker's Market",
   "Film Screening & Producer Q&A",

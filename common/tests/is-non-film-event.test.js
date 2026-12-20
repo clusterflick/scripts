@@ -416,6 +416,8 @@ describe("isNonFilmEvent", () => {
       "Самая последняя экскурсия на выставку «Фрида: рождение иконы» в Tate Modern",
     ],
     ["FREE Santa Meet and Greet  at Tower Bridge Collective"],
+    ["Longform Script Intensive (Wednesday & Friday)"],
+    ["One-off Collaborative Sessions (Wednesdays, 9am-1pm)"],
   ])("flags '%s' as a non-film event", (title) => {
     expect(isNonFilmEvent({ title })).toBe(true);
   });
