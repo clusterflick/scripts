@@ -695,6 +695,10 @@ const nonFilmEvents = [
   /^Aperture & Depth of Field\b/i,
   /^Самая последняя экскурсия на выставку /i,
   /^FREE Santa Meet and Greet\b/i,
+  // A writing course and a drop-in studio session, billed with the days they
+  // run on, neither of them screenings
+  /^Longform Script Intensive\b/i,
+  /^One-off Collaborative Sessions\b/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>
