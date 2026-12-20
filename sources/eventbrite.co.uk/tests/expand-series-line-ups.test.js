@@ -10,6 +10,7 @@ const {
 const griffin = require("./fixtures/griffin-halloween.json");
 const diasporic = require("./fixtures/ual-diasporic-films.json");
 const westbourne = require("./fixtures/westbourne-grove-film-club.json");
+const pushkin = require("./fixtures/pushkin-house-philosophy-and-cinema.json");
 
 // As with expand-line-up-events.test.js, the parser is exercised directly
 // against a captured event page and the series' sessions rather than through
@@ -51,6 +52,10 @@ describe("expand-series-line-ups", () => {
 
     it("recognises a session of Westbourne Grove Film Club", () => {
       expect(getLineUpSeriesId(westbourne.details)).toBe("2003352795139");
+    });
+
+    it("recognises a session of Philosophy and Cinema Encounters", () => {
+      expect(getLineUpSeriesId(pushkin.details)).toBe("1998534888651");
     });
 
     it("copes with an event whose page could not be read", () => {
@@ -416,6 +421,60 @@ describe("expand-series-line-ups", () => {
           extra,
         ]),
       ).toThrow(/Expected one line-up entry for the Fri Nov 06 2026 session/);
+    });
+  });
+
+  describe("expandSeriesLineUp with a paragraph per night", () => {
+    const expand = (details = pushkin.details, sessions = pushkin.sessions) =>
+      expandSeriesLineUp(pushkin.event, details, sessions);
+
+    it("expands Philosophy and Cinema Encounters into one showing per night", () => {
+      const output = expand();
+
+      expect(output.map(({ title }) => title)).toEqual([
+        "Five Easy Pieces",
+        "Two-Lane Blacktop",
+        "Will Success Spoil Rock Hunter?",
+        "The Swimmer",
+      ]);
+      expect(
+        output.map(({ performances: [performance] }) =>
+          new Date(performance.time).toISOString(),
+        ),
+      ).toEqual([
+        "2027-02-18T18:00:00.000Z",
+        "2027-03-25T18:00:00.000Z",
+        "2027-04-22T17:00:00.000Z",
+        "2027-05-20T17:00:00.000Z",
+      ]);
+
+      const data = clone(output).map(removeMatchingHints).map(addTestCategory);
+      expect(schemaValidate(data)).toBe(true);
+      expect(data).toMatchSnapshot();
+    });
+
+    it("takes the film's year, and keeps the night's reading as its note", () => {
+      const [fiveEasyPieces] = expand();
+
+      expect(fiveEasyPieces.overview.year).toBe("1970");
+      expect(fiveEasyPieces.performances[0].notes).toBe(
+        "Hannah Arendt’s The Human Condition",
+      );
+    });
+
+    it("passes over the paragraphs that aren't a night of the line-up", () => {
+      expect(expand()).toHaveLength(pushkin.sessions.length);
+    });
+
+    it("throws when a paragraph's month doesn't match its session", () => {
+      const details = withDescription(
+        (text) => text.replace("18 February 2027", "18 January 2027"),
+        pushkin,
+      );
+
+      expect(() => expand(details)).toThrow(
+        /Expected one line-up entry for the Thu Feb 18 2027 session/,
+      );
     });
   });
 });

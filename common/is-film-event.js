@@ -50,6 +50,15 @@ const FILM_KEYWORDS = [
   // "screening" - RepCinema listed The Well Walk Theatre's Chaplin shorts with
   // live score (14-15 November 2026) and none reached us.
   "silent film",
+  // The same night billed as a "movie": St Mary-at-Finchley's "Comedy Night at
+  // the Silent Movies: Safety Last!" (January 2026) says neither "film" nor
+  // "screening". Singular, so it covers "silent movies" too.
+  "silent movie",
+  // Singular, so it covers "movie nights" too. A restaurant or bar running a
+  // weekly film night bills it as a "movie night" and often names neither a
+  // film nor a screening - The Black Kitchen's Thursday "Movie Night" was
+  // dropped for it.
+  "movie night",
 ];
 
 /**
