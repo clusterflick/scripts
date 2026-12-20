@@ -12,6 +12,8 @@ describe("isFilmEvent", () => {
     ["Join us for a brilliant double-bill exploring coming of age"],
     ["Silent films with live music for kids and grown-ups"],
     ["A silent film double programme, accompanied live on piano"],
+    ["The Black Kitchen Movie Night"],
+    ["Intimate movie nights every Thursday with free popcorn!"],
   ])("flags '%s' as a film event", (text) => {
     expect(isFilmEvent(text)).toBe(true);
   });

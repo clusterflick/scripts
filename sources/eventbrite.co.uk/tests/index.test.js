@@ -99,6 +99,7 @@ const mockVenuesAddedSinceFixtures = [
   "theoldtimberstore.co.uk",
   "timeand-space.co",
   "pushkinhouse.org",
+  "instagram.com-theblackkitchenldn",
 ];
 // A name added to a venue we already held does the same thing to the events
 // listed under it, so those names are held back too - by venue, as the venue
