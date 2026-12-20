@@ -1,7 +1,7 @@
 module.exports = {
   id: "setspace.uk",
   name: "SET Social",
-  alternativeNames: ["SET Social Peckham", "SET Space"],
+  alternativeNames: ["SET Social Peckham", "SET Space", "SET Peckham"],
   domain: "https://setspace.uk",
   socials: {
     letterboxd: null,

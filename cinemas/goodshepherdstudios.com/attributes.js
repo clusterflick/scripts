@@ -1,7 +1,7 @@
 module.exports = {
   id: "goodshepherdstudios.com",
   name: "Good Shepherd Studios",
-  alternativeNames: ["We Flock CIC"],
+  alternativeNames: ["We Flock CIC", "Good Shepherd Studios & Café"],
   domain: "https://www.goodshepherdstudios.com",
   socials: {
     letterboxd: null,
