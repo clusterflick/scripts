@@ -47,6 +47,12 @@ const LINE_UP_SERIES_IDS = [
   // months past the films it has announced.
   // https://www.eventbrite.co.uk/e/westbourne-grove-film-club-tickets-2003353189318
   "2003352795139",
+  // Pushkin House - the London School of Continental Philosophy's Philosophy
+  // and Cinema Encounters, a film each month from 18th February 2027, listed
+  // as a paragraph per night: "18 February 2027", then "Five Easy Pieces
+  // (1970) and Hannah Arendt's The Human Condition".
+  // https://www.eventbrite.com/e/philosophy-and-cinema-encounters-tickets-2006727089745
+  "1998534888651",
 ];
 
 const DAY_NAMES = [
@@ -96,6 +102,19 @@ const MONTH_NAMES = [
   "november",
   "december",
 ];
+
+// "<p>18 February 2027<br><em>Five Easy Pieces</em> (1970) and Hannah
+// Arendt's <em>The Human Condition</em></p>", a paragraph per night with its
+// date on a line of its own. The year is optional, since the sessions supply
+// it.
+const PARAGRAPH = /<p>(.*?)<\/p>/gis;
+const LINE_BREAK = /<br\s*\/?>/i;
+const PARAGRAPH_DATE = /^(\d{1,2})(?:st|nd|rd|th)?\s+(\p{L}+)(?:\s+\d{4})?$/u;
+
+// "Five Easy Pieces (1970) and Hannah Arendt's The Human Condition" - the
+// film, then what the night pairs it with, which is billing for that night
+// rather than part of the film's name.
+const TITLE_WITH_YEAR_AND_PAIRING = /^(.+?)\s*\((\d{4})\)\s+and\s+(.+)$/s;
 
 // "MISSISSIPPI MASALA (1991) - The vibrant cultures..." - the year and the
 // synopsis are optional, as a night whose film is still to be announced reads
@@ -185,38 +204,88 @@ function parseListLineUp(markup) {
     if (!entry) return lineUp;
 
     const { day, month, dayName, note, remainder } = entry;
-    const withYear = remainder.match(TITLE_WITH_YEAR);
-    const withSynopsis = remainder.match(TITLE_WITH_SYNOPSIS);
-    const [title, year, synopsis] = withYear
-      ? [withYear[1], withYear[2], withYear[3]]
-      : withSynopsis
-        ? [withSynopsis[1], undefined, withSynopsis[2]]
-        : [remainder, undefined, undefined];
-
     return lineUp.concat({
       line,
       day,
       month,
       dayName,
       note,
-      // Asterisks are the organiser's emphasis, not part of what the night is
-      // called.
-      title: title.replace(/^\*+|\*+$/g, "").trim(),
-      year,
-      synopsis: synopsis?.trim() || undefined,
+      ...readEntryTitle(remainder),
     });
   }, []);
 }
 
 /**
- * The line-up the description gives, in whichever of the two forms it is
- * written: a line per night naming its day ("Monday 26th: The Craft"), or a
- * list item per night naming its date ("07/10, Mississippi Masala (1991)").
+ * The film a night of a dated line-up names, with its year and synopsis where
+ * the entry gives them.
+ */
+function readEntryTitle(remainder) {
+  const withYear = remainder.match(TITLE_WITH_YEAR);
+  const withSynopsis = remainder.match(TITLE_WITH_SYNOPSIS);
+  const [title, year, synopsis] = withYear
+    ? [withYear[1], withYear[2], withYear[3]]
+    : withSynopsis
+      ? [withSynopsis[1], undefined, withSynopsis[2]]
+      : [remainder, undefined, undefined];
+
+  return {
+    // Asterisks are the organiser's emphasis, not part of what the night is
+    // called.
+    title: title.replace(/^\*+|\*+$/g, "").trim(),
+    year,
+    synopsis: synopsis?.trim() || undefined,
+  };
+}
+
+/**
+ * A line-up written as a paragraph per night, its date on the first line and
+ * its film on the second. Paragraphs of any other shape are the rest of the
+ * description and are passed over.
+ */
+function parseParagraphLineUp(markup) {
+  return [...markup.matchAll(PARAGRAPH)].reduce((lineUp, [, paragraph]) => {
+    const lines = paragraph.split(LINE_BREAK).map((line) =>
+      sanitizeRichText(line.replace(/<[^>]+>/g, ""))
+        .replace(/\s+/g, " ")
+        .trim(),
+    );
+    if (lines.length !== 2) return lineUp;
+
+    const [dateLine, remainder] = lines;
+    const date = dateLine.match(PARAGRAPH_DATE);
+    if (!date || !remainder) return lineUp;
+    const month = MONTH_NAMES.indexOf(basicNormalize(date[2]));
+    if (month === -1) return lineUp;
+
+    const withPairing = remainder.match(TITLE_WITH_YEAR_AND_PAIRING);
+    return lineUp.concat({
+      line: `${dateLine} ${remainder}`,
+      day: parseInt(date[1], 10),
+      month,
+      ...(withPairing
+        ? {
+            title: withPairing[1].trim(),
+            year: withPairing[2],
+            note: withPairing[3].trim(),
+          }
+        : readEntryTitle(remainder)),
+    });
+  }, []);
+}
+
+/**
+ * The line-up the description gives, in whichever of the three forms it is
+ * written: a line per night naming its day ("Monday 26th: The Craft"), a list
+ * item per night naming its date ("07/10, Mississippi Masala (1991)"), or a
+ * paragraph per night with its date on a line of its own.
  */
 function parseLineUp(details) {
   const dayNameLineUp = parseDayNameLineUp(getEventDescription(details));
   if (dayNameLineUp.length > 0) return dayNameLineUp;
-  return parseListLineUp(getDescriptionMarkup(details));
+  const markup = getDescriptionMarkup(details);
+  const listLineUp = parseListLineUp(markup);
+  if (listLineUp.length > 0) return listLineUp;
+  return parseParagraphLineUp(markup);
 }
 
 /**
