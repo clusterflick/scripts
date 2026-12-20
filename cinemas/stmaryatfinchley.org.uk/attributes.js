@@ -6,11 +6,11 @@ module.exports = {
   socials: {
     letterboxd: null,
     twitter: "StMarysFinchley",
-    instagram: null,
+    instagram: "stmaryatfinchley",
   },
   url: "https://stmaryatfinchley.org.uk/category/events/",
   address: "26 Hendon Lane, Finchley, London, N3 1TR, UK",
-  geo: { lat: 51.5996475, lon: -0.1976216 },
+  geo: { lat: 51.599656591885555, lon: -0.1976236696990476 },
   structure: "solo",
   type: "Place of Worship",
   programming: "host",

@@ -9,9 +9,9 @@ module.exports = {
   },
   // The screenings we carry are the London School of Continental Philosophy's
   // Philosophy and Cinema Encounters, whose page carries the programme
-  url: "https://www.lscp.co.uk/film-screenings-london",
+  url: "https://www.pushkinhouse.org/events",
   address: "5a Bloomsbury Square, London, WC1A 2TA, UK",
-  geo: { lat: 51.5182666, lon: -0.1230285 },
+  geo: { lat: 51.518251102731156, lon: -0.12302383189500508 },
   structure: "solo",
   type: "Cultural Centre",
   programming: "host",
