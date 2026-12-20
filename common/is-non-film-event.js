@@ -688,6 +688,13 @@ const nonFilmEvents = [
   /^Toybox Takeover: New Years Eve\b/i,
   // A training session held at the venue, not a screening
   /^Visual Impairment Awareness Training$/i,
+  // A medical training course, a photography class, a gallery tour (in
+  // Russian: "the very last tour of the exhibition 'Frida: The Making of an
+  // Icon' at Tate Modern") and a Santa meet and greet, none of them screenings
+  /^Haematological Malignancy Diagnostic Service\b/i,
+  /^Aperture & Depth of Field\b/i,
+  /^Самая последняя экскурсия на выставку /i,
+  /^FREE Santa Meet and Greet\b/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>
