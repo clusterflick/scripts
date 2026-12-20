@@ -410,6 +410,12 @@ describe("isNonFilmEvent", () => {
     ["World Briefing 2027 hosted by Anna Foster"],
     ["Toybox Takeover: New Years Eve at The Griffin"],
     ["Visual Impairment Awareness Training"],
+    ["Haematological Malignancy Diagnostic Service (HMDS) Course"],
+    ["Aperture & Depth of Field - Get to know your camera like a Pro Series"],
+    [
+      "Самая последняя экскурсия на выставку «Фрида: рождение иконы» в Tate Modern",
+    ],
+    ["FREE Santa Meet and Greet  at Tower Bridge Collective"],
   ])("flags '%s' as a non-film event", (title) => {
     expect(isNonFilmEvent({ title })).toBe(true);
   });
