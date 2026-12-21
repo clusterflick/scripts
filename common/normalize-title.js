@@ -2396,6 +2396,9 @@ function normalizeTitle(title, options) {
     ["Garde-à-vous + ", "Garde-à-vous & "],
     ["L'Abondance + ", "L'Abondance & "],
     ["Nearly a Century + ", "Nearly a Century & "],
+    // A stray "U" after the bracketed certificate ("'Born Yesterday' (1950)
+    // (15) U"), which otherwise keeps the certificate in the title too
+    [/(\((?:u|pg|12a?|15|18)\))\s+u$/i, "$1"],
   ];
 
   corrections.forEach(([phrase, replacement]) => {
