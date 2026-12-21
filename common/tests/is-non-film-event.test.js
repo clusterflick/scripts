@@ -418,6 +418,14 @@ describe("isNonFilmEvent", () => {
     ["FREE Santa Meet and Greet  at Tower Bridge Collective"],
     ["Longform Script Intensive (Wednesday & Friday)"],
     ["One-off Collaborative Sessions (Wednesdays, 9am-1pm)"],
+    ["HARRY ROBINSON"],
+    ["CARABAO CUP FINAL FANPARK"],
+    [
+      "From Screen to Scroll: What Happens to the Craft When Broadcast Goes Social",
+    ],
+    ["Hopscotch Comedy | 1st & 3rd Wednesdays – Pro Act / New Material Comedy"],
+    ["Iso Illuminated - Get to know your camera like a Pro Workshop series"],
+    ["Non-alcoholic aperitif tasting, cocktails + pop-up shopping"],
   ])("flags '%s' as a non-film event", (title) => {
     expect(isNonFilmEvent({ title })).toBe(true);
   });

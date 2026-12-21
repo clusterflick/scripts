@@ -699,6 +699,14 @@ const nonFilmEvents = [
   // run on, neither of them screenings
   /^Longform Script Intensive\b/i,
   /^One-off Collaborative Sessions\b/i,
+  // A talk, a cup final fan park, a comedy night, a photography workshop, a
+  // drinks tasting and a billing with no film named, none of them screenings
+  /^HARRY ROBINSON$/i,
+  /^CARABAO CUP FINAL FANPARK$/i,
+  /^From Screen to Scroll: What Happens to the Craft\b/i,
+  /^Hopscotch Comedy\b/i,
+  /^Iso Illuminated - Get to know your camera\b/i,
+  /^Non-alcoholic aperitif tasting\b/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>
