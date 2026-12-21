@@ -180,6 +180,8 @@ const knownRemovablePhrases = [
   ": Hippo-licious",
   ": The Sneakers",
   ": Film with Q&A",
+  // Ahead of ": Fundraiser", which would otherwise leave the cause behind
+  "Fundraiser for The Food Chain",
   ": Fundraiser & Conversation",
   ": Fundraiser",
   ": Porridge Radio",
@@ -2119,6 +2121,11 @@ const knownRemovablePhrases = [
   // otherwise lose these words and keep the rest of their phrase.
   "Screening & Q&A",
   "– Girls will be Boys Season",
+  // The French title ahead of the English one ("L'enfant du carnaval/The
+  // Child of the Carnival (1921)"), which leaves the title TheMovieDB lists
+  "L'enfant du carnaval/",
+  "Peau de pêche/",
+  "Public screening",
 ];
 
 module.exports = knownRemovablePhrases;
