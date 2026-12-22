@@ -26,6 +26,11 @@ const hoxtonData = require("./fixtures/artotel-hoxton.json");
 // film. Every film on a date was being listed at the first ticket's time.
 const hoxtonFilmNamedData = require("./fixtures/artotel-hoxton-film-named-tickets.json");
 
+// The King's Arms Wandsworth's Sunday movie night, as retrieved on 22nd December
+// 2026. It is listed with no ticket types on any date, so there is no ticket to
+// take a time from and all 49 dates were being dropped.
+const kingsArmsData = require("./fixtures/kings-arms-wandsworth.json");
+
 // As held in cinemas/artotel.com-hoxton/attributes.js
 const hoxtonCinema = {
   name: "Art'otel London Hoxton",
@@ -76,6 +81,13 @@ const cinema = {
   geo: { lat: 51.480696871163154, lon: -0.14555423787954186 },
 };
 
+// As held in cinemas/kingsarmswandsworth.co.uk/attributes.js
+const kingsArmsCinema = {
+  name: "The King's Arms Wandsworth",
+  address: "94-96 Wandsworth High Street, London, SW18 4LB, UK",
+  geo: { lat: 51.4572637, lon: -0.1941769 },
+};
+
 describe("findEvents", () => {
   it("gives one event to a screening whose ticket types spell the film differently", async () => {
     readJSON.mockImplementation(() => data);
@@ -116,5 +128,37 @@ describe("findEvents", () => {
 
     const showingIds = events.map(({ showingId }) => showingId);
     expect(new Set(showingIds).size).toBe(showingIds.length);
+  });
+
+  it("times an occurrence with no ticket types from the occurrence itself", async () => {
+    readJSON.mockImplementation(() => kingsArmsData);
+
+    const events = await findEvents(kingsArmsCinema);
+
+    expect(events).toHaveLength(1);
+    const [{ title }] = events;
+    expect(title).toBe("Movie Night @ The King's Arms Wandsworth");
+
+    const times = getScreenings(events)[title];
+    expect(times).toHaveLength(49);
+    expect(times[0]).toBe("2026-12-27 18:00");
+    expect(times.at(-1)).toBe("2027-11-28 18:00");
+  });
+
+  it("leaves out an occurrence whose tickets are no longer on sale", async () => {
+    // Sold out or past its sell-by time, an occurrence also comes back with no
+    // ticket types, but with the tickets it once had still counted
+    const closedData = structuredClone(kingsArmsData);
+    const [{ designmynight_id: eventId }] = closedData.movieListPages;
+    closedData.moviePages[eventId].occurrences[0].total_tickets_ever_available =
+      90;
+    readJSON.mockImplementation(() => closedData);
+
+    const [{ title, performances }] = await findEvents(kingsArmsCinema);
+
+    expect(performances).toHaveLength(48);
+    expect(getScreenings([{ title, performances }])[title][0]).toBe(
+      "2027-01-03 18:00",
+    );
   });
 });
