@@ -2126,6 +2126,7 @@ const knownRemovablePhrases = [
   "L'enfant du carnaval/",
   "Peau de pêche/",
   "Public screening",
+  "Day of the Underdog",
 ];
 
 module.exports = knownRemovablePhrases;
