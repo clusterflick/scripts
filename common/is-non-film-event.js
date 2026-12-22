@@ -707,6 +707,11 @@ const nonFilmEvents = [
   /^Hopscotch Comedy\b/i,
   /^Iso Illuminated - Get to know your camera\b/i,
   /^Non-alcoholic aperitif tasting\b/i,
+  // A Haitian Independence Day celebration of food and dance, not a screening
+  /^SOUP & SWAY - HAITIAN INDEPENDENCE CELEBRATION\b/i,
+  // A numbered series, billed with whoever each night is with ("Off Record
+  // 001: Marco Vianello"), none of them screenings
+  /^Off Record \d{3}:/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>

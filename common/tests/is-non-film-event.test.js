@@ -67,6 +67,8 @@ describe("isNonFilmEvent", () => {
     ],
     ["Ocean Film Festival World Tour: 22 OCT - Early Dinner Reservation"],
     ["Conferencing 4 Hour"],
+    ["SOUP & SWAY - HAITIAN INDEPENDENCE CELEBRATION (FREEDOM SOUP + KONPA)"],
+    ["Off Record 001: Marco Vianello"],
     ["Loncon Creative Singing Diva singing course showcase"],
     ["JOHNNIE WALKER PRESENTS R&B THURSDAYS:  KASH/PHARXOH"],
     ["LIVE CONCERT: GYPSY DYNAMITE"],
