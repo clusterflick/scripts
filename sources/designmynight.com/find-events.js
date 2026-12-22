@@ -134,10 +134,11 @@ const getMovieTitleKey = (movieTitle) =>
 
 /**
  * Whether an occurrence never had a ticket to sell. An empty `ticket_types`
- * doesn't say so on its own: one that has sold out, or whose sales have closed,
- * comes back empty too, and those are not listed. The King's Arms Wandsworth's
- * weekly movie night is the other kind - 49 dates, none with a ticket ever on
- * offer - and all of them were being dropped.
+ * doesn't say so on its own: one whose online sales have closed comes back empty
+ * too, and is not listed. (One that has sold out normally keeps its ticket
+ * types, and is listed as sold out.) The King's Arms Wandsworth's weekly movie
+ * night never had any - 49 dates, none with a ticket ever on offer - and all of
+ * them were being dropped.
  */
 const isUnticketed = (occurrence) =>
   occurrence.ticket_types.length === 0 &&

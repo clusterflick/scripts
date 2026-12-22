@@ -146,8 +146,8 @@ describe("findEvents", () => {
   });
 
   it("leaves out an occurrence whose tickets are no longer on sale", async () => {
-    // Sold out or past its sell-by time, an occurrence also comes back with no
-    // ticket types, but with the tickets it once had still counted
+    // Once its online sales close, an occurrence also comes back with no ticket
+    // types, but with the tickets it once had still counted
     const closedData = structuredClone(kingsArmsData);
     const [{ designmynight_id: eventId }] = closedData.movieListPages;
     closedData.moviePages[eventId].occurrences[0].total_tickets_ever_available =
