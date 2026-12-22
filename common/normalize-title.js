@@ -233,6 +233,7 @@ function normalizeTitle(title, options) {
     [/\bCBeebies Panto \d{4}\b/i, "CBeebies Panto"],
     ["Ex Libris - ", "Ex Libris: "],
     ["Phoenix Classics - ", "Phoenix Classics: "],
+    ["LSFF x Blinkink - ", "LSFF x Blinkink: "],
     ["Dovzhenko. The First Look", "Dovzhenko. First Sight"],
     ["Dovzhenko. First Look", "Dovzhenko. First Sight"],
     ["Bison - ", "Bison: "],

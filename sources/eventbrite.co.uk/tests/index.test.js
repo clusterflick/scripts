@@ -101,6 +101,12 @@ const mockVenuesAddedSinceFixtures = [
   "pushkinhouse.org",
   "theblackkitchen.co.uk",
   "stmaryatfinchley.org.uk",
+  "padelsocial.club-paddington",
+  "padelsocial.club-earls-court",
+  "padelsocial.club-the-o2",
+  "ridleyroadmarketbar.com",
+  "kingsarmswandsworth.co.uk",
+  "blinkink.co.uk",
 ];
 // A name added to a venue we already held does the same thing to the events
 // listed under it, so those names are held back too - by venue, as the venue
