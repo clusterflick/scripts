@@ -10,7 +10,7 @@ module.exports = {
   url: "https://www.blinkink.co.uk",
   address:
     "Unit 1, Tramways House, 377 Camden Road, Holloway, London, N7 0SH, UK",
-  geo: { lat: 51.5558194, lon: -0.1183374 },
+  geo: { lat: 51.555828959056996, lon: -0.11833667234328192 },
   structure: "solo",
   type: "Creative Space",
   programming: "host",

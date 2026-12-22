@@ -10,7 +10,7 @@ module.exports = {
   },
   url: "https://padelsocial.club/pages/earls-court",
   address: "Empress Place, London, SW6 1TT, UK",
-  geo: { lat: 51.4871784, lon: -0.1975662 },
+  geo: { lat: 51.487496110781166, lon: -0.1978337013393357 },
   structure: "group",
   groupName: "Padel Social Club",
   type: "Other",
