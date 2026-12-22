@@ -5,6 +5,7 @@ module.exports = {
     "Town House",
     "Town House Building",
     "5th Floor, Town House Building",
+    "Studio Theatre Townhouse",
   ],
   domain: "https://www.kingston.ac.uk",
   socials: {

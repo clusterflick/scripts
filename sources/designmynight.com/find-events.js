@@ -133,6 +133,34 @@ const getMovieTitleKey = (movieTitle) =>
   slugify(basicNormalize(movieTitle), { strict: true });
 
 /**
+ * Whether an occurrence never had a ticket to sell. An empty `ticket_types`
+ * doesn't say so on its own: one whose online sales have closed comes back empty
+ * too, and is not listed. (One that has sold out normally keeps its ticket
+ * types, and is listed as sold out.) The King's Arms Wandsworth's weekly movie
+ * night never had any - 49 dates, none with a ticket ever on offer - and all of
+ * them were being dropped.
+ */
+const isUnticketed = (occurrence) =>
+  occurrence.ticket_types.length === 0 &&
+  occurrence.total_tickets_ever_available === 0;
+
+const isListed = (occurrence) =>
+  !occurrence.cancelled &&
+  (occurrence.ticket_types.length > 0 || isUnticketed(occurrence));
+
+/**
+ * When an occurrence starts and ends. The tickets say where there are any,
+ * since films sharing an occurrence each have their own time on their own
+ * ticket; an unticketed one has only the occurrence's own times.
+ */
+function getOccurrenceTimes(occurrence) {
+  const { start_time: startTime, end_time: endTime } = isUnticketed(occurrence)
+    ? occurrence
+    : occurrence.ticket_types[0];
+  return { startTime, endTime };
+}
+
+/**
  * Check if occurrences contain multiple different movies based on ticket names
  */
 function extractMovieGroupsFromOccurrences(occurrences) {
@@ -231,18 +259,12 @@ function convertDesignMyNightEvent(
   const eventUrl = `${listingUrl}#:~:text=${encodeURIComponent(title)}`;
 
   // Calculate duration for each occurrence to check if they're consistent
-  const durations = occurrences
-    .filter(
-      ({ cancelled, ticket_types: ticketTypes }) =>
-        !cancelled && ticketTypes.length > 0,
-    )
-    .map((occurrence) => {
-      const startTime = occurrence.ticket_types[0].start_time;
-      const endTime = occurrence.ticket_types[0].end_time;
-      const startDateTime = parseDateTime(occurrence.date, startTime);
-      const endDateTime = parseDateTime(occurrence.end_date, endTime);
-      return differenceInMinutes(endDateTime, startDateTime);
-    });
+  const durations = occurrences.filter(isListed).map((occurrence) => {
+    const { startTime, endTime } = getOccurrenceTimes(occurrence);
+    const startDateTime = parseDateTime(occurrence.date, startTime);
+    const endDateTime = parseDateTime(occurrence.end_date, endTime);
+    return differenceInMinutes(endDateTime, startDateTime);
+  });
 
   // Only include duration if all occurrences have the same duration
   const uniqueDurations = [...new Set(durations)];
@@ -251,29 +273,19 @@ function convertDesignMyNightEvent(
       ? uniqueDurations[0]
       : undefined;
 
-  const performances = occurrences
-    .filter(
-      ({ cancelled, ticket_types: ticketTypes }) =>
-        !cancelled && ticketTypes.length > 0,
-    )
-    .map((occurrence) => {
-      const {
-        date: startDate,
-        is_sold_out: soldOut,
-        ticket_types,
-      } = occurrence;
-
-      const startTime = ticket_types[0].start_time;
-      const date = parseDateTime(startDate, startTime);
-      return createPerformance({
-        date,
-        url: eventUrl,
-        status: { soldOut },
-        accessibility: createAccessibility(title, {}, listingData?.excerpt),
-        format: createFormat(title, {}, listingData?.excerpt),
-        occasions: createOccasions(title, {}, listingData?.excerpt, { date }),
-      });
+  const performances = occurrences.filter(isListed).map((occurrence) => {
+    const { date: startDate, is_sold_out: soldOut } = occurrence;
+    const { startTime } = getOccurrenceTimes(occurrence);
+    const date = parseDateTime(startDate, startTime);
+    return createPerformance({
+      date,
+      url: eventUrl,
+      status: { soldOut },
+      accessibility: createAccessibility(title, {}, listingData?.excerpt),
+      format: createFormat(title, {}, listingData?.excerpt),
+      occasions: createOccasions(title, {}, listingData?.excerpt, { date }),
     });
+  });
 
   // Generate a unique showing ID - if we have a movie title, include the key it
   // was grouped by in the hash

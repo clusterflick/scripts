@@ -897,6 +897,8 @@ const knownRemovablePhrases = [
   "Deeper Into Movies:",
   "Drink-Along Movie Night",
   "Halloween Movie Night",
+  // Ahead of "Movie Nights", which would leave "Winter" on the film
+  "Winter Movie Nights:",
   "Movie Night and Party",
   "Movie Nights",
   "Movie Night",
@@ -1568,6 +1570,7 @@ const knownRemovablePhrases = [
   // After every "<name> Community Cinema:" entry, which would otherwise lose
   // the series name and keep the name in front of it.
   "LSFF x Nunhead Community Cinema:",
+  "LSFF x Blinkink:",
   "Community Cinema:",
   "The New Black Film Collective x Sky:",
   "Underseen David Lean:",
