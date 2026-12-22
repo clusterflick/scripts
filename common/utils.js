@@ -1474,6 +1474,7 @@ module.exports = {
   fetchWin1252Text,
   fetchJson,
   getText,
+  describePageContent,
   assertSelector,
   getListingLinks,
   createPerformance,

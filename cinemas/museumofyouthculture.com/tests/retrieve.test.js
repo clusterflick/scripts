@@ -42,6 +42,10 @@ describe("museum of youth culture retrieve when the site is suspended", () => {
     setToday("2026-07-11");
     fetchText.mockResolvedValue(suspendedPage);
     await expect(retrieve()).rejects.toThrow("No Upcoming Events heading");
+    // The log has to say what was served instead of the listings.
+    expect(consoleLog()).toHaveBeenCalledWith(
+      expect.stringContaining("Title: Account Suspended"),
+    );
   });
 
   (closure ? it : it.skip)(
