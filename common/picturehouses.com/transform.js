@@ -54,6 +54,21 @@ function getSynopsis(data) {
   return getText($(".synopsisDiv"));
 }
 
+// A festival hiring the screen is credited only in the blurb, mid-sentence:
+// "... Liberating Cinema UK, a presentation of Serbian Film Festival UK: III.
+// Edition in partnership with ..." (Finsbury Park). getPresenterNote reads a
+// credit only at the start of the text, so it misses this. The name is a run of
+// capitalised words that must include "Festival", since event cinema can as
+// easily be "a presentation of" the work itself ("... of Mozart's Don
+// Giovanni").
+const FESTIVAL_CREDIT_PATTERN =
+  /\ba presentation of (?:the )?((?:[A-Z][^\s.,;:!?]*\s+)*Festival(?:\s+[A-Z0-9][^\s.,;:!?]*)*)/;
+
+function getFestivalNotes(synopsis) {
+  const match = synopsis.match(FESTIVAL_CREDIT_PATTERN);
+  return match ? [`Presented by ${match[1]}`] : [];
+}
+
 // `SoldoutStatus` is a four-state flag. Picturehouse's own film page shows
 // "SELLING FAST" for 1, "LAST FEW" for 3 and "SOLD OUT" for 2, and the seat
 // counts agree: 0 has 25+ seats left, 1 has 5-24, 3 has 2-4, 2 has none. 3 was
@@ -103,6 +118,7 @@ async function transform(
       });
 
       const synopsis = getSynopsis(moviePage);
+      const festivalNotes = getFestivalNotes(synopsis);
 
       const transformedMovie = {
         showingId: generateShowingId(attributes, id),
@@ -157,6 +173,7 @@ async function transform(
             date,
             screen: showing.ScreenName,
             notesList: [
+              ...festivalNotes,
               ...stripNoteLabels(
                 showingAttributes
                   .filter(
