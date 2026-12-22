@@ -1,5 +1,6 @@
 const cheerio = require("cheerio");
 const { parse } = require("date-fns");
+const { describePageContent } = require("../../common/utils");
 
 const HEADER =
   /^(\d{2}\.\d{2}\.\d{2})\s*\|\s*(\d{1,2})(?:[.:](\d{2}))?\s*(am|pm)?\s*(?:-\s*(\d{1,2})(?:[.:]\d{2})?\s*(am|pm))?$/i;
@@ -54,6 +55,11 @@ const parseEvents = (html) => {
     .toArray()
     .find((h2) => collapse($(h2).text()).toUpperCase() === "UPCOMING EVENTS");
   if (!heading) {
+    // Some GitHub runners have been sent a 200 that isn't this page (21 and 22
+    // December 2026), so say what arrived.
+    console.log(
+      `Page content at failure (${html.length} characters), snippet:\n\n-----\n${describePageContent($, html)}\n-----`,
+    );
     throw new Error("No Upcoming Events heading found - has the page changed?");
   }
 
