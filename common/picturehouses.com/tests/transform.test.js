@@ -75,3 +75,59 @@ describe("Picturehouse transform sold out status", () => {
     );
   });
 });
+
+describe("Picturehouse transform festival credit", () => {
+  const getNotes = async (synopsis) => {
+    const [movie] = await transform(
+      attributes,
+      {
+        movieListPage: {
+          movies: [
+            {
+              Title: "I Even Met Happy Gypsies at 60 + Introduction",
+              ScheduledFilmId: FILM_ID,
+              RunTime: "94",
+              Rating: "15",
+              TrailerUrl: "",
+              show_times: [
+                {
+                  ...showing("122686", "0"),
+                  attributes: [
+                    {
+                      attribute: "Ad Free",
+                      attribute_full: "Ad and Trailer Free",
+                      description: "No advertisements will play.",
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+        moviePages: {
+          [FILM_ID]: `<div class='synopsisDiv'>${synopsis}</div>`,
+        },
+      },
+      {},
+    );
+    return movie.performances[0].notes;
+  };
+
+  it("notes the festival the blurb credits the screening to", async () => {
+    await expect(
+      getNotes(
+        "The programme is curated and introduced by Dr Mina Radovic, Liberating Cinema UK, a presentation of Serbian Film Festival UK: III. Edition in partnership with Serbian Council of Great Britain.",
+      ),
+    ).resolves.toBe(
+      "Presented by Serbian Film Festival UK\nAd and Trailer Free",
+    );
+  });
+
+  it.each([
+    "A presentation of Mozart's Don Giovanni, a presentation of Mozart's Don Giovanni.",
+    "The film lands fresh off numerous awards on the film festival circuit.",
+    "Shown as a presentation of new work from the festival.",
+  ])("adds no note for %s", async (synopsis) => {
+    await expect(getNotes(synopsis)).resolves.toBe("Ad and Trailer Free");
+  });
+});
