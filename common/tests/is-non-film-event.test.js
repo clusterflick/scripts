@@ -428,6 +428,8 @@ describe("isNonFilmEvent", () => {
     ["Hopscotch Comedy | 1st & 3rd Wednesdays – Pro Act / New Material Comedy"],
     ["Iso Illuminated - Get to know your camera like a Pro Workshop series"],
     ["Non-alcoholic aperitif tasting, cocktails + pop-up shopping"],
+    ["Vision Board Workshop, London"],
+    ["Solo exhibition WOMEN BEHIND THE MOVING PICTURE"],
   ])("flags '%s' as a non-film event", (title) => {
     expect(isNonFilmEvent({ title })).toBe(true);
   });

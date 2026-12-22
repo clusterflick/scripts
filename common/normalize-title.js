@@ -2398,6 +2398,7 @@ function normalizeTitle(title, options) {
     ["L'Abondance + ", "L'Abondance & "],
     ["Nearly a Century + ", "Nearly a Century & "],
     ["Timmy's Seaside Rescue + ", "Timmy's Seaside Rescue & "],
+    ["My Father's Son, 2026, Dir. Elan Gamaker", "My Father's Son (2026)"],
     // A stray "U" after the bracketed certificate ("'Born Yesterday' (1950)
     // (15) U"), which otherwise keeps the certificate in the title too
     [/(\((?:u|pg|12a?|15|18)\))\s+u$/i, "$1"],
