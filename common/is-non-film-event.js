@@ -711,6 +711,13 @@ const nonFilmEvents = [
   // basicNormalize, which takes the comma out.
   /^Vision Board Workshop London$/i,
   /^Solo exhibition WOMEN BEHIND THE MOVING PICTURE$/i,
+  // Music nights, a New Year's Day party, a life drawing session and a billing
+  // with no film named, none of them screenings
+  /^EVERYONE LOVES SOUL\b/i,
+  /^JammRock$/i,
+  /^NYD - OLD SKOOL VS NEW SCHOOL PARTY\b/i,
+  /^Bledi 3ayn$/i,
+  /^MarkMakerz IRL: Alternative Life Drawing\b/i,
   // A Haitian Independence Day celebration of food and dance, not a screening
   /^SOUP & SWAY - HAITIAN INDEPENDENCE CELEBRATION\b/i,
   // A numbered series, billed with whoever each night is with ("Off Record
