@@ -2130,6 +2130,8 @@ const knownRemovablePhrases = [
   "Peau de pêche/",
   "Public screening",
   "Day of the Underdog",
+  "Cinema social Catholic in London",
+  "Andrej Šepetkovski's",
 ];
 
 module.exports = knownRemovablePhrases;
