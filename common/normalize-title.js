@@ -1850,6 +1850,7 @@ function normalizeTitle(title, options) {
     ["The Wrong Trousers + ", "The Wrong Trousers & "],
     [" - THE CALAMITY", ": THE CALAMITY"],
     [/Lolaki Video Club #\d{1,2} - /i, ""],
+    [/Mascara Film Club #\d{2}:/i, ""],
     // Time & Space's film club numbers its nights and names the film after
     // the number - "FILM CLUB #03: The Wood (1999)" - so the number goes,
     // leaving the "club" prefix rule to take the rest

@@ -430,6 +430,11 @@ describe("isNonFilmEvent", () => {
     ["Non-alcoholic aperitif tasting, cocktails + pop-up shopping"],
     ["Vision Board Workshop, London"],
     ["Solo exhibition WOMEN BEHIND THE MOVING PICTURE"],
+    ["EVERYONE LOVES SOUL – A Celebration of Soul Music | BOXPARK WEMBLEY"],
+    ["JammRock"],
+    ["NYD - OLD SKOOL VS NEW SCHOOL PARTY"],
+    ["Bledi 3ayn"],
+    ["MarkMakerz IRL: Alternative Life Drawing Q2"],
   ])("flags '%s' as a non-film event", (title) => {
     expect(isNonFilmEvent({ title })).toBe(true);
   });
