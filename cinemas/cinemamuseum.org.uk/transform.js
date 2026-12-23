@@ -15,6 +15,11 @@ const {
 } = require("../../common/utils");
 const attributes = require("./attributes");
 
+// The museum types the flag straight into the heading ("... Flicks (SOLD OUT)").
+// It has to be set apart from the title, by a bracket, a dash or leading it, so
+// "Almost sold out" and "Nirvana: Live! Tonight! Sold Out!!" aren't read as one.
+const SOLD_OUT_IN_HEADING = /(?:^|[([–—-])\s*sold out\b/i;
+
 function parseDate(dateString) {
   const longform = parse(dateString, "MMMM d, yyyy @ HH:mm", new Date(), {
     locale: enGB,
@@ -75,7 +80,9 @@ async function transform({ moviePages }, sourcedEvents) {
 
     const $title = $("#tribe-events-content h1");
     const suffix = getText($title.find("span"));
-    const soldOut = basicNormalize(suffix).includes("sold out");
+    const soldOut =
+      basicNormalize(suffix).includes("sold out") ||
+      SOLD_OUT_IN_HEADING.test(getText($title));
     const status = !soldOut ? undefined : { soldOut };
     $title.find("span").remove();
     const title = getText($title);
