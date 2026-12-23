@@ -707,6 +707,10 @@ const nonFilmEvents = [
   /^Hopscotch Comedy\b/i,
   /^Iso Illuminated - Get to know your camera\b/i,
   /^Non-alcoholic aperitif tasting\b/i,
+  // A workshop and an exhibition, neither of them screenings. Matched after
+  // basicNormalize, which takes the comma out.
+  /^Vision Board Workshop London$/i,
+  /^Solo exhibition WOMEN BEHIND THE MOVING PICTURE$/i,
   // A Haitian Independence Day celebration of food and dance, not a screening
   /^SOUP & SWAY - HAITIAN INDEPENDENCE CELEBRATION\b/i,
   // A numbered series, billed with whoever each night is with ("Off Record
