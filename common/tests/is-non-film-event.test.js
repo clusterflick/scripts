@@ -436,6 +436,9 @@ describe("isNonFilmEvent", () => {
     ["Bledi 3ayn"],
     ["MarkMakerz IRL: Alternative Life Drawing Q2"],
     ["Secret Sundaze....Every Sunday at Bojangles"],
+    ["Down to Funk presents: Back to the Groove"],
+    ["Life Drawing Classes at the Meeting House: May 2025 onwards"],
+    ["Tour: Behind the Scenes at The London Archives (Jan-Mar)"],
   ])("flags '%s' as a non-film event", (title) => {
     expect(isNonFilmEvent({ title })).toBe(true);
   });
