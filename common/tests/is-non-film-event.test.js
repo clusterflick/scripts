@@ -435,6 +435,7 @@ describe("isNonFilmEvent", () => {
     ["NYD - OLD SKOOL VS NEW SCHOOL PARTY"],
     ["Bledi 3ayn"],
     ["MarkMakerz IRL: Alternative Life Drawing Q2"],
+    ["Secret Sundaze....Every Sunday at Bojangles"],
   ])("flags '%s' as a non-film event", (title) => {
     expect(isNonFilmEvent({ title })).toBe(true);
   });
