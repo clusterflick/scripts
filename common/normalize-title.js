@@ -743,6 +743,12 @@ function normalizeTitle(title, options) {
     ],
     ["Demon Slayer-Infinity Castle", "Demon Slayer Infinity Castle"],
     ["Demon Slayer: The Movie -", "Demon Slayer "],
+    // The dash reads as the start of a billing, which drops the part of the
+    // title that says which Naruto film it is
+    [
+      "Naruto Shippuden: The Movie - Bonds",
+      "Naruto Shippuden the Movie: Bonds",
+    ],
     ["OCEAN: DAVID ATTENBOROUGH", "OCEAN WITH DAVID ATTENBOROUGH"],
     ["OCEAN WITH DAVID ATTENBOROUGH", "David Attenborough: Ocean"],
     [/(^|\s)Sylvanian Families$/i, " Sylvanian Families The Movie"],
@@ -1847,6 +1853,7 @@ function normalizeTitle(title, options) {
     [/ At The RA$/i, " at the Royal Academy of Arts"],
     ["Mamma Mia Party", "Mamma Mia"],
     ["Familier Touch", "Familiar Touch"],
+    ["Heriditary", "Hereditary"],
     ["The Wrong Trousers + ", "The Wrong Trousers & "],
     [" - THE CALAMITY", ": THE CALAMITY"],
     [/Lolaki Video Club #\d{1,2} - /i, ""],
