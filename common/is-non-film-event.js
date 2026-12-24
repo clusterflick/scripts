@@ -720,6 +720,11 @@ const nonFilmEvents = [
   /^MarkMakerz IRL: Alternative Life Drawing\b/i,
   // A weekly Sunday night at Bojangles, not a screening
   /^Secret Sundaze\b/i,
+  // A music night, a life drawing class and a tour of an archive, none of them
+  // screenings
+  /^Down to Funk presents:/i,
+  /^Life Drawing Classes at the Meeting House\b/i,
+  /^Tour: Behind the Scenes at The London Archives\b/i,
   // A Haitian Independence Day celebration of food and dance, not a screening
   /^SOUP & SWAY - HAITIAN INDEPENDENCE CELEBRATION\b/i,
   // A numbered series, billed with whoever each night is with ("Off Record
