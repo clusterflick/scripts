@@ -718,6 +718,8 @@ const nonFilmEvents = [
   /^NYD - OLD SKOOL VS NEW SCHOOL PARTY\b/i,
   /^Bledi 3ayn$/i,
   /^MarkMakerz IRL: Alternative Life Drawing\b/i,
+  // A weekly Sunday night at Bojangles, not a screening
+  /^Secret Sundaze\b/i,
   // A Haitian Independence Day celebration of food and dance, not a screening
   /^SOUP & SWAY - HAITIAN INDEPENDENCE CELEBRATION\b/i,
   // A numbered series, billed with whoever each night is with ("Off Record
