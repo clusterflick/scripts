@@ -725,6 +725,8 @@ const nonFilmEvents = [
   /^Down to Funk presents:/i,
   /^Life Drawing Classes at the Meeting House\b/i,
   /^Tour: Behind the Scenes at The London Archives\b/i,
+  // An in-conversation event at Conway Hall, not a screening
+  /^Hannah Bonam-Young in conversation\b/i,
   // A Haitian Independence Day celebration of food and dance, not a screening
   /^SOUP & SWAY - HAITIAN INDEPENDENCE CELEBRATION\b/i,
   // A numbered series, billed with whoever each night is with ("Off Record
