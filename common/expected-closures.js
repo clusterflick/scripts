@@ -198,6 +198,24 @@ const expectedClosures = [
     // the site comes back, and this buys the run that is blocked now.
     reason: "website not responding, listings unreachable",
   },
+  {
+    venue: "enchantedchristmascinema.co.uk",
+    from: "2026-12-25",
+    until: "2027-09-30",
+    // "Enchanted Christmas Cinema is now closed for Christmas. [...] We'll be on
+    // the hunt for new magical venues to turn into forest cinemas next year."
+    // https://www.enchantedchristmascinema.co.uk
+    //
+    // This is a source, not a venue. Its last screenings were on 24 December,
+    // and its venue pages are now sign-up forms with no schedule in them.
+    //
+    // No date has been announced for the next season, so the end of the window
+    // is our estimate: 2026's schedule was up by mid-October, and ending before
+    // that turns a page we can't read red in time for the next one. A season
+    // that goes on sale sooner is still retrieved, as the source only stands
+    // down when it can't read the schedule.
+    reason: "out of season, next season expected December 2027",
+  },
 ];
 
 // The closure covering this venue today, or undefined if it has none - so a
