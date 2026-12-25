@@ -440,6 +440,9 @@ describe("isNonFilmEvent", () => {
     ["Life Drawing Classes at the Meeting House: May 2025 onwards"],
     ["Tour: Behind the Scenes at The London Archives (Jan-Mar)"],
     ["Hannah Bonam-Young in conversation  with Autumn Woods at Conway Hall"],
+    [
+      "Book Talk – Homophobia in Nazi Concentration Camps, by Dr Uta Rautenberg",
+    ],
   ])("flags '%s' as a non-film event", (title) => {
     expect(isNonFilmEvent({ title })).toBe(true);
   });
