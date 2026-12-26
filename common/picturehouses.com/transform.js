@@ -158,6 +158,11 @@ async function transform(
           // 70mm, IMAX) live in the attribute objects, while dimension (2D/3D)
           // lives in SessionAttributesNames. Collect both into structured format
           // instead of leaving them in notes.
+          //
+          // The synopsis is deliberately not read for a format. One blurb is
+          // shared by every venue and showing of a film, so "exclusive 70mm
+          // presentations" at Central tagged Dune: Part Three as 70mm at every
+          // Picturehouse in December 2026, laser screens included.
           const format = [
             ...showingAttributes.map(({ attribute }) => attribute),
             ...(showing.SessionAttributesNames || []),
@@ -199,7 +204,7 @@ async function transform(
             url: `https://web.picturehouses.com/order/showtimes/${cinemaId}-${showing.SessionId}/seats`,
             status,
             accessibility,
-            format: createFormat(movie.Title, format, synopsis),
+            format: createFormat(movie.Title, format),
             occasions: createOccasions(movie.Title, {}, synopsis, { date }),
           });
         }),
