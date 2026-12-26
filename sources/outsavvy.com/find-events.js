@@ -67,6 +67,12 @@ function extractEventDetails(html) {
   // single ticket type while others are still on sale, and its JSON-LD had
   // that same event as InStock.
   const soldOut = /\|\s*Sold Out\s*\|/i.test($("head title").text());
+  // "Accessibility - Quiet Space, Relaxed Performance, Step Free Access". The
+  // rest of what an organiser can pick describes the venue.
+  const relaxed = getText($(".event-item-accessibility span").first())
+    .replace(/^Accessibility - /, "")
+    .split(", ")
+    .includes("Relaxed Performance");
   const venueName = getText($(".event-item-venue span span").first());
   const dateText = getText($("#MainContent_LabelDate2"));
   const description = $(".content-body .event-description span")
@@ -82,6 +88,7 @@ function extractEventDetails(html) {
   return {
     title,
     soldOut,
+    accessibility: { relaxed },
     venueName,
     host: getText($(".hosted-by-control__name-text").first()) || undefined,
     dates: parseEventDates(dateText, $("script").text()),
@@ -127,7 +134,11 @@ function convertOutsavvyEvent(event, cinema) {
         notesList: [getPresentedByNote(event, cinema), ...doorsNotes],
         url: event.url,
         status: { soldOut: event.soldOut },
-        accessibility: createAccessibility(event.title, {}, event.description),
+        accessibility: createAccessibility(
+          event.title,
+          event.accessibility,
+          event.description,
+        ),
         format: createFormat(event.title, {}, event.description),
         occasions: createOccasions(event.title, {}, event.description, {
           date,

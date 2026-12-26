@@ -33,10 +33,11 @@ const attributes = require("./attributes");
  * "Whitechapel screening of Operation Recomply", and the bio sat in the host
  * section outside the modules as it always has. So with no "Description" module
  * every module with text is read, except one headed "Accessibility" - the one
- * other heading seen - which says what the venue offers rather than what the
- * event is.
+ * other heading seen - which says nothing about what the event is. That one is
+ * returned separately, as it can say how this screening is shown: "a relaxed
+ * screening with descriptive subtitles".
  */
-function getDescription(event, html) {
+function getPageText(event, html) {
   const $ = cheerio.load(html);
   const getHeading = (el) => getText($(el).find("h2"));
   const $withText = $(".EventModuleRichText").filter(
@@ -45,27 +46,34 @@ function getDescription(event, html) {
   const $described = $withText.filter(
     (i, el) => getHeading(el) === "Description",
   );
+  const $accessibility = $withText.filter(
+    (i, el) => getHeading(el) === "Accessibility",
+  );
   const $modules =
-    $described.length > 0
-      ? $described
-      : $withText.filter((i, el) => getHeading(el) !== "Accessibility");
+    $described.length > 0 ? $described : $withText.not($accessibility);
   if ($modules.length === 0) {
     throw new Error(
       `humanitix event ${event._id} has no module with description text on its page`,
     );
   }
 
-  return $modules
-    .map((i, el) => {
-      // Paragraphs are separate elements with nothing between them, so they
-      // would otherwise run together into one line of text.
-      const $content = $(el).find(".RichContent");
-      $content.find("br").replaceWith("\n");
-      $content.find("p, li").after("\n");
-      return getText($content);
-    })
-    .get()
-    .join("\n\n");
+  const readModules = ($textModules) =>
+    $textModules
+      .map((i, el) => {
+        // Paragraphs are separate elements with nothing between them, so they
+        // would otherwise run together into one line of text.
+        const $content = $(el).find(".RichContent");
+        $content.find("br").replaceWith("\n");
+        $content.find("p, li").after("\n");
+        return getText($content);
+      })
+      .get()
+      .join("\n\n");
+
+  return {
+    description: readModules($modules),
+    accessibilityText: readModules($accessibility),
+  };
 }
 
 function convertHumanitixEvent(event, eventPages) {
@@ -83,13 +91,19 @@ function convertHumanitixEvent(event, eventPages) {
   if (!eventPages[url]) {
     throw new Error(`humanitix event ${event._id} has no retrieved page`);
   }
-  // Read for accessibility, format and occasions as well as matching. The
-  // listing's own accessibilityFeatures aren't used: an organiser sets them
-  // once for every event, so on 3 December 2026 each Rich Mix screening
-  // claimed open captions and sign language whether or not it had them, while
+  // The page is read for accessibility, format and occasions as well as
+  // matching. The listing's own accessibilityFeatures aren't used: an
+  // organiser sets them once for every event, so on 3 December 2026 each Rich
+  // Mix screening claimed open captions and sign language whether or not it had them, while
   // its description said which it was - "a relaxed screening with descriptive
   // subtitles" on one, "with open audio description" on the next.
-  const description = getDescription(event, eventPages[url]);
+  const { description, accessibilityText } = getPageText(
+    event,
+    eventPages[url],
+  );
+  const screeningText = [description, accessibilityText]
+    .filter(Boolean)
+    .join("\n\n");
 
   const performances = event.dates.map(({ startDate }) => {
     const date = new Date(startDate);
@@ -101,9 +115,9 @@ function convertHumanitixEvent(event, eventPages) {
     return createPerformance({
       date,
       url,
-      accessibility: createAccessibility(event.name, {}, description),
+      accessibility: createAccessibility(event.name, {}, screeningText),
       format: createFormat(event.name, {}, description),
-      occasions: createOccasions(event.name, {}, description, { date }),
+      occasions: createOccasions(event.name, {}, screeningText, { date }),
     });
   });
 

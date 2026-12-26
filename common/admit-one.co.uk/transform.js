@@ -94,7 +94,7 @@ function getIconTypes($, $performance) {
 }
 
 // Forest groups some of a film's performances under a heading of their own
-// ("Parent & Baby") instead of giving each one an icon.
+// ("Parent & Baby", "FOREST SENIORS") instead of giving each one an icon.
 function getGroupHeading($performance) {
   return basicNormalize(getText($performance.parent().prev("p")));
 }
@@ -188,8 +188,11 @@ async function transform(
         const format = {};
         let screen = undefined;
 
-        if (getGroupHeading($performance) === "parent & baby") {
+        const groupHeading = getGroupHeading($performance);
+        if (groupHeading === "parent & baby") {
           accessibility.babyFriendly = true;
+        } else if (groupHeading === "forest seniors") {
+          notesList.push("Forest Seniors");
         }
 
         getIconTypes($, $performance).forEach((iconType) => {

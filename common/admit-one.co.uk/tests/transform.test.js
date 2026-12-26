@@ -5,7 +5,7 @@ const attributes = {
   domain: "https://forestcinema.co.uk",
 };
 
-// Trimmed from Forest Cinema's listing for Dune: Part Three, December 2026
+// Based on Forest Cinema's listing for Dune: Part Three, December 2026
 const movieListPage = `
   <div class="whatson_panel" id="panel_20270107"><div><div>
     <div>
@@ -27,11 +27,18 @@ const movieListPage = `
           <span>10:20</span>
         </a>
       </div>
+      <p>FOREST SENIORS</p>
+      <div>
+        <a class="perfButton" href="https://forestwalthamstow.admit-one.co.uk/performance/29400/">
+          <span><i class="a1-event-wheelchair-solid"></i></span>
+          <span>10:15</span>
+        </a>
+      </div>
     </div>
   </div></div></div>`;
 
 describe("admit-one.co.uk transform", () => {
-  it("marks only the performances under a Parent & Baby heading", async () => {
+  it("reads the heading a performance is grouped under", async () => {
     const [movie] = await transform(
       attributes,
       {
@@ -42,13 +49,15 @@ describe("admit-one.co.uk transform", () => {
     );
 
     expect(
-      movie.performances.map(({ bookingUrl, accessibility }) => [
+      movie.performances.map(({ bookingUrl, accessibility, notes }) => [
         bookingUrl.match(/(\d+)\/$/)[1],
         accessibility,
+        notes,
       ]),
     ).toEqual([
-      ["29554", {}],
-      ["29373", { babyFriendly: true }],
+      ["29554", {}, ""],
+      ["29373", { babyFriendly: true }, ""],
+      ["29400", {}, "Forest Seniors"],
     ]);
   });
 });

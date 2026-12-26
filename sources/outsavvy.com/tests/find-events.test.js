@@ -96,6 +96,21 @@ describe("findEvents", () => {
     expect(events[0].performances[0].notes).toBe("Doors 8:00pm");
   });
 
+  it("reads a relaxed performance from the organiser's accessibility label", async () => {
+    // As on the Vagina Museum's Glitterbomb, December 2026
+    const labelledPage = `${page}<div class="event-item event-item-accessibility"><span>Accessibility - Quiet Space, Relaxed Performance, Step Free Access</span></div>`;
+
+    readJSON.mockImplementation(() => ({ moviePages: { [url]: page } }));
+    const [unlabelled] = await findEvents(cinema);
+    readJSON.mockImplementation(() => ({
+      moviePages: { [url]: labelledPage },
+    }));
+    const [labelled] = await findEvents(cinema);
+
+    expect(unlabelled.performances[0].accessibility.relaxed).toBeUndefined();
+    expect(labelled.performances[0].accessibility.relaxed).toBe(true);
+  });
+
   // OutSavvy puts "Sold Out" where the page's <title> otherwise has the price
   it("reads a sold out event from the page's title", async () => {
     // The fixture is only the page's body
