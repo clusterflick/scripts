@@ -56,6 +56,7 @@ function convertDiceEvent(event, cinema) {
         date: startDate,
         notesList: [getPresentedByNote(event, cinema)],
         url,
+        status: { soldOut: event.status === "sold-out" },
         accessibility: createAccessibility(event.name, {}, overview),
         format: createFormat(event.name, {}, overview),
         occasions: createOccasions(event.name, {}, overview, {

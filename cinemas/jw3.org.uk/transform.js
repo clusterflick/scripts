@@ -54,7 +54,12 @@ const getPerformances = ($, bookingInformation, title, overview) => {
       status: {
         soldOut: isSoldOut(instance),
       },
-      accessibility: createAccessibility(title, { subtitled }, overview),
+      accessibility: createAccessibility(
+        title,
+        // Set on the individual showings JW3 labels "Captioned"
+        { subtitled, hardOfHearing: instance.attribute_SLCaptioned === true },
+        overview,
+      ),
       format: createFormat(title, {}, overview),
       occasions: createOccasions(title, {}, overview, { date }),
     });

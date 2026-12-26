@@ -1,4 +1,8 @@
-const { extractPlanGrid, isFallbackListing } = require("../utils");
+const {
+  extractPlanGrid,
+  extractSessionTimes,
+  isFallbackListing,
+} = require("../utils");
 
 const url = "https://feverup.com/en/london/things-to-do";
 
@@ -56,5 +60,32 @@ describe("extractPlanGrid", () => {
     expect(() => extractPlanGrid(fallback, url)).toThrow(
       `Missing plan grid in page: ${url} (Fever served its fallback listing)`,
     );
+  });
+});
+
+describe("extractSessionTimes", () => {
+  const session = (startsAt, hasAvailableTickets) => ({
+    value: {
+      starts_at_iso: startsAt,
+      ends_at_iso: startsAt,
+      has_available_tickets: hasAvailableTickets,
+    },
+  });
+  const evening = "2027-01-09T19:00:00+00:00";
+  const late = "2027-01-09T21:00:00+00:00";
+
+  it("is sold out only once every tier at that time has gone", () => {
+    const response = {
+      level: {
+        items: [
+          { level: { items: [session(evening, false), session(late, false)] } },
+          { level: { items: [session(evening, true), session(late, false)] } },
+        ],
+      },
+    };
+    expect(extractSessionTimes([response])).toEqual([
+      { startsAt: evening, endsAt: evening, soldOut: false },
+      { startsAt: late, endsAt: late, soldOut: true },
+    ]);
   });
 });

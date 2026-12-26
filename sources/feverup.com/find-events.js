@@ -33,11 +33,12 @@ function convertFeverEvent(url, planDetail, sessions) {
     title: planDetail.name,
     url,
     overview: createOverview({ duration }),
-    performances: sessions.map(({ startsAt }) => {
+    performances: sessions.map(({ startsAt, soldOut }) => {
       const date = parseISO(startsAt);
       return createPerformance({
         date,
         url,
+        status: { soldOut },
         accessibility: createAccessibility(
           planDetail.name,
           {},

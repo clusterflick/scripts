@@ -96,6 +96,20 @@ describe("findEvents", () => {
     expect(events[0].performances[0].notes).toBe("Doors 8:00pm");
   });
 
+  // OutSavvy puts "Sold Out" where the page's <title> otherwise has the price
+  it("reads a sold out event from the page's title", async () => {
+    // The fixture is only the page's body
+    const soldOutPage = `<title>Canal Film Club Tickets | 19 Sep @ East London Canal, London | Sold Out | OutSavvy</title>${page}`;
+
+    readJSON.mockImplementation(() => ({ moviePages: { [url]: page } }));
+    const [onSale] = await findEvents(cinema);
+    readJSON.mockImplementation(() => ({ moviePages: { [url]: soldOutPage } }));
+    const [soldOut] = await findEvents(cinema);
+
+    expect(onSale.performances[0].status).toEqual({ soldOut: false });
+    expect(soldOut.performances[0].status).toEqual({ soldOut: true });
+  });
+
   it("fails at the venue the undateable event is listed at", async () => {
     const withoutWidget = page.replace(/var jsonDates\s*=\s*\[.*\]/, "");
     readJSON.mockImplementation(() => ({
