@@ -164,7 +164,11 @@ function processPerformancePage(
 
   const performances = [];
   $instances.each(function () {
-    const $bookingButton = $(this).find(".instance-listing__button a");
+    // A link while there are tickets to book, and a plain button, with nowhere
+    // to go, once there aren't ("Sold out", "Buy at venue", "Past event")
+    const $bookingButton = $(this).find(
+      ".instance-listing__button a, .instance-listing__button button",
+    );
 
     const status = {
       soldOut: getText($bookingButton).toLowerCase() === "sold out",
