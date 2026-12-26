@@ -443,6 +443,8 @@ describe("isNonFilmEvent", () => {
     [
       "Book Talk – Homophobia in Nazi Concentration Camps, by Dr Uta Rautenberg",
     ],
+    ["Bodies by Atelier - Life drawing"],
+    ["Ceilidh for Hackney Night Shelter"],
   ])("flags '%s' as a non-film event", (title) => {
     expect(isNonFilmEvent({ title })).toBe(true);
   });
