@@ -737,6 +737,8 @@ const nonFilmEvents = [
   // A life drawing session and a fundraising ceilidh, neither of them screenings
   /^Bodies by Atelier - Life drawing\b/i,
   /^Ceilidh for Hackney Night Shelter\b/i,
+  // A music night, not a screening
+  /^AFROHEAT LONDON\b/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>

@@ -445,6 +445,7 @@ describe("isNonFilmEvent", () => {
     ],
     ["Bodies by Atelier - Life drawing"],
     ["Ceilidh for Hackney Night Shelter"],
+    ["AFROHEAT LONDON - DETTY DECEMBER"],
   ])("flags '%s' as a non-film event", (title) => {
     expect(isNonFilmEvent({ title })).toBe(true);
   });
