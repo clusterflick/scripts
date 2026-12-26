@@ -104,7 +104,14 @@ async function transform({ movieListPage, moviePages }, sourcedEvents) {
     // classification (e.g. "T. Rex 3D (PG)", "Apollo 11 ... 2D (U)"). That bare
     // form is too risky to match generically ("Piranha 3D (18)"), but here every
     // "2D"/"3D" reliably denotes the screening, so read it as structured format.
-    const dimensionMatch = title.match(/\b([23])d\b/i);
+    //
+    // The feed's title doesn't always carry it: "A Beautiful Planet (U)" is
+    // headed "A Beautiful Planet 3D (U)" on its own page, so that is read when
+    // the title says nothing.
+    const dimensionPattern = /\b([23])d\b/i;
+    const dimensionMatch =
+      title.match(dimensionPattern) ||
+      getText($("h1").first()).match(dimensionPattern);
     const format = {
       presentation: "imax",
       ...(dimensionMatch ? { dimension: `${dimensionMatch[1]}d` } : {}),
