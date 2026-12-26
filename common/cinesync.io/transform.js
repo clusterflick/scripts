@@ -190,6 +190,7 @@ async function transform(attributes, { movieListPage }, sourcedEvents) {
           notesList,
           url: `${attributes.domain}/movies/${movie.url_key}/showtimes/${showTime.session_start_date}/${attributes.location}/seat-plan?showtime=${showTime.show_time_uuid}`,
           screen: showTime.screen_name,
+          status: { soldOut: showTime.sold_out },
           accessibility: createAccessibility(
             movie.movie_name,
             accessibility,

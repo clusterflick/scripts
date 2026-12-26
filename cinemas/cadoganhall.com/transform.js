@@ -63,6 +63,9 @@ const getRawPerformances = ($) => {
   ];
 };
 
+// A sold-out performance's "Book Now" link becomes "Join Waiting List"
+const isSoldOut = (url) => !!url && url.includes("/join-the-waiting-list/");
+
 async function transform({ moviePages }, sourcedEvents) {
   const movies = [];
 
@@ -104,6 +107,7 @@ async function transform({ moviePages }, sourcedEvents) {
           // Orchestra", kept out of the title.
           notesList: [subheading],
           url: url || moviePageUrl,
+          status: { soldOut: isSoldOut(url) },
           accessibility: createAccessibility(title, {}, overviewText),
           format: createFormat(title, {}, overviewText),
           occasions: createOccasions(title, {}, overviewText, { date }),
