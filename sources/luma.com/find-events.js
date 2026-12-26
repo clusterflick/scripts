@@ -61,7 +61,9 @@ function convertLumaEvent(event, cinema) {
         date: startDate,
         notesList: [getHostedByNote(event, cinema)],
         url,
-        status: { soldOut: !!event.ticket_info?.is_sold_out },
+        // `ticket_info.is_sold_out` is left off most events, sold-out ones
+        // included, while every event carries this
+        status: { soldOut: event.sold_out },
         accessibility: createAccessibility(details.name, {}, overview),
         format: createFormat(details.name, {}, overview),
         occasions: createOccasions(details.name, {}, overview, {

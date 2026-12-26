@@ -26,6 +26,23 @@ function getRowText($table, title) {
 }
 
 /**
+ * An event is sold out once none of its ticket types is in stock. One type
+ * going is not enough: the concessions often sell out first.
+ */
+function getStatus($) {
+  const offers = $('script[type="application/ld+json"]')
+    .toArray()
+    .flatMap((el) => JSON.parse($(el).html()))
+    .flatMap(({ offers }) => offers || []);
+  if (offers.length === 0) return {};
+  return {
+    soldOut: offers.every(({ availability }) =>
+      availability?.endsWith("/OutOfStock"),
+    ),
+  };
+}
+
+/**
  * Extract everything an event page holds about a single screening.
  *
  * Events are published on two kinds of page - "/event/..." and the "/f/..."
@@ -73,6 +90,7 @@ function extractEventDetails(html) {
     dateText: getRowText($eventDetails, "Date"),
     timeText: getRowText($eventDetails, "Time"),
     description: getText($description),
+    status: getStatus($),
   };
 }
 
@@ -85,7 +103,7 @@ function getEventId(url) {
 }
 
 function convertWeGotTicketsEvent(url, event, date) {
-  const { title, description } = event;
+  const { title, description, status } = event;
 
   return {
     showingId: generateShowingId(attributes, getEventId(url)),
@@ -96,6 +114,7 @@ function convertWeGotTicketsEvent(url, event, date) {
       createPerformance({
         date,
         url,
+        status,
         accessibility: createAccessibility(title, {}, description),
         format: createFormat(title, {}, description),
         occasions: createOccasions(title, {}, description, { date }),

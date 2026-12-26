@@ -45,4 +45,31 @@ describe("Humanitix description under its own heading", () => {
       "growing attacks on democracy",
     );
   });
+
+  it("reads how the screening is shown from the accessibility section", async () => {
+    // Worded as on "British Lives" at Rich Mix, December 2026
+    const [url] = Object.keys(data.eventPages);
+    readJSON.mockImplementation(() => ({
+      ...data,
+      eventPages: {
+        [url]: `
+          <div class="EventModuleRichText"><h2>Description</h2>
+            <div class="RichContent"><p>6 short films.</p></div></div>
+          <div class="EventModuleRichText"><h2>Accessibility</h2>
+            <div class="RichContent">
+              <p>Rich Mix is wheelchair-accessible.</p>
+              <p>This screening will be a relaxed screening with open audio description and descriptive subtitles</p>
+            </div></div>`,
+      },
+    }));
+
+    const [movie] = await findEvents(genesisCinema);
+
+    expect(movie.performances[0].accessibility).toEqual({
+      audioDescription: true,
+      hardOfHearing: true,
+      relaxed: true,
+    });
+    expect(movie.matchingHints.overview).toBe("6 short films.");
+  });
 });

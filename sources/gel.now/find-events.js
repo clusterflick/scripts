@@ -35,6 +35,18 @@ const parseStartTime = (startTime) => {
   return Number.isNaN(date.getTime()) ? undefined : date;
 };
 
+// Each tier carries how many tickets it has and how many have gone. An event
+// with no tiers sells its tickets elsewhere, so says nothing either way.
+const getStatus = ({ ticket_tiers: tiers }) => {
+  if (!tiers?.length) return {};
+  return {
+    soldOut: tiers.every(
+      ({ quantity_available: available, quantity_sold: sold }) =>
+        available > 0 && sold >= available,
+    ),
+  };
+};
+
 function buildEvent(event) {
   const url = `${attributes.domain}/events/${event.id}`;
   const bookingUrl = event.external_url || url;
@@ -56,6 +68,7 @@ function buildEvent(event) {
         date: performanceDate,
         url: bookingUrl,
         notesList,
+        status: getStatus(event),
         accessibility: createAccessibility(event.name, {}, event.description),
         format: createFormat(event.name, {}, event.description),
         occasions: createOccasions(event.name, {}, event.description, {

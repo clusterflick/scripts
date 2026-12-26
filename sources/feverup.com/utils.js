@@ -73,7 +73,8 @@ function extractPlanGrid(transferState, url) {
 /**
  * Extract unique session times from an iterable of session responses.
  * Each response has level.items[] (time slots) with nested session items
- * (ticket tiers) that share the same start/end time.
+ * (ticket tiers) that share the same start/end time. A time slot is sold out
+ * only once none of its tiers has tickets left.
  */
 function extractSessionTimes(sessionResponses) {
   const sessions = [];
@@ -82,21 +83,27 @@ function extractSessionTimes(sessionResponses) {
     for (const timeItem of timeItems) {
       const sessionItems = timeItem?.level?.items || [];
       for (const session of sessionItems) {
-        const { starts_at_iso, ends_at_iso } = session.value || {};
+        const { starts_at_iso, ends_at_iso, has_available_tickets } =
+          session.value || {};
         if (starts_at_iso) {
-          sessions.push({ startsAt: starts_at_iso, endsAt: ends_at_iso });
+          sessions.push({
+            startsAt: starts_at_iso,
+            endsAt: ends_at_iso,
+            soldOut: has_available_tickets === false,
+          });
         }
       }
     }
   }
 
   // Deduplicate by start time (different ticket tiers share the same time slot)
-  const seen = new Set();
-  return sessions.filter(({ startsAt }) => {
-    if (seen.has(startsAt)) return false;
-    seen.add(startsAt);
-    return true;
-  });
+  const byStart = new Map();
+  for (const session of sessions) {
+    const seen = byStart.get(session.startsAt);
+    if (!seen) byStart.set(session.startsAt, session);
+    else seen.soldOut = seen.soldOut && session.soldOut;
+  }
+  return [...byStart.values()];
 }
 
 module.exports = {
