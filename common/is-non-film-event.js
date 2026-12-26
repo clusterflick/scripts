@@ -734,6 +734,9 @@ const nonFilmEvents = [
   // A numbered series, billed with whoever each night is with ("Off Record
   // 001: Marco Vianello"), none of them screenings
   /^Off Record \d{3}:/i,
+  // A life drawing session and a fundraising ceilidh, neither of them screenings
+  /^Bodies by Atelier - Life drawing\b/i,
+  /^Ceilidh for Hackney Night Shelter\b/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>
