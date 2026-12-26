@@ -32,6 +32,11 @@ const parseDurationMins = (text) => {
   );
 };
 
+// A film showing from a 70mm print is headed "Dune: Part Three (cert 12A) 70mm
+// IMAX®" on its own page. The feed's title leaves it out, and the description
+// says it in wording that changes from film to film.
+const imax70mmHeading = /\b70\s?mm\s+imax\b|\bimax\W*70\s?mm\b/i;
+
 const getClassification = (colophonSource, detailsSource, titleSource) => {
   const validClassifications = [
     colophonSource,
@@ -108,12 +113,13 @@ async function transform({ movieListPage, moviePages }, sourcedEvents) {
     // The feed's title doesn't always carry it: "A Beautiful Planet (U)" is
     // headed "A Beautiful Planet 3D (U)" on its own page, so that is read when
     // the title says nothing.
+    const heading = getText($("h1").first());
     const dimensionPattern = /\b([23])d\b/i;
     const dimensionMatch =
-      title.match(dimensionPattern) ||
-      getText($("h1").first()).match(dimensionPattern);
+      title.match(dimensionPattern) || heading.match(dimensionPattern);
     const format = {
       presentation: "imax",
+      ...(imax70mmHeading.test(heading) ? { source: "imax-70mm" } : {}),
       ...(dimensionMatch ? { dimension: `${dimensionMatch[1]}d` } : {}),
     };
 
