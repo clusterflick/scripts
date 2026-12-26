@@ -131,3 +131,44 @@ describe("Picturehouse transform festival credit", () => {
     await expect(getNotes(synopsis)).resolves.toBe("Ad and Trailer Free");
   });
 });
+
+describe("Picturehouse transform format", () => {
+  it("reads the format from each showing, not from the film's blurb", async () => {
+    const [movie] = await transform(
+      attributes,
+      {
+        movieListPage: {
+          movies: [
+            {
+              Title: "Dune: Part Three",
+              ScheduledFilmId: FILM_ID,
+              RunTime: "150",
+              Rating: "12A",
+              TrailerUrl: "",
+              show_times: [
+                {
+                  ...showing("122686", "0"),
+                  SessionAttributesNames: ["70mm", "2D"],
+                },
+                {
+                  ...showing("122687", "0"),
+                  SessionAttributesNames: ["2D", "Laser"],
+                },
+              ],
+            },
+          ],
+        },
+        moviePages: {
+          [FILM_ID]:
+            "<div class='synopsisDiv'>Screenings of Dune: Part Three at Picturehouse Central include select, exclusive 70mm presentations from the only 70mm print in the country.</div>",
+        },
+      },
+      {},
+    );
+
+    expect(movie.performances.map(({ format }) => format)).toEqual([
+      { source: "70mm", dimension: "2d" },
+      { dimension: "2d" },
+    ]);
+  });
+});

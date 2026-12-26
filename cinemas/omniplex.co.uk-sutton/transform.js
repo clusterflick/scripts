@@ -142,7 +142,11 @@ function parseMovieCard($card, $, dateStr) {
 
   $card.find(".showTimeBox").each((i, perfEl) => {
     const $box = $(perfEl);
-    const bookingUrl = $box.parent("a").attr("href");
+    const $bookingLink = $box.parent("a");
+    const bookingUrl = $bookingLink.attr("href");
+    // A sold-out showing keeps its booking link, marked with this class, and
+    // shows a "Sold Out" badge in place of its price.
+    const status = { soldOut: $bookingLink.hasClass("isSoldOut") };
 
     const timeText = getText($box.find(".bigText").first());
     const timeMatch = timeText.match(/^(\d{1,2}):(\d{2})/);
@@ -159,6 +163,7 @@ function parseMovieCard($card, $, dateStr) {
         date: performanceDate,
         url: () => bookingUrl,
         screen,
+        status,
         accessibility: createAccessibility(
           title,
           getShowtimeAccessibility($box, $, `${title} at ${timeText}`),
