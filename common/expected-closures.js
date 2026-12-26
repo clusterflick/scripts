@@ -82,29 +82,29 @@ const expectedClosures = [
   },
   {
     venue: "fulhampier.com",
-    from: "2026-09-17",
-    until: "2026-09-17",
-    // Not a closure, and not an announcement either - the only entry here whose
-    // evidence is our own observation, which is worth saying plainly. The venue
-    // is open; its domain is what has gone. fulhampier.com delegates to Azure
-    // DNS, and since roughly 01:00 today all four of NS1-05.AZURE-DNS.COM and
-    // its siblings answer REFUSED for every name in the zone, so the site
-    // resolves for nobody and the retrieve's navigation fails with
-    // ERR_NAME_NOT_RESOLVED. Confirmed against both 1.1.1.1 and 8.8.8.8 ("Name
-    // servers refused query (lame delegation?)"), and the registration is paid
-    // to 2028-01-31, so this is a zone deleted or lapsed on their side rather
-    // than a domain that has gone.
+    from: "2026-12-26",
+    until: "2026-12-26",
+    // Not a closure, and not an announcement either - the evidence is our own
+    // observation, which is worth saying plainly. The venue's site is what has
+    // gone. Since at least 04:03 today www.fulhampier.com accepts a connection
+    // and then never answers: the what's on page timed out on all nine tries
+    // across three runs of the retrieve job, and from another network the home
+    // page and event pages hang the same way, still at 08:00. The site is
+    // hosted on PeopleVine's Azure app, whose own address
+    // (peoplevine-uk-portal.azurewebsites.net) hangs too, so this is the
+    // platform down rather than us being refused. It retrieved at 16:03 the day
+    // before.
     //
-    // One day, not a week. Nothing observed says when the zone comes back, so
+    // One day, not a week. Nothing observed says when the site comes back, so
     // any longer window would be invented; this one buys the run that is
-    // blocked right now - a release for the other 434 venues, with transform's
-    // recovery carrying Fulham Pier's own listings forward from the previous
-    // release - and makes tomorrow a fresh decision rather than a window
-    // quietly running on. While the domain is dark recovery's URL check cannot
-    // reach the listings either, so what it carries is unverifiable and a
-    // screening cancelled today would stay up: a second day of that is a choice
-    // someone should make deliberately.
-    reason: "DNS delegation failed, listings unreachable",
+    // blocked right now - a release for every other venue, with transform's
+    // recovery carrying Fulham Pier's own listings (two film events, on 7 and
+    // 31 January) forward from the previous release - and makes tomorrow a
+    // fresh decision rather than a window quietly running on. While the site is
+    // down recovery's URL check cannot reach the listings either, so what it
+    // carries is unverifiable and a screening cancelled today would stay up: a
+    // second day of that is a choice someone should make deliberately.
+    reason: "website not responding, listings unreachable",
   },
   {
     venue: "stanleyarts.org",
