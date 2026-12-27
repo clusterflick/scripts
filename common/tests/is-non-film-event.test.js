@@ -446,6 +446,8 @@ describe("isNonFilmEvent", () => {
     ["Bodies by Atelier - Life drawing"],
     ["Ceilidh for Hackney Night Shelter"],
     ["AFROHEAT LONDON - DETTY DECEMBER"],
+    ["Chuckie Online Familee New Years Eve London 2026"],
+    ["Deep Listening Sound Journey"],
   ])("flags '%s' as a non-film event", (title) => {
     expect(isNonFilmEvent({ title })).toBe(true);
   });

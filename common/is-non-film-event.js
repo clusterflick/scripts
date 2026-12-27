@@ -739,6 +739,10 @@ const nonFilmEvents = [
   /^Ceilidh for Hackney Night Shelter\b/i,
   // A music night, not a screening
   /^AFROHEAT LONDON\b/i,
+  // A New Year's Eve club night and a sound healing session, neither of them
+  // screenings
+  /^Chuckie Online Familee\b/i,
+  /^Deep Listening Sound Journey\b/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>
