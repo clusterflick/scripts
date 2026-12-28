@@ -448,6 +448,8 @@ describe("isNonFilmEvent", () => {
     ["AFROHEAT LONDON - DETTY DECEMBER"],
     ["Chuckie Online Familee New Years Eve London 2026"],
     ["Deep Listening Sound Journey"],
+    ["Fight Path 01: A New Hybrid Fitness Challenge"],
+    ["MEGA MONDAY NIGHT QUIZ - THE MALL TAVERN - LONDON"],
   ])("flags '%s' as a non-film event", (title) => {
     expect(isNonFilmEvent({ title })).toBe(true);
   });
