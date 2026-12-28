@@ -1,6 +1,6 @@
 const { fetchText } = require("../../common/utils");
 const { domain, url } = require("./attributes");
-const { parseShowings, parseCalendar } = require("./utils");
+const { parseProgramme } = require("./utils");
 
 const calendarUrl = `${domain}/Calendar/Calendar.ics`;
 
@@ -12,8 +12,7 @@ async function retrieve() {
   const calendar = await fetchText(calendarUrl);
   // Parsed here too, so a page that has changed shape fails at retrieve rather
   // than saving something the transform can't read.
-  parseShowings(movieListPage);
-  parseCalendar(calendar);
+  parseProgramme({ movieListPage, calendar });
   return { movieListPage, calendar };
 }
 

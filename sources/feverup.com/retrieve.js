@@ -146,6 +146,7 @@ async function fetchCataloguePlanIds(movieListPage) {
         getUrl: getPlanGridApiUrl,
         trackerId,
         page,
+        knownPlanIds: new Set(cataloguePlans.map(({ id }) => id)),
         headers: REQUEST_HEADERS,
         delayMs: REQUEST_DELAY_MS,
       });
@@ -182,6 +183,27 @@ async function fetchPlanDetail(planId) {
 }
 
 /**
+ * One page of a venue's own plan list, or null when Fever has no such venue.
+ * Fever can take a venue down while its plans still name it: Boxpark Wembley's
+ * list went to a 404 "Place not found" on 28 December 2026 with two of its plans
+ * still on sale. The catalogue's plans there are kept either way.
+ */
+async function fetchVenuePlansPage(slug, page) {
+  try {
+    return await fetchCached(
+      `feverup-venue-plans-${slug}-${page}`,
+      fetchJson,
+      getVenuePlansApiUrl(slug, page),
+    );
+  } catch (error) {
+    // Only the first page says whether the venue exists. A later one was
+    // promised by the page before it, so its 404 is a failure.
+    if (error.status !== 404 || page !== 1) throw error;
+    return null;
+  }
+}
+
+/**
  * Every plan id the venues we recognise are hosting, read from their own plan
  * lists rather than from the capped catalogue.
  */
@@ -194,18 +216,28 @@ async function fetchPlanIdsAtKnownVenues(knownCinemas, planDetails) {
   }
 
   const planIds = new Set();
+  const missingSlugs = [];
   for (const slug of slugs) {
     let page = 1;
     while (true) {
-      const { results, next: nextPage } = await fetchCached(
-        `feverup-venue-plans-${slug}-${page}`,
-        fetchJson,
-        getVenuePlansApiUrl(slug, page),
-      );
+      const venuePlans = await fetchVenuePlansPage(slug, page);
+      if (!venuePlans) {
+        console.log(` - ! Fever has no plan list for ${slug} (404), skipping`);
+        missingSlugs.push(slug);
+        break;
+      }
+      const { results, next: nextPage } = venuePlans;
       for (const { id } of results) planIds.add(id);
       if (!nextPage) break;
       page++;
     }
+  }
+
+  // One venue gone is Fever's business; all of them gone is the endpoint.
+  if (slugs.size > 0 && missingSlugs.length === slugs.size) {
+    throw new Error(
+      `Fever answered 404 for every known venue's plan list: ${missingSlugs.join(", ")}`,
+    );
   }
   return planIds;
 }

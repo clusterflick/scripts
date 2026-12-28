@@ -21,6 +21,7 @@ const fetchPage = async () => {
     getUrl,
     trackerId: "from-listing",
     page: 2,
+    knownPlanIds: new Set([100, 101]),
     headers: {},
     delayMs: 0,
   });
@@ -37,8 +38,8 @@ describe("fetchPlanGridPage", () => {
   });
 
   it("asks with the listing page's tracker id first", async () => {
-    fetchJson.mockResolvedValueOnce({ results: [] });
-    await expect(fetchPage()).resolves.toEqual({ results: [] });
+    fetchJson.mockResolvedValueOnce({ results: [{ id: 1 }] });
+    await expect(fetchPage()).resolves.toEqual({ results: [{ id: 1 }] });
     expect(fetchJson).toHaveBeenCalledTimes(1);
     expect(trackerOf(fetchJson.mock.calls[0][0])).toBe("from-listing");
   });
@@ -54,6 +55,27 @@ describe("fetchPlanGridPage", () => {
     expect(trackers).toHaveLength(3);
     expect(trackers[0]).toBe("from-listing");
     expect(new Set(trackers).size).toBe(3);
+  });
+
+  it.each([
+    ["is empty", []],
+    ["repeats plans we have", [{ id: 100 }, { id: 101 }]],
+  ])("retries a page that %s", async (_, results) => {
+    const complete = { results: [{ id: 101 }, { id: 1 }] };
+    fetchJson
+      .mockResolvedValueOnce({ results })
+      .mockResolvedValueOnce(complete);
+    await expect(fetchPage()).resolves.toEqual(complete);
+
+    const [first, second] = fetchJson.mock.calls.map(([url]) => trackerOf(url));
+    expect(first).toBe("from-listing");
+    expect(second).not.toBe(first);
+  });
+
+  it("fails rather than accepting a page that never adds a plan", async () => {
+    fetchJson.mockResolvedValue({ results: [], next_page: null });
+    await expect(fetchPage()).rejects.toThrow("added no plans");
+    expect(fetchJson).toHaveBeenCalledTimes(4);
   });
 
   it("does not retry other failures", async () => {

@@ -90,4 +90,38 @@ describe(attributes.name, () => {
       isRecording ? 600_000 : undefined,
     );
   });
+
+  describe("when Fever has no plan list for a venue", () => {
+    const notFound = Object.assign(new Error("404 Not Found"), { status: 404 });
+    const { dailyCache } = require("../../../common/cache");
+    const replay = dailyCache.getMockImplementation();
+    const failWhere = (isMissing) =>
+      dailyCache.mockImplementation(async (key, fetcher) => {
+        if (isMissing(key)) throw notFound;
+        return replay(key, fetcher);
+      });
+
+    afterEach(() => dailyCache.mockImplementation(replay));
+
+    it("keeps the catalogue's plans there", async () => {
+      failWhere((key) => key === "feverup-venue-plans-eventim-apollo-1");
+      const { planDetails, sessionPages } = await retrieve();
+      readJSON.mockImplementation(() => ({ planDetails, sessionPages }));
+
+      const output = await findEvents({
+        name: "Eventim Apollo",
+        alternativeNames: [],
+        address: "45 Queen Caroline Street, London, W6 9QH, UK",
+        geo: { lat: 51.491011513823956, lon: -0.22460827691143148 },
+      });
+      expect(output).toHaveLength(1);
+    });
+
+    it("fails when every venue is missing", async () => {
+      failWhere((key) => key.startsWith("feverup-venue-plans-"));
+      await expect(retrieve()).rejects.toThrow(
+        "404 for every known venue's plan list",
+      );
+    });
+  });
 });
