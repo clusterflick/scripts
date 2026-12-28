@@ -39,6 +39,7 @@ const VENUE_SLUGS = [
   "cinreal", // Ciné-Real
   "idealcinemaclub", // Ideal Cinema Club
   "belovedfilms", // Beloved Film Club
+  "ishscreening", // ISH Screening
 ];
 
 function retrieveVenuePage(getPage, slug) {
