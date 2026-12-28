@@ -1,5 +1,5 @@
 const cheerio = require("cheerio");
-const { parse, isValid } = require("date-fns");
+const { format, parse, isValid } = require("date-fns");
 const { getText } = require("../../common/utils");
 
 // Rows read "05.Dec.2026 | Home Alone (Christmas Special)", the month
@@ -31,13 +31,18 @@ function parseRowDate(text) {
   return new Date(Number(match[3]), month, Number(match[1]));
 }
 
-// Every screening, past ones included, newest first
+// Every screening, past ones included, newest first. In December 2026 the church
+// took the table off the page, leaving an introduction that sends readers to the
+// calendar. That page lists nothing, but only while it is recognisably the
+// Community Cinema page - anything else without a table is not what we asked for.
 function parseShowings(html) {
   const $ = cheerio.load(html);
   // The page can also carry the site template's wrapper table, a single empty
   // cell, which is layout rather than a row of the programme
   const rows = $(".ArticleBody table:not(#tbStyleWrapperTable) tr");
   if (rows.length === 0) {
+    const headings = $(".ArticleBody h1").map((_, h1) => getText($(h1)));
+    if (headings.get().includes("Community Cinema")) return [];
     throw new Error("No Community Cinema table found");
   }
   return rows
@@ -87,4 +92,24 @@ function parseCalendar(ics) {
   });
 }
 
-module.exports = { parseShowings, parseCalendar };
+// The calendar entry for a screening never names the film - it is always
+// "St Johns Leytonstone Cinema" - so it can only be found by its day.
+const isCinemaEntry = ({ title }) => /\bcinema\b/i.test(title || "");
+
+// The page and the calendar read together. A page naming no films is only
+// believed while the calendar has no screening either: one on the calendar means
+// the film is named somewhere we don't read, which has to be looked at.
+function parseProgramme({ movieListPage, calendar }) {
+  const showings = parseShowings(movieListPage);
+  const entries = parseCalendar(calendar);
+  const cinemaEntries = entries.filter(isCinemaEntry);
+  if (showings.length === 0 && cinemaEntries.length > 0) {
+    const [{ start, title, url }] = cinemaEntries;
+    throw new Error(
+      `Community Cinema page lists no films, but the church calendar has "${title}" on ${format(start, "d MMM yyyy")} (${url})`,
+    );
+  }
+  return { showings, entries, cinemaEntries };
+}
+
+module.exports = { parseShowings, parseCalendar, parseProgramme };

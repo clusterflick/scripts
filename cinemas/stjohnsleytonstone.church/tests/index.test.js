@@ -91,6 +91,46 @@ describe(attributes.name, () => {
     ).rejects.toThrow("found 0");
   });
 
+  describe("when the page has no table", () => {
+    const pageWithoutTable = (heading) =>
+      `<div class="ArticleBody"><h1>\n\t<span>${heading}</span></h1>
+        <p>Check the Calendar for the next Community Cinema.</p></div>
+      <div class="ArticleBody"><table id="tbStyleWrapperTable"><tbody><tr>
+        <td>&nbsp;</td></tr></tbody></table></div>`;
+
+    it("lists nothing while the calendar has no screening either", async () => {
+      const output = await transform(
+        {
+          movieListPage: pageWithoutTable("Community Cinema"),
+          calendar: calendarWith(["20261205T150000Z", "Morning Prayer"]),
+        },
+        {},
+      );
+      expect(output).toEqual([]);
+    });
+
+    it("fails once the calendar has a screening", async () => {
+      await expect(
+        transform(
+          {
+            movieListPage: pageWithoutTable("Community Cinema"),
+            calendar: calendarWith([
+              "20261205T150000Z",
+              "St Johns Leytonstone Cinema",
+            ]),
+          },
+          {},
+        ),
+      ).rejects.toThrow("lists no films, but the church calendar has");
+    });
+
+    it("fails on a page that isn't the Community Cinema's", () => {
+      expect(() => parseShowings(pageWithoutTable("Page not found"))).toThrow(
+        "No Community Cinema table found",
+      );
+    });
+  });
+
   it("ignores the site template's wrapper table", () => {
     const page = pageWith(["05.Dec.2026", "Home Alone"]).replace(
       "</div>",

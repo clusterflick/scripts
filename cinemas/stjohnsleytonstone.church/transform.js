@@ -8,26 +8,24 @@ const {
   generateShowingId,
 } = require("../../common/utils");
 const attributes = require("./attributes");
-const { parseShowings, parseCalendar } = require("./utils");
-
-// The calendar entry for a screening never names the film - it is always
-// "St Johns Leytonstone Cinema" - so it is found by day.
-const isCinemaEntry = ({ title }) => /\bcinema\b/i.test(title || "");
+const { parseProgramme } = require("./utils");
 
 const CALENDAR_TIME_NOTE =
   "Time from the church calendar, which books the screening from then";
 
 async function transform({ movieListPage, calendar }, sourcedEvents) {
   const today = startOfDay(new Date());
-  const entries = parseCalendar(calendar);
-  const cinemaEntries = entries.filter(isCinemaEntry);
+  const { showings, entries, cinemaEntries } = parseProgramme({
+    movieListPage,
+    calendar,
+  });
   // The feed only runs a few weeks ahead, so a film listed further out has no
   // entry yet. Within the feed a film without one is a mismatch, and fails.
   const calendarEnd = endOfDay(
     new Date(Math.max(...entries.map(({ start }) => start))),
   );
 
-  const movies = parseShowings(movieListPage)
+  const movies = showings
     .filter(({ date }) => date >= today && date <= calendarEnd)
     .map(({ date: day, title }) => {
       const matches = cinemaEntries.filter(({ start }) =>
