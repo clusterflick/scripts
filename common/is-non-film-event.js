@@ -743,6 +743,9 @@ const nonFilmEvents = [
   // screenings
   /^Chuckie Online Familee\b/i,
   /^Deep Listening Sound Journey\b/i,
+  // A numbered fitness challenge and a pub quiz, neither of them screenings
+  /^Fight Path \d{2}:/i,
+  /^MEGA MONDAY NIGHT QUIZ\b/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>
