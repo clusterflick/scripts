@@ -99,6 +99,18 @@ function getGroupHeading($performance) {
   return basicNormalize(getText($performance.parent().prev("p")));
 }
 
+// Forest lists a film's 2D and 3D showings as separate events, telling them
+// apart only by a suffix on the title ("Avengers: Doomsday - 2D", "Avengers:
+// Doomsday 3D") - the performances carry no icon for it. The shared title rule
+// in common/utils.js deliberately ignores a bare "3D", which is usually part of
+// a film's name, so it is read here, where the suffix is this venue's own
+// marker. A film whose name ends in "3D" ("Piranha 3D") would be tagged 3D too;
+// that is accepted, as such a film is rarely shown here at all.
+function getTitleDimension(title) {
+  const match = title.match(/\s(?:-\s*)?([23]D)$/i);
+  return match ? getValidFormat(match[1]) : {};
+}
+
 function getCharacters(synopsis) {
   const names = extractPeopleNames(synopsis);
   if (!names) return;
@@ -185,7 +197,7 @@ async function transform(
         };
         const notesList = [];
         const accessibility = {};
-        const format = {};
+        const format = { ...getTitleDimension(title) };
         let screen = undefined;
 
         const groupHeading = getGroupHeading($performance);

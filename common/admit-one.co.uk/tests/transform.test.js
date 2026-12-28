@@ -60,4 +60,51 @@ describe("admit-one.co.uk transform", () => {
       ["29400", {}, "Forest Seniors"],
     ]);
   });
+
+  it("reads the 2D or 3D suffix Forest gives a film's title", async () => {
+    // Forest's listings for Avengers: Doomsday, 23 December 2026
+    const showing = (id, title, performanceId) => `
+      <div>
+        <div>
+          <h2><a href="event/${id}">${title}</a></h2>
+          <img alt="12A">
+        </div>
+        <p>Running time: 165 mins</p>
+        <div>
+          <a class="perfButton" href="https://forestwalthamstow.admit-one.co.uk/performance/${performanceId}/">
+            <span>18:30</span>
+          </a>
+        </div>
+      </div>`;
+    const page = `
+      <div class="whatson_panel" id="panel_20261223"><div>
+        ${showing(115490, "Avengers: Doomsday - 2D", 30001)}
+        ${showing(115491, "Avengers: Doomsday 3D", 30002)}
+        ${showing(105951, "Dune: Part Three", 30003)}
+      </div></div>`;
+
+    const movies = await transform(
+      attributes,
+      {
+        movieListPage: page,
+        moviePages: {
+          "https://forestcinema.co.uk/event/115490": "",
+          "https://forestcinema.co.uk/event/115491": "",
+          "https://forestcinema.co.uk/event/105951": "",
+        },
+      },
+      {},
+    );
+
+    expect(
+      movies.map(({ title, performances: [{ format }] }) => [title, format]),
+    ).toEqual(
+      expect.arrayContaining([
+        ["Avengers: Doomsday - 2D", { dimension: "2d" }],
+        ["Avengers: Doomsday 3D", { dimension: "3d" }],
+        ["Dune: Part Three", {}],
+      ]),
+    );
+    expect(movies).toHaveLength(3);
+  });
 });
