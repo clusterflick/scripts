@@ -129,7 +129,7 @@ describe(`${attributes.name}`, () => {
 
         // Make sure the input looks roughly correct
         expect(clubPages).toBeTruthy();
-        expect(Object.keys(clubPages)).toHaveLength(30);
+        expect(Object.keys(clubPages)).toHaveLength(31);
         expect(eventPages).toBeTruthy();
         expect(Object.keys(eventPages)).toHaveLength(81);
         expect(datePages).toBeTruthy();

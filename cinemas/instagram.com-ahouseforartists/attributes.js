@@ -1,7 +1,7 @@
 module.exports = {
   id: "instagram.com-ahouseforartists",
   name: "A House for Artists",
-  alternativeNames: ["The Living Room"],
+  alternativeNames: ["The Living Room", "The Living Room, A House for Artists"],
   domain: "https://www.instagram.com/ahouseforartists",
   socials: {
     letterboxd: null,

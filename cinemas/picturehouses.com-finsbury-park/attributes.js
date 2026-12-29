@@ -1,7 +1,10 @@
 module.exports = {
   id: "picturehouses.com-finsbury-park",
   name: "Finsbury Park Picturehouse",
-  alternativeNames: ["The Club Room At Finsbury Park Picturehouse"],
+  alternativeNames: [
+    "The Club Room At Finsbury Park Picturehouse",
+    "Picturehouse Finsbury Park",
+  ],
   domain: "https://www.picturehouses.com",
   socials: {
     letterboxd: "picturehouses",

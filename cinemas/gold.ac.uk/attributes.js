@@ -8,6 +8,7 @@ module.exports = {
     "Professor Stuart Hall Building LG01 (Linton)",
     "RHB Cinema, Goldsmiths, University of London",
     "Goldsmiths College",
+    "Richard Hoggart Building, Goldsmiths",
   ],
   domain: "https://www.gold.ac.uk",
   socials: null,

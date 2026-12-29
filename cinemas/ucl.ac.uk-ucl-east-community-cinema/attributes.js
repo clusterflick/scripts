@@ -7,6 +7,7 @@ module.exports = {
     "UCL East - One Pool Street",
     "UCL Community Cinema",
     "UCL East Campus: Pool Street Cinema",
+    "UCL East Campus: One Pool Street",
   ],
   domain:
     "https://www.ucl.ac.uk/creative-cultural-industries/ucl-east-community-cinema",

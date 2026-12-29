@@ -244,6 +244,15 @@ async function retrieveEvents() {
 }
 
 /**
+ * Whether ma.to names somewhere an event happens.
+ * @param {Object} event - An event from the listing
+ * @returns {boolean} True if it has a venue name or location
+ */
+function hasVenue(event) {
+  return !!(event.venueName || event.venueLocation);
+}
+
+/**
  * Group events by the place they happen. ma.to's venue record is the Instagram
  * account, and `venueName` overrides it per event when a post names somewhere
  * else - so the name is what identifies a place, and the accounts that posted
@@ -256,6 +265,7 @@ function groupByVenue(events) {
 
   for (const event of events) {
     const name = event.venueName || event.venueLocation;
+    // Callers drop venue-less events first, so one arriving here is a bug
     if (!name) {
       throw new Error(
         `Event ${event.slug} has neither venueName nor venueLocation - the event shape may have changed`,
@@ -393,8 +403,20 @@ function reportVenue(venue, index) {
   const events = await retrieveEvents();
   const knownCinemas = getAllCinemaAttributes();
 
+  // A release going out to cinemas nationwide ("High and Low 4K Re-Release")
+  // is listed with no venue at all - it has no place to be a lead for, so it
+  // is counted and set aside. Every event arriving that way is a different
+  // thing: the fields have moved, and grouping would report nothing.
+  const placedEvents = events.filter(hasVenue);
+  if (events.length > 0 && placedEvents.length === 0) {
+    throw new Error(
+      `None of the ${events.length} events has a venueName or venueLocation - the event shape may have changed`,
+    );
+  }
+  const unplacedCount = events.length - placedEvents.length;
+
   const venues = sortVenuesByEventCount(
-    groupByVenue(events).map((venue) => ({
+    groupByVenue(placedEvents).map((venue) => ({
       ...venue,
       matchingCinema: matchVenue(knownCinemas, venue),
       postingCinemas: matchPostingAccounts(knownCinemas, venue.postedBy),
@@ -412,7 +434,10 @@ function reportVenue(venue, index) {
   console.log(
     `\n${colors.bright}📊 ${events.length} film events across ${venues.length} venues${colors.reset}\n` +
       `   ${colors.green}${covered.length} already covered${colors.reset}\n` +
-      `   ${colors.magenta}${uncovered.length} to investigate${colors.reset}\n`,
+      `   ${colors.magenta}${uncovered.length} to investigate${colors.reset}\n` +
+      (unplacedCount > 0
+        ? `   ${colors.gray}${unplacedCount} with no venue, not counted${colors.reset}\n`
+        : ""),
   );
 
   if (showAll) {

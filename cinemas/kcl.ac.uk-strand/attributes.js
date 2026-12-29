@@ -10,6 +10,9 @@ module.exports = {
     "King's Building KIN 204",
     "The Great Hall, Strand Campus, King's College London",
     "Somerset House - East Wing",
+    "King's College, King's Building KIN 204",
+    "King's College, King's Building KIN 206",
+    "King's College, Room S-3.20",
   ],
   domain: "https://www.kcl.ac.uk",
   socials: {

@@ -8,6 +8,7 @@ module.exports = {
     "ArtsOne Building",
     "Bloc Cinema ArtsOne Building",
     "QMUL",
+    "Bloc Cinema, Queen Mary University of London",
   ],
   domain: "https://www.qmul.ac.uk/bloc",
   socials: {
