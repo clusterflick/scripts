@@ -1,7 +1,7 @@
 module.exports = {
   id: "finchcafe.co.uk",
   name: "Finch Community Cinema",
-  alternativeNames: ["Finch Cafe/Restaurant"],
+  alternativeNames: ["Finch Cafe/Restaurant", "Finch Cafe"],
   domain: "https://finchcafe.co.uk",
   socials: {
     letterboxd: null,

@@ -1,6 +1,7 @@
 module.exports = {
   id: "picturehouses.com-hackney",
   name: "Hackney Picturehouse",
+  alternativeNames: ["Picturehouse Hackney"],
   domain: "https://www.picturehouses.com",
   socials: {
     letterboxd: "picturehouses",

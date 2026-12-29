@@ -1,7 +1,7 @@
 module.exports = {
   id: "plantroom.space",
   name: "Algha's Plantroom",
-  alternativeNames: ["Plantroom"],
+  alternativeNames: ["Plantroom", "Algha' Plantroom"],
   domain: "https://www.plantroom.space",
   socials: {
     letterboxd: null,

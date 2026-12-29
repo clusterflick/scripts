@@ -1,7 +1,7 @@
 module.exports = {
   id: "peoplesletters.org",
   name: "The People's Letters Bookshop",
-  alternativeNames: ["Co-operative bookshop"],
+  alternativeNames: ["Co-operative bookshop", "The People's Letters"],
   domain: "https://peoplesletters.org",
   socials: {
     letterboxd: null,

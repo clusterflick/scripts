@@ -1,7 +1,7 @@
 module.exports = {
   id: "commonpress.co.uk-shoreditch",
   name: "The Common Press Shoreditch",
-  alternativeNames: ["The Common Press"],
+  alternativeNames: ["The Common Press", "The Common Press Book Shop"],
   domain: "https://www.commonpress.co.uk",
   socials: {
     letterboxd: null,
