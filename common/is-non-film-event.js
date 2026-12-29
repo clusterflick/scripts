@@ -750,6 +750,13 @@ const nonFilmEvents = [
   // screenings
   /^Chain Reaction 40th Anniversary Celebration\b/i,
   /^The Silent Series: The Debut\b/i,
+  // A painting session, a games night, a music night, a makers' market and an
+  // open mic at Barking Riverside's visitor centre, none of them screenings
+  /^Art Jam\b/i,
+  /^Everything Analogue:/i,
+  /^Live from 144:/i,
+  /^One Room Live: The Creative Farmers Market\b/i,
+  /^Open Mic With One Room$/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>
