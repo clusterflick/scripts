@@ -107,6 +107,9 @@ const mockVenuesAddedSinceFixtures = [
   "ridleyroadmarketbar.com",
   "kingsarmswandsworth.co.uk",
   "blinkink.co.uk",
+  // Held, not added: its event in the fixtures is listed at "Piehouse Workers
+  // Co-op", which only matched once that name was added to the venue.
+  "piehousecoop.co.uk",
 ];
 // A name added to a venue we already held does the same thing to the events
 // listed under it, so those names are held back too - by venue, as the venue
