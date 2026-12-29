@@ -30,6 +30,32 @@ const getScreenName = ({ id, screen }) => {
   return screen.name;
 };
 
+// Films scheduled at the venue but not in the page data yet, built from their
+// details so they read like the ones that are. The details carry the same title
+// but no page address, so the film links to the venue's own page.
+//
+// One with no details can't be listed, and skipping it would lose its
+// screenings without a word, so throw.
+const getMoviesMissingFromPageData = (
+  attributes,
+  { movieListPage, movieData, movieDetails },
+) =>
+  Object.keys(movieListPage)
+    .filter(
+      (movieId) =>
+        !movieData.some(({ id }) => id === movieId) &&
+        Object.values(movieListPage[movieId]).flat().length > 0,
+    )
+    .map((movieId) => {
+      const movieInfo = movieDetails.find((movie) => movie?.id === movieId);
+      if (!movieInfo?.title) {
+        throw new Error(
+          `Film ${movieId} is scheduled at ${attributes.name} but has no page data or details`,
+        );
+      }
+      return { id: movieId, title: movieInfo.title, pageUrl: attributes.url };
+    });
+
 // `accessibilityTags` maps a lower-cased showtime tag to the accessibility
 // flags it sets. It is per chain because the chains don't tag the same way -
 // a tag one chain leaves in the notes may be a dependable marker at another.
@@ -47,13 +73,19 @@ async function transform(
   sourcedEvents,
 ) {
   const { domain, cinemaId } = attributes;
-  const movies = movieData.reduce((moviesAtThreate, movie) => {
-    const isShowing = !!movie.theaters.find(({ th }) => th === cinemaId);
-    if (!isShowing) return moviesAtThreate;
-
+  const allMovies = movieData.concat(
+    getMoviesMissingFromPageData(attributes, {
+      movieListPage,
+      movieData,
+      movieDetails,
+    }),
+  );
+  // The schedule is this venue's own and live, so it alone decides what is
+  // showing. The page data also lists each film's theaters, but it can be behind.
+  const movies = allMovies.reduce((moviesAtThreate, movie) => {
     if (!movieListPage[movie.id]) return moviesAtThreate;
 
-    const moviePageUrl = `${domain}${movie.path}`;
+    const moviePageUrl = movie.pageUrl ?? `${domain}${movie.path}`;
     const movieInfo = movieDetails.find(({ id }) => id === movie.id) || {};
     // Some chains leave the synopsis off the page data and only carry it on
     // the movie details - Cineworld's page data has none at all.
@@ -66,7 +98,7 @@ async function transform(
         movieInfo.coDirection || [],
       ),
       classification: movieInfo.certificate,
-      trailer: movie.trailer.youtube?.[0],
+      trailer: movie.trailer?.youtube?.[0],
     });
 
     const performances = Object.values(movieListPage[movie.id])
