@@ -11,7 +11,7 @@ module.exports = {
   },
   url: "https://slateworks.co.uk/location",
   address: "203-208 Blackfriars Road, London, SE1 8NL, UK",
-  geo: { lat: 51.504576, lon: -0.1042148 },
+  geo: { lat: 51.50458431954352, lon: -0.10421413126076323 },
   structure: "solo",
   type: "Creative Space",
   programming: "host",
