@@ -14,7 +14,7 @@ async function transform(attributes, data, sourcedEvents) {
   return boxofficeapiTransform(
     attributes,
     data,
-    { accessibilityTags },
+    { filmsPath: "film-listing", accessibilityTags },
     sourcedEvents,
   );
 }

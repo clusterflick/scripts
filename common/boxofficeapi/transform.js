@@ -1,4 +1,5 @@
 const { parseISO } = require("date-fns");
+const slugify = require("slugify");
 const {
   createOverview,
   createPerformance,
@@ -30,15 +31,22 @@ const getScreenName = ({ id, screen }) => {
   return screen.name;
 };
 
+// The address the site's own code gives a film's page, `slugify` options
+// included. The page exists before the page data has the film: with none built,
+// the site fills it in in the browser, reading only the id from the address.
+// Fetching it would prove nothing, since that HTML doesn't name the film.
+const getMoviePath = (filmsPath, { id, title }) =>
+  `/${filmsPath}/${slugify(`${id}-${title}`, { lower: true, strict: true })}`;
+
 // Films scheduled at the venue but not in the page data yet, built from their
 // details so they read like the ones that are. The details carry the same title
-// but no page address, so the film links to the venue's own page.
+// but no page address, so that is built as the site builds it.
 //
 // One with no details can't be listed, and skipping it would lose its
 // screenings without a word, so throw.
 const getMoviesMissingFromPageData = (
   attributes,
-  { movieListPage, movieData, movieDetails },
+  { movieListPage, movieData, movieDetails, filmsPath },
 ) =>
   Object.keys(movieListPage)
     .filter(
@@ -53,9 +61,12 @@ const getMoviesMissingFromPageData = (
           `Film ${movieId} is scheduled at ${attributes.name} but has no page data or details`,
         );
       }
-      return { id: movieId, title: movieInfo.title, pageUrl: attributes.url };
+      const movie = { id: movieId, title: movieInfo.title };
+      return { ...movie, path: getMoviePath(filmsPath, movie) };
     });
 
+// `filmsPath` is the section the chain's film pages sit under.
+//
 // `accessibilityTags` maps a lower-cased showtime tag to the accessibility
 // flags it sets. It is per chain because the chains don't tag the same way -
 // a tag one chain leaves in the notes may be a dependable marker at another.
@@ -69,7 +80,7 @@ const getMoviesMissingFromPageData = (
 async function transform(
   attributes,
   { movieListPage, moviePages: { movieData, movieDetails, attributeData } },
-  { accessibilityTags, getTagNote = () => undefined },
+  { filmsPath, accessibilityTags, getTagNote = () => undefined },
   sourcedEvents,
 ) {
   const { domain, cinemaId } = attributes;
@@ -78,6 +89,7 @@ async function transform(
       movieListPage,
       movieData,
       movieDetails,
+      filmsPath,
     }),
   );
   // The schedule is this venue's own and live, so it alone decides what is
@@ -85,7 +97,7 @@ async function transform(
   const movies = allMovies.reduce((moviesAtThreate, movie) => {
     if (!movieListPage[movie.id]) return moviesAtThreate;
 
-    const moviePageUrl = movie.pageUrl ?? `${domain}${movie.path}`;
+    const moviePageUrl = `${domain}${movie.path}`;
     const movieInfo = movieDetails.find(({ id }) => id === movie.id) || {};
     // Some chains leave the synopsis off the page data and only carry it on
     // the movie details - Cineworld's page data has none at all.
