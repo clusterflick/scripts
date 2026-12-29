@@ -1,7 +1,7 @@
 module.exports = {
   id: "picturehouses.com-west-norwood",
   name: "West Norwood Library & Picturehouse",
-  alternativeNames: ["West Norwood Picturehouse"],
+  alternativeNames: ["West Norwood Picturehouse", "Picturehouse West Norwood"],
   domain: "https://www.picturehouses.com",
   socials: {
     letterboxd: "picturehouses",

@@ -1,7 +1,7 @@
 module.exports = {
   id: "picturehouses.com-east-dulwich",
   name: "East Dulwich Picturehouse & Cafe",
-  alternativeNames: ["East Dulwich Picturehouse"],
+  alternativeNames: ["East Dulwich Picturehouse", "Picturehouse East Dulwich"],
   domain: "https://www.picturehouses.com",
   socials: {
     letterboxd: "picturehouses",
