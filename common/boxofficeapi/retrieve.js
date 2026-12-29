@@ -57,13 +57,16 @@ async function retrieve(
 
   const movieIds = movieData.map(({ id }) => id);
 
-  const moviesParams = new URLSearchParams();
-  moviesParams.append("basic", "false");
-  moviesParams.append("castingLimit", "10");
-  movieIds.forEach((movieId) => moviesParams.append("ids", movieId));
-  const movieDetails = await transport.json(
-    `${domain}/api/gatsby-source-boxofficeapi/movies?${moviesParams}`,
-  );
+  const getMovieDetails = (ids) => {
+    const moviesParams = new URLSearchParams();
+    moviesParams.append("basic", "false");
+    moviesParams.append("castingLimit", "10");
+    ids.forEach((movieId) => moviesParams.append("ids", movieId));
+    return transport.json(
+      `${domain}/api/gatsby-source-boxofficeapi/movies?${moviesParams}`,
+    );
+  };
+  const movieDetails = await getMovieDetails(movieIds);
 
   const today = new Date();
   const scheduleParams = new URLSearchParams({
@@ -75,8 +78,27 @@ async function retrieve(
     `${domain}/api/gatsby-source-boxofficeapi/schedule?${scheduleParams}`,
   );
 
+  const movieListPage = schedule[cinemaId].schedule;
+
+  // The page data is fixed when the site is built and the schedule is live, so
+  // a film can go on sale before the page data has it: "Ice Age: Boiling Point"
+  // was bookable at five Cineworlds in December 2026 with no entry there. Its
+  // details have to be asked for separately. If none come back the transform
+  // throws, which fails this retrieve - see `check-retrieved-data.js`.
+  const missingIds = Object.keys(movieListPage).filter(
+    (id) =>
+      !movieIds.includes(id) &&
+      Object.values(movieListPage[id]).some(({ length }) => length > 0),
+  );
+  if (missingIds.length > 0) {
+    console.log(
+      `    - Scheduled but not in the page data, fetching details: ${missingIds.join(", ")}`,
+    );
+    movieDetails.push(...(await getMovieDetails(missingIds)));
+  }
+
   return {
-    movieListPage: schedule[cinemaId].schedule,
+    movieListPage,
     moviePages: { movieData, movieDetails, attributeData },
   };
 }
