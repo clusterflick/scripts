@@ -14,7 +14,8 @@ module.exports = {
     instagram: "barking_riverside",
   },
   url: "https://barkingriverside.london/venue/barking-riverside-visitor-centre/",
-  address: "Ground Floor, Barking Riverside Station, River Road, Barking, IG11 0BF, UK",
+  address:
+    "Ground Floor, Barking Riverside Station, River Road, Barking, IG11 0BF, UK",
   geo: { lat: 51.51917334426272, lon: 0.11588960876023496 },
   structure: "solo",
   type: "Community Centre",
