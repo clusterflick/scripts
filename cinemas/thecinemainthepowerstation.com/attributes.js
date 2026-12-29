@@ -4,6 +4,9 @@ module.exports = {
   alternativeNames: [
     "The Cinema in the Power Station",
     "The Cinema in the Arches",
+    // Its name under the arches from March 2019, before Olympic Studios renamed
+    // it after its sister site
+    "Archlight Cinema",
   ],
   domain: "https://www.thecinemainthepowerstation.com",
   socials: {

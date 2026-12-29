@@ -5,7 +5,7 @@ module.exports = {
   // on ticketing platforms. It is a programmer rather than a building, so the
   // name only reaches us alongside a postcode match on Kilburn Square - if it
   // books somewhere else, the location check keeps those listings off Metroland.
-  alternativeNames: ["Other Cinemas"],
+  alternativeNames: ["Other Cinemas", "Metroland Cultures"],
   domain: "https://metrolandcultures.com",
   socials: {
     letterboxd: null,
