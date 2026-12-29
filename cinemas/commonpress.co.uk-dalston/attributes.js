@@ -1,6 +1,8 @@
 module.exports = {
   id: "commonpress.co.uk-dalston",
   name: "The Common Press Dalston",
+  // Seeing Further's name for it, placed in Stoke Newington
+  alternativeNames: ["The Common Press Book Shop"],
   domain: "https://www.commonpress.co.uk",
   socials: {
     letterboxd: null,
