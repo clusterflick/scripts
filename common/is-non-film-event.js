@@ -746,6 +746,10 @@ const nonFilmEvents = [
   // A numbered fitness challenge and a pub quiz, neither of them screenings
   /^Fight Path \d{2}:/i,
   /^MEGA MONDAY NIGHT QUIZ\b/i,
+  // An anniversary celebration and a Silent Series night, neither of them
+  // screenings
+  /^Chain Reaction 40th Anniversary Celebration\b/i,
+  /^The Silent Series: The Debut\b/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>

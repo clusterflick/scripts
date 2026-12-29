@@ -450,6 +450,8 @@ describe("isNonFilmEvent", () => {
     ["Deep Listening Sound Journey"],
     ["Fight Path 01: A New Hybrid Fitness Challenge"],
     ["MEGA MONDAY NIGHT QUIZ - THE MALL TAVERN - LONDON"],
+    ["Chain Reaction 40th Anniversary Celebration"],
+    ["The Silent Series: The Debut at the Rio Cinema"],
   ])("flags '%s' as a non-film event", (title) => {
     expect(isNonFilmEvent({ title })).toBe(true);
   });
