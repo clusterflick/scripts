@@ -757,6 +757,9 @@ const nonFilmEvents = [
   /^Live from 144:/i,
   /^One Room Live: The Creative Farmers Market\b/i,
   /^Open Mic With One Room$/i,
+  // A silent reading session and a talk, neither of them screenings
+  /^The Silent Series: Silent reading\b/i,
+  /Saints,? Generals & Rockets\b/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>

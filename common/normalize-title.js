@@ -278,6 +278,8 @@ function normalizeTitle(title, options) {
     ["Preview Screening - ", "Preview Screening: "],
     ["Cinema Film Screening - ", "Cinema Film Screening "],
     ["Cinema Film Screening & Talk - ", "Cinema Film Screening & Talk: "],
+    ["FILM WHITTON - ", "FILM WHITTON: "],
+    ["CITIES THROUGH THE LENS - ", "CITIES THROUGH THE LENS: "],
     ["Closing Night + Awards", "Closing Night and Awards"],
     ["Poetry Slam", "Event: Poetry Slam"],
     ["Scared To Dance -", "Scared To Dance "],
