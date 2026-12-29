@@ -42,19 +42,21 @@ const getRatingsMap = async () => {
   return ratingsMap;
 };
 
+// IMDb's ratings dataset lists only titles that have votes, so a film missing
+// from it has an IMDb page and no rating yet. It is matched, with
+// `rating: null`, and counted as a match without a score rather than as no
+// match at all - the IMDb id comes from TheMovieDB, so the page exists.
 async function findImdbMatch({ imdbId }) {
   if (!imdbId) return undefined;
 
   const ratings = await getRatingsMap();
   const data = ratings[imdbId];
 
-  if (!data) return undefined;
-
   return {
     id: imdbId,
     url: `https://www.imdb.com/title/${imdbId}`,
-    reviews: data.reviews,
-    rating: data.rating,
+    reviews: data ? data.reviews : 0,
+    rating: data ? data.rating : null,
   };
 }
 
