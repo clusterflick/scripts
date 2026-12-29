@@ -457,6 +457,8 @@ describe("isNonFilmEvent", () => {
     ["One Room Live: The Creative Farmers Market"],
     ["Open Mic With One Room"],
     ["The Silent Series: The Debut at the Rio Cinema"],
+    ["The Silent Series: Silent reading, bring your own book"],
+    ["22 Jan |  Saints, Generals & Rockets"],
   ])("flags '%s' as a non-film event", (title) => {
     expect(isNonFilmEvent({ title })).toBe(true);
   });

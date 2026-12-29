@@ -2133,6 +2133,8 @@ const knownRemovablePhrases = [
   "Cinema social Catholic in London",
   "Andrej Šepetkovski's",
   "Documentary:",
+  "FILM WHITTON:",
+  "CITIES THROUGH THE LENS:",
 ];
 
 module.exports = knownRemovablePhrases;
