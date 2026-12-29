@@ -408,8 +408,9 @@ flowchart TD
 
 The static blobs are fixed when the site is built, so a film can be on sale
 before they have it. The schedule decides what is showing: a scheduled film
-missing from `allMovie` gets its title and details from the movies API and links
-to the venue's page, and one with no details fails the retrieve.
+missing from `allMovie` gets its title and details from the movies API and its
+page address built as the site builds it, and one with no details fails the
+retrieve.
 
 All Gatsby data fetches are wrapped in `dailyCache()` to avoid redundant
 requests when processing multiple venues of the same chain in the same run.

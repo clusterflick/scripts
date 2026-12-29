@@ -42,7 +42,7 @@ async function transform(attributes, data, sourcedEvents) {
   const movies = await boxofficeapiTransform(
     attributes,
     data,
-    { accessibilityTags, getTagNote },
+    { filmsPath: "films", accessibilityTags, getTagNote },
     {},
   );
 

@@ -65,7 +65,12 @@ const data = (overrides = {}) => ({
   },
 });
 const run = (input) =>
-  transform(attributes, input, { accessibilityTags: {} }, {});
+  transform(
+    attributes,
+    input,
+    { filmsPath: "films", accessibilityTags: {} },
+    {},
+  );
 
 describe("boxofficeapi transform", () => {
   it("lists a scheduled film the page data doesn't have", async () => {
@@ -75,7 +80,9 @@ describe("boxofficeapi transform", () => {
       "Listed",
       "Ice Age: Boiling Point",
     ]);
-    expect(movies[1].url).toBe(attributes.url);
+    expect(movies[1].url).toBe(
+      "https://www.cineworld.co.uk/films/1000014959-ice-age-boiling-point",
+    );
     expect(movies[1].performances).toHaveLength(1);
     expect(movies[1].performances[0].bookingUrl).toBe(
       "https://web.cineworld.co.uk/order/showtimes/066-323158/seats",
@@ -88,6 +95,37 @@ describe("boxofficeapi transform", () => {
       ),
     ).toBe(true);
   });
+
+  // Real titles and addresses from both chains' page data
+  it.each([
+    ["1000055965", "Pocket Rockkets", "1000055965-pocket-rockkets"],
+    [
+      "1000056479",
+      "NT Live: Who's Afraid of Virginia Woolf?",
+      "1000056479-nt-live-whos-afraid-of-virginia-woolf",
+    ],
+    ["1000015051", "ZERO A.D.", "1000015051-zero-ad"],
+    ["1000051403", "(ne)tobuli melagiai", "1000051403-netobuli-melagiai"],
+    [
+      "1000052158",
+      "Barrel Children: The Families Windrush Left Behind + Live Q&A with Nadine White",
+      "1000052158-barrel-children-the-families-windrush-left-behind-live-qanda-with-nadine-white",
+    ],
+  ])(
+    "builds the address of film %s as the site does",
+    async (id, title, slug) => {
+      const [movie] = await run({
+        movieListPage: { [id]: schedule[1] },
+        moviePages: {
+          movieData: [],
+          movieDetails: [details(id, title)],
+          attributeData: [],
+        },
+      });
+
+      expect(movie.url).toBe(`https://www.cineworld.co.uk/films/${slug}`);
+    },
+  );
 
   it("lists a scheduled film whose page data leaves the venue out", async () => {
     const elsewhere = { ...listed, theaters: [{ th: "X0000" }] };
