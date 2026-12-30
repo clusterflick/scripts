@@ -2136,6 +2136,8 @@ const knownRemovablePhrases = [
   "FILM WHITTON:",
   "CITIES THROUGH THE LENS:",
   "Ames Pennington,",
+  "Family Film Weekender x HKFF UK:",
+  "Family Film Weekender:",
 ];
 
 module.exports = knownRemovablePhrases;
