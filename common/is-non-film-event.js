@@ -766,6 +766,9 @@ const nonFilmEvents = [
   // A salsa night and a panel discussion, neither of them screenings
   /^Caliente Fridays\b/i,
   /^When will the UK finally legalise cannabis\b/i,
+  // A tribute band night and a soul night, neither of them screenings
+  /^The Classic Album Band:/i,
+  /^Rare Groove Friday'?s\b/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>

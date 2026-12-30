@@ -465,6 +465,8 @@ describe("isNonFilmEvent", () => {
     [
       "When will the UK finally legalise cannabis? Panel discussion, Q&A, social",
     ],
+    ["The Classic Album Band: Bowie"],
+    ["Rare Groove Friday's...Friday 1st January 2027"],
   ])("flags '%s' as a non-film event", (title) => {
     expect(isNonFilmEvent({ title })).toBe(true);
   });
