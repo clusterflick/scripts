@@ -763,6 +763,9 @@ const nonFilmEvents = [
   // A guided walk and a collage workshop, neither of them screenings
   /^Parliament Hill Ley Line Walk\b/i,
   /Reset Collage workshop\b/i,
+  // A salsa night and a panel discussion, neither of them screenings
+  /^Caliente Fridays\b/i,
+  /^When will the UK finally legalise cannabis\b/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>
