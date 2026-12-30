@@ -461,6 +461,10 @@ describe("isNonFilmEvent", () => {
     ["22 Jan |  Saints, Generals & Rockets"],
     ["Parliament Hill Ley Line Walk in London"],
     ["Members only: Reset Collage workshop"],
+    ["Caliente Fridays, Salsa & Bachata at Fulham Pier"],
+    [
+      "When will the UK finally legalise cannabis? Panel discussion, Q&A, social",
+    ],
   ])("flags '%s' as a non-film event", (title) => {
     expect(isNonFilmEvent({ title })).toBe(true);
   });
