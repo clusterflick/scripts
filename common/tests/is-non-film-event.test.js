@@ -459,6 +459,8 @@ describe("isNonFilmEvent", () => {
     ["The Silent Series: The Debut at the Rio Cinema"],
     ["The Silent Series: Silent reading, bring your own book"],
     ["22 Jan |  Saints, Generals & Rockets"],
+    ["Parliament Hill Ley Line Walk in London"],
+    ["Members only: Reset Collage workshop"],
   ])("flags '%s' as a non-film event", (title) => {
     expect(isNonFilmEvent({ title })).toBe(true);
   });

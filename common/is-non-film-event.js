@@ -760,6 +760,9 @@ const nonFilmEvents = [
   // A silent reading session and a talk, neither of them screenings
   /^The Silent Series: Silent reading\b/i,
   /Saints,? Generals & Rockets\b/i,
+  // A guided walk and a collage workshop, neither of them screenings
+  /^Parliament Hill Ley Line Walk\b/i,
+  /Reset Collage workshop\b/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>
