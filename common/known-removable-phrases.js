@@ -2139,6 +2139,7 @@ const knownRemovablePhrases = [
   "Family Film Weekender x HKFF UK:",
   "Family Film Weekender:",
   "in Dolby Atmos",
+  "Sunday Cinema:",
 ];
 
 module.exports = knownRemovablePhrases;

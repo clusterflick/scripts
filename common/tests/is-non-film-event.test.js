@@ -473,6 +473,10 @@ describe("isNonFilmEvent", () => {
     [
       "Saturday Talk: The Lexicon of London - Words and Expressions from the City",
     ],
+    [
+      "Freud’s Afternoon Session – Neither Here Nor There: A Guide for Immigrants",
+    ],
+    ["CLARK TRACEY SEXTET: STAN TRACEY'S 100TH BIRTHDAY CELEBRATION!"],
   ])("flags '%s' as a non-film event", (title) => {
     expect(isNonFilmEvent({ title })).toBe(true);
   });
