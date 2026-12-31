@@ -2412,6 +2412,10 @@ function normalizeTitle(title, options) {
     // A stray "U" after the bracketed certificate ("'Born Yesterday' (1950)
     // (15) U"), which otherwise keeps the certificate in the title too
     [/(\((?:u|pg|12a?|15|18)\))\s+u$/i, "$1"],
+    ["Power / Performance / Pleasure", "Power, Performance, Pleasure"],
+    // The session's time range bracketed onto the title ("... in Dolby
+    // Atmos®[5:30pm - 7pm]")
+    [/\[\d{1,2}(:\d{2})?pm - \d{1,2}(:\d{2})?pm\]/i, ""],
   ];
 
   corrections.forEach(([phrase, replacement]) => {

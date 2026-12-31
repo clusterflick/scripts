@@ -467,6 +467,12 @@ describe("isNonFilmEvent", () => {
     ],
     ["The Classic Album Band: Bowie"],
     ["Rare Groove Friday's...Friday 1st January 2027"],
+    ["MOTIONS: LOVERS & FRIENDS (VALENTINE'S SPECIAL)"],
+    ["SUPA D PRESENTS: HOUSUPA ALL NIGHT LONG"],
+    ["[Tickets at Cadogan Hall] Ballet Nights New Year's Day Concert 2027"],
+    [
+      "Saturday Talk: The Lexicon of London - Words and Expressions from the City",
+    ],
   ])("flags '%s' as a non-film event", (title) => {
     expect(isNonFilmEvent({ title })).toBe(true);
   });
