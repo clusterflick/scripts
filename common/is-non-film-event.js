@@ -769,6 +769,12 @@ const nonFilmEvents = [
   // A tribute band night and a soul night, neither of them screenings
   /^The Classic Album Band:/i,
   /^Rare Groove Friday'?s\b/i,
+  // A club night, a house music night, a ballet concert and a talk, none of
+  // them screenings
+  /^MOTIONS: LOVERS & FRIENDS\b/i,
+  /^SUPA D PRESENTS: HOUSUPA\b/i,
+  /Ballet Nights New Year's Day Concert\b/i,
+  /^Saturday Talk: The Lexicon of London\b/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>
