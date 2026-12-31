@@ -775,6 +775,10 @@ const nonFilmEvents = [
   /^SUPA D PRESENTS: HOUSUPA\b/i,
   /Ballet Nights New Year's Day Concert\b/i,
   /^Saturday Talk: The Lexicon of London\b/i,
+  // A talk in the Freud's Afternoon Session series (which also screens films,
+  // see above) and a jazz birthday concert, neither of them screenings
+  /^Freud['’]s Afternoon Session\s*[-–]\s*Neither Here Nor There\b/i,
+  /^CLARK TRACEY SEXTET:/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>
