@@ -484,6 +484,9 @@ describe("isNonFilmEvent", () => {
     ["Perfume, Bath & Body Fragrance Experience"],
     ["MIXTAPE: TBA"],
     ["Book Launch – Children as victims of sexual and sexualised violence"],
+    ["Grads: Creative Industry Networking – Design, Media & Technology"],
+    ["OUTER CIRCLE"],
+    ["The Chopin Festival - Gala Concert"],
   ])("flags '%s' as a non-film event", (title) => {
     expect(isNonFilmEvent({ title })).toBe(true);
   });
