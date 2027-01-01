@@ -789,6 +789,11 @@ const nonFilmEvents = [
   /^Perfume,? Bath & Body Fragrance Experience\b/i,
   /^MIXTAPE: TBA$/i,
   /^Book Launch\s*[-–]\s*Children as victims of sexual\b/i,
+  // A networking event, a music night and a classical concert, none of them
+  // screenings
+  /^Grads: Creative Industry Networking\b/i,
+  /^OUTER CIRCLE$/i,
+  /^The Chopin Festival\s*[-–]\s*Gala Concert\b/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>
