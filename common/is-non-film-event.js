@@ -779,6 +779,16 @@ const nonFilmEvents = [
   // see above) and a jazz birthday concert, neither of them screenings
   /^Freud['’]s Afternoon Session\s*[-–]\s*Neither Here Nor There\b/i,
   /^CLARK TRACEY SEXTET:/i,
+  // A concert, a photography class, a talk, a science talk, a fragrance
+  // workshop, a music night yet to be announced and a book launch, none of
+  // them screenings
+  /^Skolim w Londynie\b/i,
+  /^Beginner['’]s Film Photography Class\b/i,
+  /^5x15 Special: Rutger Bregman\b/i,
+  /^Dopamine,? Distraction & The Brain\b/i,
+  /^Perfume,? Bath & Body Fragrance Experience\b/i,
+  /^MIXTAPE: TBA$/i,
+  /^Book Launch\s*[-–]\s*Children as victims of sexual\b/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>

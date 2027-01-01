@@ -477,6 +477,13 @@ describe("isNonFilmEvent", () => {
       "Freud’s Afternoon Session – Neither Here Nor There: A Guide for Immigrants",
     ],
     ["CLARK TRACEY SEXTET: STAN TRACEY'S 100TH BIRTHDAY CELEBRATION!"],
+    ["Skolim w Londynie"],
+    ["Beginner’s Film Photography Class – Capture Timeless Moments on Analog!"],
+    ["5x15 Special: Rutger Bregman on Why We Need a Moral Revolution"],
+    ["Dopamine, Distraction & The Brain"],
+    ["Perfume, Bath & Body Fragrance Experience"],
+    ["MIXTAPE: TBA"],
+    ["Book Launch – Children as victims of sexual and sexualised violence"],
   ])("flags '%s' as a non-film event", (title) => {
     expect(isNonFilmEvent({ title })).toBe(true);
   });
