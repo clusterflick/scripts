@@ -135,7 +135,7 @@ function resolveDate(event, { day, month, hours, minutes }) {
   const endDate = parseDate(`${event.end_date}T${event.end_time}`);
 
   const candidates = [];
-  for (let year = startDate.getFullYear(); year <= endDate.getFullYear(); ) {
+  for (let year = startDate.getFullYear(); year <= endDate.getFullYear();) {
     const candidate = new Date(year, month, day, hours, minutes);
     // The event's start/end are the times of the first and last screening, so
     // compare against the whole of those days.

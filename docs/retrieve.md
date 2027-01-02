@@ -633,7 +633,7 @@ structure is:
 
 ```js
 {
-  movieListPage, moviePages;
+  (movieListPage, moviePages);
 }
 ```
 
