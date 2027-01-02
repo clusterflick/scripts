@@ -794,6 +794,11 @@ const nonFilmEvents = [
   /^Grads: Creative Industry Networking\b/i,
   /^OUTER CIRCLE$/i,
   /^The Chopin Festival\s*[-–]\s*Gala Concert\b/i,
+  // A walking tour, a yoga class and an academic association's anniversary,
+  // none of them screenings
+  /^Walking Tour\s*[-–]\s*Radical Finsbury\b/i,
+  /^Yoga at the Lido\b/i,
+  /^Celebrating 20 Years of the Association for Psychosocial Studies\b/i,
 ];
 
 const isNonFilmEvent = ({ title }) =>

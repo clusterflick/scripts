@@ -487,6 +487,9 @@ describe("isNonFilmEvent", () => {
     ["Grads: Creative Industry Networking – Design, Media & Technology"],
     ["OUTER CIRCLE"],
     ["The Chopin Festival - Gala Concert"],
+    ["Walking Tour - Radical Finsbury: Apartheid, Russians & Roundheads"],
+    ["Yoga at the Lido ~ Evening Class!"],
+    ["Celebrating 20 Years of the Association for Psychosocial Studies"],
   ])("flags '%s' as a non-film event", (title) => {
     expect(isNonFilmEvent({ title })).toBe(true);
   });
